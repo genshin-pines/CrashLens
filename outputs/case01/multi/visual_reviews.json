@@ -1,0 +1,83 @@
+[
+  {
+    "camera": "dash_b",
+    "pair": [
+      "V01",
+      "dash_b:L1"
+    ],
+    "frames": [
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "response": {
+      "vehicle_ids": [
+        "V01",
+        "dash_b:L1"
+      ],
+      "frame_ids": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    }
+  },
+  {
+    "camera": "dash_a",
+    "pair": [
+      "dash_a:L1",
+      "dash_a:L12"
+    ],
+    "frames": [
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "response": {
+      "vehicle_ids": [
+        "dash_a:L1",
+        "dash_a:L12"
+      ],
+      "frame_ids": [
+        33,
+        34,
+        35,
+        36,
+        37
+      ]
+    }
+  },
+  {
+    "camera": "dash_a",
+    "pair": [
+      "dash_a:L1",
+      "dash_a:L14"
+    ],
+    "frames": [
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "response": {
+      "vehicle_ids": [
+        "dash_a:L1",
+        "dash_a:L14"
+      ],
+      "frame_ids": [
+        35,
+        36,
+        37,
+        38,
+        39
+      ]
+    }
+  }
+]

@@ -1,0 +1,154 @@
+{
+  "scope": "手工复核已列轨迹，非全量标注。使用原始同步画面和裁剪，仿真标签未进入人工对应表。",
+  "pairs": [
+    [
+      [
+        "roadside",
+        2
+      ],
+      [
+        "dash_b",
+        7
+      ]
+    ],
+    [
+      [
+        "roadside",
+        2
+      ],
+      [
+        "dash_a",
+        17
+      ]
+    ],
+    [
+      [
+        "dash_a",
+        17
+      ],
+      [
+        "dash_b",
+        7
+      ]
+    ],
+    [
+      [
+        "dash_a",
+        18
+      ],
+      [
+        "dash_b",
+        15
+      ]
+    ],
+    [
+      [
+        "roadside",
+        2
+      ],
+      [
+        "dash_a",
+        1
+      ]
+    ],
+    [
+      [
+        "dash_a",
+        1
+      ],
+      [
+        "dash_b",
+        7
+      ]
+    ],
+    [
+      [
+        "dash_a",
+        14
+      ],
+      [
+        "dash_b",
+        1
+      ]
+    ]
+  ],
+  "excluded_pairs": [
+    [
+      [
+        "roadside",
+        1
+      ],
+      [
+        "dash_b",
+        7
+      ]
+    ],
+    [
+      [
+        "roadside",
+        3
+      ],
+      [
+        "dash_b",
+        7
+      ]
+    ],
+    [
+      [
+        "dash_a",
+        18
+      ],
+      [
+        "dash_b",
+        7
+      ]
+    ],
+    [
+      [
+        "dash_a",
+        17
+      ],
+      [
+        "dash_b",
+        15
+      ]
+    ]
+  ],
+  "facts": {
+    "intersection_entry": {
+      "vehicle": "red sedan",
+      "reference_frames": [
+        23,
+        24
+      ],
+      "boundary": "approximate"
+    },
+    "roadside_signal": "green",
+    "dash_b_visible_signal": {
+      "frames": [
+        33,
+        34
+      ],
+      "state": "red",
+      "vehicle_binding": "unknown"
+    },
+    "contact": "unknown",
+    "suspected_violation": "unknown",
+    "apparent_fault": "unknown"
+  },
+  "signal_checks": [
+    {
+      "lane": "approach_1",
+      "time_interval_s": [
+        2.2,
+        2.3
+      ],
+      "color": "green",
+      "review_frames": [
+        23,
+        24
+      ],
+      "source": "roadside"
+    }
+  ]
+}

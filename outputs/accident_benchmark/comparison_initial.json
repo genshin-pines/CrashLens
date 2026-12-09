@@ -1,0 +1,1933 @@
+{
+  "scoring": "initial",
+  "n": 20,
+  "scenes": 10,
+  "summary": {
+    "fixed": {
+      "TN": 9,
+      "FN": 7,
+      "TP": 1,
+      "FP": 3,
+      "accuracy": 0.5,
+      "precision": 0.25,
+      "recall": 0.125,
+      "specificity": 0.75,
+      "f1": 0.16666666666666666,
+      "auc": 0.40625,
+      "localization_hits_0_5s": 0,
+      "localization_positive_total": 8,
+      "median_terminal_error_s": 0.8
+    },
+    "multi": {
+      "FP": 8,
+      "TP": 7,
+      "FN": 1,
+      "TN": 4,
+      "accuracy": 0.55,
+      "precision": 0.4666666666666667,
+      "recall": 0.875,
+      "specificity": 0.3333333333333333,
+      "f1": 0.6086956521739131,
+      "auc": 0.53125,
+      "localization_hits_0_5s": 0,
+      "localization_positive_total": 8,
+      "median_terminal_error_s": 3.4
+    }
+  },
+  "correctness_gains": 6,
+  "correctness_losses": 5,
+  "cases": [
+    {
+      "case": "case01",
+      "scene": "Town01_type001_subtype0001_scenario00003",
+      "collision": false,
+      "end_frame": 100,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 5,
+        "time_s": 0.4,
+        "pair": 0.007835403962106134,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.008548350791477909,
+        "shake": 0.003941043378165089,
+        "pair_ids": [
+          1,
+          3
+        ],
+        "pair_boxes": [
+          [
+            593.9203491210938,
+            566.3079833984375,
+            720.1004028320312,
+            663.864013671875
+          ],
+          [
+            682.7612915039062,
+            525.3975219726562,
+            762.9717407226562,
+            571.2064208984375
+          ]
+        ],
+        "near_box": [
+          593.9203491210938,
+          566.3079833984375,
+          720.1004028320312,
+          663.864013671875
+        ],
+        "score": 0.007835403962106134,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_b",
+        "frame_id": 47,
+        "time_s": 4.6,
+        "pair": 0.24299337362232956,
+        "ego_impact": 1.2576409045024997e-05,
+        "loom": 0.0002745126245476765,
+        "near_area": 0.010080592019623146,
+        "shake": 0.000422259996775457,
+        "pair_ids": [
+          2,
+          14
+        ],
+        "pair_boxes": [
+          [
+            776.103759765625,
+            461.2877197265625,
+            821.8713989257812,
+            512.0043334960938
+          ],
+          [
+            774.1060180664062,
+            467.12457275390625,
+            860.1412353515625,
+            519.4375
+          ]
+        ],
+        "near_box": [
+          1208.1658935546875,
+          474.7567138671875,
+          1431.23193359375,
+          539.8318481445312
+        ],
+        "score": 0.24299337362232956,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 53.492,
+      "camera_elapsed_s": {
+        "roadside": 20.82,
+        "dash_a": 16.151,
+        "dash_b": 16.512
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case02",
+      "scene": "Town05_type001_subtype0001_scenario00007",
+      "collision": true,
+      "end_frame": 53,
+      "official_agents": [
+        "ego",
+        "none"
+      ],
+      "actor_ids": [
+        869,
+        870
+      ],
+      "actor_types": [
+        "car",
+        "pedestrian"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 44,
+        "time_s": 4.3,
+        "pair": 0.22817688223324087,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.04284455485985511,
+        "shake": 0.0017986066452952071,
+        "pair_ids": [
+          1,
+          8
+        ],
+        "pair_boxes": [
+          [
+            763.66845703125,
+            502.5915222167969,
+            870.9765625,
+            584.0504150390625
+          ],
+          [
+            765.3848266601562,
+            495.3184814453125,
+            872.23046875,
+            584.862060546875
+          ]
+        ],
+        "near_box": [
+          1243.1708984375,
+          630.4532470703125,
+          1599.4552001953125,
+          803.6187744140625
+        ],
+        "score": 0.22817688223324087,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_a",
+        "frame_id": 12,
+        "time_s": 1.1,
+        "pair": 0.4643839491575235,
+        "ego_impact": 0.13026672066460937,
+        "loom": 0.0,
+        "near_area": 0.16610320300060427,
+        "shake": 0.020965122757556687,
+        "pair_ids": [
+          5,
+          14
+        ],
+        "pair_boxes": [
+          [
+            11.9584321975708,
+            387.2453308105469,
+            390.49713134765625,
+            624.7766723632812
+          ],
+          [
+            3.239434003829956,
+            385.80029296875,
+            389.9403381347656,
+            628.140380859375
+          ]
+        ],
+        "near_box": [
+          1152.835693359375,
+          374.8056945800781,
+          1600.0,
+          880.7000122070312
+        ],
+        "score": 0.4643839491575235,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": 4.1
+      },
+      "elapsed_s": 31.286,
+      "camera_elapsed_s": {
+        "roadside": 13.809,
+        "dash_a": 8.309,
+        "dash_b": 9.163
+      },
+      "threshold": 0.24892184080421692
+    },
+    {
+      "case": "case03",
+      "scene": "Town10HD_type001_subtype0001_scenario00003",
+      "collision": true,
+      "end_frame": 36,
+      "official_agents": [
+        "other",
+        "none"
+      ],
+      "actor_ids": [
+        256,
+        283
+      ],
+      "actor_types": [
+        "car",
+        "motorcycle"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 1,
+        "time_s": 0.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.006858220935403369,
+        "shake": 0.0,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1003.0770263671875,
+          477.9859924316406,
+          1106.920166015625,
+          573.0894165039062
+        ],
+        "score": 0.0,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_a",
+        "frame_id": 13,
+        "time_s": 1.2,
+        "pair": 0.0,
+        "ego_impact": 0.0344272643870233,
+        "loom": 0.013568175590243842,
+        "near_area": 0.07024407083697669,
+        "shake": 0.01631045957256005,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          652.3035278320312,
+          332.6676940917969,
+          948.5470581054688,
+          674.1146850585938
+        ],
+        "score": 0.03594589744180899,
+        "cue": "onboard_approach",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 18.108,
+      "camera_elapsed_s": {
+        "roadside": 5.609,
+        "dash_a": 6.813,
+        "dash_b": 5.677
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case04",
+      "scene": "Town02_type001_subtype0001_scenario00013",
+      "collision": true,
+      "end_frame": 45,
+      "official_agents": [
+        "ego",
+        "none"
+      ],
+      "actor_ids": [
+        1334,
+        1342
+      ],
+      "actor_types": [
+        "car",
+        "truck"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 37,
+        "time_s": 3.6,
+        "pair": 0.02153141261997712,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.002558475654576129,
+        "shake": 0.0005141659084647491,
+        "pair_ids": [
+          4,
+          10
+        ],
+        "pair_boxes": [
+          [
+            613.6491088867188,
+            502.0918273925781,
+            681.83447265625,
+            556.1240234375
+          ],
+          [
+            602.3718872070312,
+            502.5244445800781,
+            626.1751098632812,
+            538.799072265625
+          ]
+        ],
+        "near_box": [
+          613.6491088867188,
+          502.0918273925781,
+          681.83447265625,
+          556.1240234375
+        ],
+        "score": 0.02153141261997712,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_b",
+        "frame_id": 34,
+        "time_s": 3.3,
+        "pair": 0.4122580116602487,
+        "ego_impact": 0.025685962528727218,
+        "loom": 5.3469192098516875e-05,
+        "near_area": 0.03154558632878535,
+        "shake": 0.0373072697859869,
+        "pair_ids": [
+          1,
+          19
+        ],
+        "pair_boxes": [
+          [
+            703.3947143554688,
+            503.1377868652344,
+            896.0796508789062,
+            738.888671875
+          ],
+          [
+            704.8252563476562,
+            507.16259765625,
+            897.2772216796875,
+            739.5404052734375
+          ]
+        ],
+        "near_box": [
+          703.3947143554688,
+          503.1377868652344,
+          896.0796508789062,
+          738.888671875
+        ],
+        "score": 0.4122580116602487,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": 1.1
+      },
+      "elapsed_s": 27.308,
+      "camera_elapsed_s": {
+        "roadside": 13.08,
+        "dash_a": 6.906,
+        "dash_b": 7.318
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case05",
+      "scene": "Town03_type001_subtype0001_scenario00024",
+      "collision": true,
+      "end_frame": 56,
+      "official_agents": [
+        "ego",
+        "other"
+      ],
+      "actor_ids": [
+        2675,
+        2671
+      ],
+      "actor_types": [
+        "car",
+        "car"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 54,
+        "time_s": 5.3,
+        "pair": 0.08271088956085144,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0157007559551935,
+        "shake": 0.0006440284932873207,
+        "pair_ids": [
+          5,
+          6
+        ],
+        "pair_boxes": [
+          [
+            918.6256103515625,
+            573.30859375,
+            1079.9425048828125,
+            695.2125854492188
+          ],
+          [
+            1033.1112060546875,
+            561.81201171875,
+            1192.2008056640625,
+            654.4441528320312
+          ]
+        ],
+        "near_box": [
+          918.6256103515625,
+          573.30859375,
+          1079.9425048828125,
+          695.2125854492188
+        ],
+        "score": 0.08271088956085144,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_a",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "pair": 0.0,
+        "ego_impact": 0.21449247098995125,
+        "loom": 0.3119227376818786,
+        "near_area": 0.3200960198890004,
+        "shake": 0.04823528631727742,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          0.0,
+          513.4428100585938,
+          897.740234375
+        ],
+        "score": 0.45134284382534695,
+        "cue": "onboard_approach",
+        "collision": true,
+        "terminal_frame_error_s": 4.0
+      },
+      "elapsed_s": 26.644,
+      "camera_elapsed_s": {
+        "roadside": 8.973,
+        "dash_a": 8.713,
+        "dash_b": 8.937
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case06",
+      "scene": "Town07_type001_subtype0001_scenario00031",
+      "collision": true,
+      "end_frame": 60,
+      "official_agents": [
+        "ego",
+        "none"
+      ],
+      "actor_ids": [
+        3127,
+        0
+      ],
+      "actor_types": [
+        "car",
+        "car"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 52,
+        "time_s": 5.1,
+        "pair": 0.2656962401130757,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.03587427753390382,
+        "shake": 0.000504604049155342,
+        "pair_ids": [
+          11,
+          15
+        ],
+        "pair_boxes": [
+          [
+            737.2116088867188,
+            462.58099365234375,
+            828.2682495117188,
+            578.1546630859375
+          ],
+          [
+            736.7699584960938,
+            464.7462158203125,
+            827.7426147460938,
+            570.493896484375
+          ]
+        ],
+        "near_box": [
+          734.4454956054688,
+          722.0040283203125,
+          1022.8935546875,
+          900.0
+        ],
+        "score": 0.2656962401130757,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": 0.8
+      },
+      "multi": {
+        "camera": "roadside",
+        "frame_id": 52,
+        "time_s": 5.1,
+        "pair": 0.2656962401130757,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.03587427753390382,
+        "shake": 0.000504604049155342,
+        "pair_ids": [
+          11,
+          15
+        ],
+        "pair_boxes": [
+          [
+            737.2116088867188,
+            462.58099365234375,
+            828.2682495117188,
+            578.1546630859375
+          ],
+          [
+            736.7699584960938,
+            464.7462158203125,
+            827.7426147460938,
+            570.493896484375
+          ]
+        ],
+        "near_box": [
+          734.4454956054688,
+          722.0040283203125,
+          1022.8935546875,
+          900.0
+        ],
+        "score": 0.2656962401130757,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": 0.8
+      },
+      "elapsed_s": 28.879,
+      "camera_elapsed_s": {
+        "roadside": 9.053,
+        "dash_a": 10.478,
+        "dash_b": 9.318
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case07",
+      "scene": "Town10HD_type001_subtype0001_scenario00014",
+      "collision": true,
+      "end_frame": 74,
+      "official_agents": [
+        "ego_behind",
+        "other_behind"
+      ],
+      "actor_ids": [
+        1397,
+        1398
+      ],
+      "actor_types": [
+        "car",
+        "truck"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 1,
+        "time_s": 0.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.00437107460713014,
+        "shake": 0.0,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          862.6095581054688,
+          511.29901123046875,
+          976.9180297851562,
+          566.3635864257812
+        ],
+        "score": 0.0,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_b",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "pair": 0.7143983822806762,
+        "ego_impact": 0.014959531678091378,
+        "loom": 0.0,
+        "near_area": 0.023831862291973083,
+        "shake": 0.08310507080786818,
+        "pair_ids": [
+          4,
+          26
+        ],
+        "pair_boxes": [
+          [
+            437.87567138671875,
+            453.5450744628906,
+            495.9461975097656,
+            492.77069091796875
+          ],
+          [
+            440.6349792480469,
+            436.186767578125,
+            523.9254760742188,
+            490.9162292480469
+          ]
+        ],
+        "near_box": [
+          196.85731506347656,
+          495.4917907714844,
+          454.3006896972656,
+          628.34228515625
+        ],
+        "score": 0.7143983822806762,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": 3.4
+      },
+      "elapsed_s": 34.995,
+      "camera_elapsed_s": {
+        "roadside": 10.885,
+        "dash_a": 11.225,
+        "dash_b": 12.859
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case08",
+      "scene": "Town03_type001_subtype0002_scenario00024",
+      "collision": false,
+      "end_frame": 98,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 72,
+        "time_s": 7.1,
+        "pair": 0.5170865086231167,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.045184052546168155,
+        "shake": 0.0013030419098734038,
+        "pair_ids": [
+          5,
+          23
+        ],
+        "pair_boxes": [
+          [
+            298.8343505859375,
+            509.8876647949219,
+            410.2127990722656,
+            556.8958740234375
+          ],
+          [
+            222.06106567382812,
+            507.77886962890625,
+            410.1450500488281,
+            562.510498046875
+          ]
+        ],
+        "near_box": [
+          787.413818359375,
+          525.4486083984375,
+          916.2821044921875,
+          611.7628173828125
+        ],
+        "score": 0.5170865086231167,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "roadside",
+        "frame_id": 72,
+        "time_s": 7.1,
+        "pair": 0.5170865086231167,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.045184052546168155,
+        "shake": 0.0013030419098734038,
+        "pair_ids": [
+          5,
+          23
+        ],
+        "pair_boxes": [
+          [
+            298.8343505859375,
+            509.8876647949219,
+            410.2127990722656,
+            556.8958740234375
+          ],
+          [
+            222.06106567382812,
+            507.77886962890625,
+            410.1450500488281,
+            562.510498046875
+          ]
+        ],
+        "near_box": [
+          787.413818359375,
+          525.4486083984375,
+          916.2821044921875,
+          611.7628173828125
+        ],
+        "score": 0.5170865086231167,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 45.351,
+      "camera_elapsed_s": {
+        "roadside": 15.039,
+        "dash_a": 15.588,
+        "dash_b": 14.692
+      },
+      "threshold": 0.22194964020483254
+    },
+    {
+      "case": "case09",
+      "scene": "Town04_type001_subtype0002_scenario00017",
+      "collision": true,
+      "end_frame": 49,
+      "official_agents": [
+        "other",
+        "ego_behind"
+      ],
+      "actor_ids": [
+        3427,
+        3444
+      ],
+      "actor_types": [
+        "car",
+        "car"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 3,
+        "time_s": 0.2,
+        "pair": 0.03680337383345664,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.007897885323657828,
+        "shake": 0.0006996896560265073,
+        "pair_ids": [
+          4,
+          6
+        ],
+        "pair_boxes": [
+          [
+            678.5305786132812,
+            501.53271484375,
+            738.18798828125,
+            549.0361938476562
+          ],
+          [
+            717.2642822265625,
+            484.9610900878906,
+            757.183837890625,
+            525.7799682617188
+          ]
+        ],
+        "near_box": [
+          19.68145179748535,
+          531.3864135742188,
+          195.983154296875,
+          595.04345703125
+        ],
+        "score": 0.03680337383345664,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_a",
+        "frame_id": 41,
+        "time_s": 4.0,
+        "pair": 0.25485030798610425,
+        "ego_impact": 0.010596094669465261,
+        "loom": 0.0009722029229236471,
+        "near_area": 0.038174650436557,
+        "shake": 0.012725932002007312,
+        "pair_ids": [
+          8,
+          27
+        ],
+        "pair_boxes": [
+          [
+            573.4213256835938,
+            434.9326171875,
+            682.7437133789062,
+            530.0977172851562
+          ],
+          [
+            572.8978271484375,
+            435.11456298828125,
+            682.4105224609375,
+            528.8977661132812
+          ]
+        ],
+        "near_box": [
+          1276.009765625,
+          440.5054931640625,
+          1600.0,
+          610.1757202148438
+        ],
+        "score": 0.25485030798610425,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": 0.8
+      },
+      "elapsed_s": 24.879,
+      "camera_elapsed_s": {
+        "roadside": 8.468,
+        "dash_a": 7.491,
+        "dash_b": 8.899
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case10",
+      "scene": "Town05_type001_subtype0002_scenario00036",
+      "collision": true,
+      "end_frame": 93,
+      "official_agents": [
+        "ego_behind",
+        "other_behind"
+      ],
+      "actor_ids": [
+        4246,
+        4249
+      ],
+      "actor_types": [
+        "truck",
+        "truck"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 23,
+        "time_s": 2.2,
+        "pair": 0.17935064432550743,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.011784563588056093,
+        "shake": 0.001698347593096104,
+        "pair_ids": [
+          1,
+          9
+        ],
+        "pair_boxes": [
+          [
+            409.0764465332031,
+            516.5299072265625,
+            560.3739624023438,
+            627.8840942382812
+          ],
+          [
+            407.95477294921875,
+            517.3016967773438,
+            559.970458984375,
+            628.9334106445312
+          ]
+        ],
+        "near_box": [
+          407.95477294921875,
+          517.3016967773438,
+          559.970458984375,
+          628.9334106445312
+        ],
+        "score": 0.17935064432550743,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_a",
+        "frame_id": 34,
+        "time_s": 3.3,
+        "pair": 0.35807139253622666,
+        "ego_impact": 0.057555851849604156,
+        "loom": 0.004717852832496888,
+        "near_area": 0.044380977574115,
+        "shake": 0.13044316265105071,
+        "pair_ids": [
+          5,
+          13
+        ],
+        "pair_boxes": [
+          [
+            539.8327026367188,
+            525.205078125,
+            743.3643188476562,
+            677.9700317382812
+          ],
+          [
+            535.1016235351562,
+            495.38720703125,
+            873.716552734375,
+            684.12255859375
+          ]
+        ],
+        "near_box": [
+          535.1016235351562,
+          495.38720703125,
+          873.716552734375,
+          684.12255859375
+        ],
+        "score": 0.35807139253622666,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": 5.9
+      },
+      "elapsed_s": 44.367,
+      "camera_elapsed_s": {
+        "roadside": 15.171,
+        "dash_a": 15.667,
+        "dash_b": 13.511
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case31",
+      "scene": "Town01_type001_subtype0001_scenario00003",
+      "collision": false,
+      "end_frame": 100,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 25,
+        "time_s": 2.4,
+        "pair": 0.21303586976216327,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.042121890306788395,
+        "shake": 0.0005092359091313347,
+        "pair_ids": [
+          1,
+          5
+        ],
+        "pair_boxes": [
+          [
+            383.8546142578125,
+            658.3050537109375,
+            657.6450805664062,
+            876.492919921875
+          ],
+          [
+            381.60211181640625,
+            658.6497802734375,
+            656.6117553710938,
+            879.2075805664062
+          ]
+        ],
+        "near_box": [
+          381.60211181640625,
+          658.6497802734375,
+          656.6117553710938,
+          879.2075805664062
+        ],
+        "score": 0.21303586976216327,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "roadside",
+        "frame_id": 25,
+        "time_s": 2.4,
+        "pair": 0.21303586976216327,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.042121890306788395,
+        "shake": 0.0005092359091313347,
+        "pair_ids": [
+          1,
+          5
+        ],
+        "pair_boxes": [
+          [
+            383.8546142578125,
+            658.3050537109375,
+            657.6450805664062,
+            876.492919921875
+          ],
+          [
+            381.60211181640625,
+            658.6497802734375,
+            656.6117553710938,
+            879.2075805664062
+          ]
+        ],
+        "near_box": [
+          381.60211181640625,
+          658.6497802734375,
+          656.6117553710938,
+          879.2075805664062
+        ],
+        "score": 0.21303586976216327,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 51.989,
+      "camera_elapsed_s": {
+        "roadside": 18.545,
+        "dash_a": 15.293,
+        "dash_b": 18.143
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case32",
+      "scene": "Town05_type001_subtype0001_scenario00007",
+      "collision": false,
+      "end_frame": 100,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 39,
+        "time_s": 3.8,
+        "pair": 0.26937277993401,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.008214736940835913,
+        "shake": 0.0008387811084929731,
+        "pair_ids": [
+          2,
+          12
+        ],
+        "pair_boxes": [
+          [
+            756.9313354492188,
+            499.1928405761719,
+            863.0958251953125,
+            587.2247314453125
+          ],
+          [
+            756.5960083007812,
+            485.9198913574219,
+            874.1292114257812,
+            586.565673828125
+          ]
+        ],
+        "near_box": [
+          756.5960083007812,
+          485.9198913574219,
+          874.1292114257812,
+          586.565673828125
+        ],
+        "score": 0.26937277993401,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_a",
+        "frame_id": 14,
+        "time_s": 1.3,
+        "pair": 0.5393607416456815,
+        "ego_impact": 0.06550425383456325,
+        "loom": 0.0,
+        "near_area": 0.1118052443997818,
+        "shake": 0.045599184146819904,
+        "pair_ids": [
+          5,
+          17
+        ],
+        "pair_boxes": [
+          [
+            793.8656005859375,
+            395.77911376953125,
+            930.6553344726562,
+            539.6654663085938
+          ],
+          [
+            794.7785034179688,
+            395.98712158203125,
+            933.29931640625,
+            540.656982421875
+          ]
+        ],
+        "near_box": [
+          875.031005859375,
+          399.1279296875,
+          1395.7021484375,
+          696.8893432617188
+        ],
+        "score": 0.5393607416456815,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 24.885,
+      "camera_elapsed_s": {
+        "roadside": 7.742,
+        "dash_a": 8.64,
+        "dash_b": 8.478
+      },
+      "threshold": 0.24892184080421692
+    },
+    {
+      "case": "case33",
+      "scene": "Town10HD_type001_subtype0001_scenario00003",
+      "collision": false,
+      "end_frame": 100,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 21,
+        "time_s": 2.0,
+        "pair": 0.19931966621371808,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.008535957341879192,
+        "shake": 0.0031994798488091986,
+        "pair_ids": [
+          3,
+          12
+        ],
+        "pair_boxes": [
+          [
+            1027.4720458984375,
+            480.5899353027344,
+            1147.526123046875,
+            580.383056640625
+          ],
+          [
+            1028.775146484375,
+            480.5604553222656,
+            1149.385009765625,
+            582.4739990234375
+          ]
+        ],
+        "near_box": [
+          1028.775146484375,
+          480.5604553222656,
+          1149.385009765625,
+          582.4739990234375
+        ],
+        "score": 0.19931966621371808,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_a",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "pair": 0.0,
+        "ego_impact": 0.149731946591531,
+        "loom": 0.37729747729374213,
+        "near_area": 0.37729747729374213,
+        "shake": 0.004550389297144499,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          422.3843078613281,
+          174.20645141601562,
+          1170.955810546875,
+          900.0
+        ],
+        "score": 0.4746232425782373,
+        "cue": "onboard_approach",
+        "collision": true,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 17.785,
+      "camera_elapsed_s": {
+        "roadside": 5.266,
+        "dash_a": 6.036,
+        "dash_b": 6.478
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case34",
+      "scene": "Town02_type001_subtype0001_scenario00013",
+      "collision": false,
+      "end_frame": 94,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 36,
+        "time_s": 3.5,
+        "pair": 0.018109238840420466,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.002349397308428565,
+        "shake": 0.0008288632153597603,
+        "pair_ids": [
+          4,
+          9
+        ],
+        "pair_boxes": [
+          [
+            620.452392578125,
+            500.9386901855469,
+            686.1351318359375,
+            552.4458618164062
+          ],
+          [
+            601.641357421875,
+            501.8955383300781,
+            624.177490234375,
+            530.0831909179688
+          ]
+        ],
+        "near_box": [
+          620.452392578125,
+          500.9386901855469,
+          686.1351318359375,
+          552.4458618164062
+        ],
+        "score": 0.018109238840420466,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_b",
+        "frame_id": 42,
+        "time_s": 4.1,
+        "pair": 0.21481015673764475,
+        "ego_impact": 0.011917345737547998,
+        "loom": 7.295232440120359e-05,
+        "near_area": 0.026617835243064394,
+        "shake": 0.013861283448416332,
+        "pair_ids": [
+          2,
+          32
+        ],
+        "pair_boxes": [
+          [
+            714.3059692382812,
+            506.21258544921875,
+            889.2028198242188,
+            720.468505859375
+          ],
+          [
+            713.9844970703125,
+            505.7461242675781,
+            890.180908203125,
+            723.28564453125
+          ]
+        ],
+        "near_box": [
+          713.9844970703125,
+          505.7461242675781,
+          890.180908203125,
+          723.28564453125
+        ],
+        "score": 0.21481015673764475,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 21.261,
+      "camera_elapsed_s": {
+        "roadside": 7.174,
+        "dash_a": 7.704,
+        "dash_b": 6.363
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case35",
+      "scene": "Town03_type001_subtype0001_scenario00024",
+      "collision": false,
+      "end_frame": 100,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 38,
+        "time_s": 3.7,
+        "pair": 0.0028211921575635288,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0043703531287610535,
+        "shake": 0.00027229356590510425,
+        "pair_ids": [
+          1,
+          2
+        ],
+        "pair_boxes": [
+          [
+            828.2510986328125,
+            533.308349609375,
+            907.6593017578125,
+            612.5609741210938
+          ],
+          [
+            900.6900024414062,
+            486.57806396484375,
+            964.6436767578125,
+            542.6882934570312
+          ]
+        ],
+        "near_box": [
+          828.2510986328125,
+          533.308349609375,
+          907.6593017578125,
+          612.5609741210938
+        ],
+        "score": 0.0028211921575635288,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_a",
+        "frame_id": 13,
+        "time_s": 1.2,
+        "pair": 0.0,
+        "ego_impact": 0.23876539538949654,
+        "loom": 0.049773916026516304,
+        "near_area": 0.21742704898384052,
+        "shake": 0.09736764567148169,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          25.30685043334961,
+          122.25076293945312,
+          647.3213500976562,
+          625.6071166992188
+        ],
+        "score": 0.20497142302968907,
+        "cue": "onboard_approach",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 26.638,
+      "camera_elapsed_s": {
+        "roadside": 8.384,
+        "dash_a": 8.966,
+        "dash_b": 9.256
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case36",
+      "scene": "Town07_type001_subtype0001_scenario00031",
+      "collision": false,
+      "end_frame": 100,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 57,
+        "time_s": 5.6,
+        "pair": 0.28687015953710104,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.011740944673690117,
+        "shake": 0.0022342172610747128,
+        "pair_ids": [
+          6,
+          9
+        ],
+        "pair_boxes": [
+          [
+            745.8093872070312,
+            450.3464050292969,
+            829.848388671875,
+            559.0596923828125
+          ],
+          [
+            744.3341064453125,
+            448.7200927734375,
+            829.6845092773438,
+            558.747802734375
+          ]
+        ],
+        "near_box": [
+          700.7330322265625,
+          589.8755493164062,
+          835.0322265625,
+          715.7658081054688
+        ],
+        "score": 0.28687015953710104,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_b",
+        "frame_id": 45,
+        "time_s": 4.4,
+        "pair": 0.8240647716089337,
+        "ego_impact": 0.009852449314914098,
+        "loom": 0.0,
+        "near_area": 0.0179863758997332,
+        "shake": 0.06780501035564866,
+        "pair_ids": [
+          7,
+          23
+        ],
+        "pair_boxes": [
+          [
+            740.3536376953125,
+            260.5489807128906,
+            858.3463134765625,
+            347.4327392578125
+          ],
+          [
+            745.3557739257812,
+            261.5033874511719,
+            864.1456909179688,
+            347.4991455078125
+          ]
+        ],
+        "near_box": [
+          782.4469604492188,
+          451.48388671875,
+          959.0628051757812,
+          595.4483032226562
+        ],
+        "score": 0.8240647716089337,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 33.739,
+      "camera_elapsed_s": {
+        "roadside": 14.787,
+        "dash_a": 9.246,
+        "dash_b": 9.701
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case37",
+      "scene": "Town10HD_type001_subtype0001_scenario00014",
+      "collision": false,
+      "end_frame": 100,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 1,
+        "time_s": 0.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.004365083960360951,
+        "shake": 0.0,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          861.88671875,
+          511.31610107421875,
+          976.4410400390625,
+          566.1871948242188
+        ],
+        "score": 0.0,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_b",
+        "frame_id": 49,
+        "time_s": 4.8,
+        "pair": 0.3134969083757894,
+        "ego_impact": 0.009081770605479343,
+        "loom": 0.0,
+        "near_area": 0.021897180252520937,
+        "shake": 0.02969185004043007,
+        "pair_ids": [
+          21,
+          49
+        ],
+        "pair_boxes": [
+          [
+            382.2502136230469,
+            469.03350830078125,
+            492.56243896484375,
+            532.1828002929688
+          ],
+          [
+            383.4364929199219,
+            491.5983581542969,
+            450.214111328125,
+            532.3753051757812
+          ]
+        ],
+        "near_box": [
+          31.583415985107422,
+          525.6077270507812,
+          296.228271484375,
+          644.20654296875
+        ],
+        "score": 0.3134969083757894,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 37.368,
+      "camera_elapsed_s": {
+        "roadside": 14.52,
+        "dash_a": 10.546,
+        "dash_b": 12.287
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case38",
+      "scene": "Town03_type001_subtype0002_scenario00024",
+      "collision": false,
+      "end_frame": 100,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 42,
+        "time_s": 4.1,
+        "pair": 0.08176559480434555,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.036047228230357484,
+        "shake": 0.0019003174782874063,
+        "pair_ids": [
+          1,
+          8
+        ],
+        "pair_boxes": [
+          [
+            670.0781860351562,
+            502.0531311035156,
+            781.4225463867188,
+            582.4533081054688
+          ],
+          [
+            633.5316162109375,
+            491.6192321777344,
+            732.1863403320312,
+            540.5751953125
+          ]
+        ],
+        "near_box": [
+          1173.5609130859375,
+          500.4187927246094,
+          1539.5477294921875,
+          638.9522705078125
+        ],
+        "score": 0.08176559480434555,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_b",
+        "frame_id": 12,
+        "time_s": 1.1,
+        "pair": 0.22447619605443267,
+        "ego_impact": 0.006645364470694689,
+        "loom": 4.465451503906002e-05,
+        "near_area": 0.02822715997606667,
+        "shake": 0.01686161900911615,
+        "pair_ids": [
+          1,
+          9
+        ],
+        "pair_boxes": [
+          [
+            651.5532836914062,
+            505.73931884765625,
+            848.5440063476562,
+            671.4329833984375
+          ],
+          [
+            648.7742919921875,
+            506.3271484375,
+            850.4052734375,
+            675.9258422851562
+          ]
+        ],
+        "near_box": [
+          30.252099990844727,
+          488.9679870605469,
+          301.85321044921875,
+          638.6253662109375
+        ],
+        "score": 0.22447619605443267,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 46.186,
+      "camera_elapsed_s": {
+        "roadside": 14.881,
+        "dash_a": 15.686,
+        "dash_b": 15.6
+      },
+      "threshold": 0.22194964020483254
+    },
+    {
+      "case": "case39",
+      "scene": "Town04_type001_subtype0002_scenario00017",
+      "collision": false,
+      "end_frame": 100,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 38,
+        "time_s": 3.7,
+        "pair": 0.048079733408588406,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0077870074242702685,
+        "shake": 0.0004732754504262423,
+        "pair_ids": [
+          7,
+          21
+        ],
+        "pair_boxes": [
+          [
+            612.7401733398438,
+            532.11474609375,
+            706.608154296875,
+            605.3140258789062
+          ],
+          [
+            669.9041137695312,
+            507.2500305175781,
+            725.1918334960938,
+            557.2989501953125
+          ]
+        ],
+        "near_box": [
+          18.945537567138672,
+          531.000244140625,
+          194.9720001220703,
+          594.3828735351562
+        ],
+        "score": 0.048079733408588406,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_b",
+        "frame_id": 1,
+        "time_s": 0.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.07776143041477131,
+        "near_area": 0.13942868285863144,
+        "shake": 0.0,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          540.139892578125,
+          450.67132568359375,
+          1060.3441162109375,
+          836.6299438476562
+        ],
+        "score": 0.07776143041477131,
+        "cue": "onboard_approach",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 23.047,
+      "camera_elapsed_s": {
+        "roadside": 7.282,
+        "dash_a": 7.618,
+        "dash_b": 8.133
+      },
+      "threshold": 0.22632653914383677
+    },
+    {
+      "case": "case40",
+      "scene": "Town05_type001_subtype0002_scenario00036",
+      "collision": false,
+      "end_frame": 100,
+      "official_agents": [
+        "none",
+        "none"
+      ],
+      "actor_ids": [
+        -1,
+        -1
+      ],
+      "actor_types": [
+        "-1",
+        "-1"
+      ],
+      "fixed": {
+        "camera": "roadside",
+        "frame_id": 19,
+        "time_s": 1.8,
+        "pair": 0.21572239817642422,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.00629908556727589,
+        "shake": 0.0013644502330983962,
+        "pair_ids": [
+          1,
+          13
+        ],
+        "pair_boxes": [
+          [
+            509.648193359375,
+            499.5117492675781,
+            618.7459716796875,
+            582.547607421875
+          ],
+          [
+            508.4122314453125,
+            499.859375,
+            619.053955078125,
+            581.8418579101562
+          ]
+        ],
+        "near_box": [
+          508.4122314453125,
+          499.859375,
+          619.053955078125,
+          581.8418579101562
+        ],
+        "score": 0.21572239817642422,
+        "cue": "vehicle_pair",
+        "collision": false,
+        "terminal_frame_error_s": null
+      },
+      "multi": {
+        "camera": "dash_a",
+        "frame_id": 74,
+        "time_s": 7.3,
+        "pair": 0.5170950428924239,
+        "ego_impact": 0.10492335559713935,
+        "loom": 0.0024008708816806498,
+        "near_area": 0.0816813771147669,
+        "shake": 0.1748219244100996,
+        "pair_ids": [
+          34,
+          42
+        ],
+        "pair_boxes": [
+          [
+            807.1163330078125,
+            480.6158752441406,
+            1143.2486572265625,
+            612.5150146484375
+          ],
+          [
+            590.1026000976562,
+            388.7440185546875,
+            1146.4656982421875,
+            600.1548461914062
+          ]
+        ],
+        "near_box": [
+          590.1026000976562,
+          388.7440185546875,
+          1146.4656982421875,
+          600.1548461914062
+        ],
+        "score": 0.5170950428924239,
+        "cue": "vehicle_pair",
+        "collision": true,
+        "terminal_frame_error_s": null
+      },
+      "elapsed_s": 46.512,
+      "camera_elapsed_s": {
+        "roadside": 14.138,
+        "dash_a": 15.712,
+        "dash_b": 16.619
+      },
+      "threshold": 0.22632653914383677
+    }
+  ]
+}

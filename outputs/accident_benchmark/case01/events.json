@@ -1,0 +1,6794 @@
+{
+  "case_id": "case01",
+  "events": {
+    "roadside": [
+      {
+        "camera": "roadside",
+        "frame_id": 1,
+        "time_s": 0.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.007117385440402561,
+        "shake": 0.0,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          612.5775146484375,
+          558.011474609375,
+          726.9720458984375,
+          647.605224609375
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 2,
+        "time_s": 0.1,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.00718425425873138,
+        "shake": 0.0019504759862300277,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          609.0750732421875,
+          560.2102661132812,
+          724.7958374023438,
+          649.6093139648438
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 3,
+        "time_s": 0.2,
+        "pair": 0.00595193489391296,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.007432805215732919,
+        "shake": 0.0014980337591826698,
+        "pair_ids": [
+          1,
+          3
+        ],
+        "pair_boxes": [
+          [
+            603.7340698242188,
+            562.7324829101562,
+            722.1034545898438,
+            653.1548461914062
+          ],
+          [
+            688.6965942382812,
+            518.7743530273438,
+            770.2294921875,
+            565.6222534179688
+          ]
+        ],
+        "near_box": [
+          603.7340698242188,
+          562.7324829101562,
+          722.1034545898438,
+          653.1548461914062
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 4,
+        "time_s": 0.3,
+        "pair": 0.0029025500397055187,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.007875735244330847,
+        "shake": 0.002582788655219067,
+        "pair_ids": [
+          1,
+          3
+        ],
+        "pair_boxes": [
+          [
+            600.1239624023438,
+            564.4423828125,
+            721.6436767578125,
+            657.769287109375
+          ],
+          [
+            686.9263916015625,
+            522.6928100585938,
+            762.8975830078125,
+            566.6549072265625
+          ]
+        ],
+        "near_box": [
+          600.1239624023438,
+          564.4423828125,
+          721.6436767578125,
+          657.769287109375
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 5,
+        "time_s": 0.4,
+        "pair": 0.007835403962106134,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.008548350791477909,
+        "shake": 0.003941043378165089,
+        "pair_ids": [
+          1,
+          3
+        ],
+        "pair_boxes": [
+          [
+            593.9203491210938,
+            566.3079833984375,
+            720.1004028320312,
+            663.864013671875
+          ],
+          [
+            682.7612915039062,
+            525.3975219726562,
+            762.9717407226562,
+            571.2064208984375
+          ]
+        ],
+        "near_box": [
+          593.9203491210938,
+          566.3079833984375,
+          720.1004028320312,
+          663.864013671875
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 6,
+        "time_s": 0.5,
+        "pair": 0.002788285282947737,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.008609284104355094,
+        "shake": 0.0012488676478189795,
+        "pair_ids": [
+          1,
+          3
+        ],
+        "pair_boxes": [
+          [
+            589.4169921875,
+            571.2354736328125,
+            714.8021850585938,
+            670.1097412109375
+          ],
+          [
+            680.7681884765625,
+            523.5548095703125,
+            759.2686767578125,
+            573.2020874023438
+          ]
+        ],
+        "near_box": [
+          589.4169921875,
+          571.2354736328125,
+          714.8021850585938,
+          670.1097412109375
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 7,
+        "time_s": 0.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.008974298050440848,
+        "shake": 0.0017470698876924436,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          580.7520141601562,
+          576.510009765625,
+          709.7446899414062,
+          676.6939086914062
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 8,
+        "time_s": 0.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.01005163080796289,
+        "shake": 0.004077650893906333,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          570.917236328125,
+          582.1832275390625,
+          708.1932373046875,
+          687.6229858398438
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 9,
+        "time_s": 0.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.011438939997719394,
+        "shake": 0.0007384560685831299,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          559.6660766601562,
+          586.15185546875,
+          705.95751953125,
+          698.74951171875
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 10,
+        "time_s": 0.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.012798611011319898,
+        "shake": 0.0003130956427114679,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          547.4290161132812,
+          592.1438598632812,
+          702.198974609375,
+          711.2238159179688
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 11,
+        "time_s": 1.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.01504134492566809,
+        "shake": 0.0017946254709116614,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          531.5709228515625,
+          597.7645263671875,
+          697.2551879882812,
+          728.4923095703125
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 12,
+        "time_s": 1.1,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.018136831640188273,
+        "shake": 0.0014943745330311354,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          511.7301025390625,
+          603.7826538085938,
+          691.214111328125,
+          749.29443359375
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 13,
+        "time_s": 1.2,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.02133916546732653,
+        "shake": 0.0008485464876021902,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          488.5889587402344,
+          614.1998291015625,
+          683.4683227539062,
+          771.87890625
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 14,
+        "time_s": 1.3,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.026108620575913746,
+        "shake": 0.0006662888739543682,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          458.5855407714844,
+          628.3432006835938,
+          675.575439453125,
+          801.6066284179688
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 15,
+        "time_s": 1.4,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.03352099152444215,
+        "shake": 0.0003704269068223608,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          421.0694885253906,
+          643.6151733398438,
+          665.2297973632812,
+          841.3140869140625
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.04243921815258994,
+        "shake": 0.0014430867373268895,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          373.5968933105469,
+          661.904541015625,
+          652.6583862304688,
+          880.8973999023438
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 17,
+        "time_s": 1.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.047530520062486176,
+        "shake": 0.0014441721998399984,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          316.1133728027344,
+          684.544921875,
+          639.3989868164062,
+          896.2584838867188
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 18,
+        "time_s": 1.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.047530520062486176,
+        "shake": 0.0006966768047634268,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          273.57427978515625,
+          711.5720825195312,
+          623.5369873046875,
+          900.0
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 19,
+        "time_s": 1.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0457935723428692,
+        "shake": 0.0014321238894990332,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          241.7048797607422,
+          740.926513671875,
+          603.8093872070312,
+          900.0
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 20,
+        "time_s": 1.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.04000085167681229,
+        "shake": 0.0008929690800632098,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          215.93458557128906,
+          772.399169921875,
+          583.8178100585938,
+          900.0
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 21,
+        "time_s": 2.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.03259875334472033,
+        "shake": 0.00038658324785882767,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          195.87451171875,
+          806.9368896484375,
+          557.504638671875,
+          900.0
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 22,
+        "time_s": 2.1,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.023371128063255715,
+        "shake": 0.00033336352589273614,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          602.2987670898438,
+          564.252197265625,
+          720.2496948242188,
+          656.365966796875
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 23,
+        "time_s": 2.2,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.007949319523402179,
+        "shake": 0.0006415465103921917,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          594.524658203125,
+          569.1451416015625,
+          716.0469970703125,
+          663.3419799804688
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.008299433201331542,
+        "shake": 0.0014175654396060746,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          586.96044921875,
+          576.0438842773438,
+          712.2189331054688,
+          671.4560546875
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 25,
+        "time_s": 2.4,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.009290792703721672,
+        "shake": 0.000547660977148485,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          576.2445678710938,
+          580.3302612304688,
+          707.6041870117188,
+          682.178466796875
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 26,
+        "time_s": 2.5,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.01053445750513735,
+        "shake": 0.0005181486640192392,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          563.1605224609375,
+          587.7109985351562,
+          705.2476196289062,
+          694.4738159179688
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 27,
+        "time_s": 2.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.011759072849687396,
+        "shake": 0.001389482029405719,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          550.2401123046875,
+          595.787841796875,
+          699.239013671875,
+          709.4334106445312
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 28,
+        "time_s": 2.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.01388455239329487,
+        "shake": 0.0019127427966703187,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          532.1483154296875,
+          603.1810302734375,
+          694.0647583007812,
+          726.6629638671875
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 29,
+        "time_s": 2.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.01656882898225449,
+        "shake": 0.0013113798595855942,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          513.7070922851562,
+          609.7830810546875,
+          688.1280517578125,
+          746.573486328125
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 30,
+        "time_s": 2.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.01989119422908536,
+        "shake": 0.0004817667703714709,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          493.0384216308594,
+          616.1498413085938,
+          683.78564453125,
+          766.3135986328125
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 31,
+        "time_s": 3.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.023391205190789577,
+        "shake": 0.000619082570704816,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          471.5513916015625,
+          624.8233642578125,
+          678.594482421875,
+          787.5109252929688
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.02713863024767488,
+        "shake": 0.0003477127382179889,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          448.33404541015625,
+          636.353515625,
+          671.2942504882812,
+          811.6297607421875
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 33,
+        "time_s": 3.2,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.03292268162706427,
+        "shake": 0.003514732395383967,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          420.6263732910156,
+          646.3460083007812,
+          664.78759765625,
+          840.5155029296875
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 34,
+        "time_s": 3.3,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0404489750942681,
+        "shake": 0.00323128129359703,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          386.61138916015625,
+          658.3700561523438,
+          657.3573608398438,
+          873.5035400390625
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 35,
+        "time_s": 3.4,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.04498714411288836,
+        "shake": 0.003837129752760637,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          352.2109069824219,
+          673.8745727539062,
+          648.0198364257812,
+          892.872314453125
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 36,
+        "time_s": 3.5,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.04823224654012463,
+        "shake": 0.0036545082474444403,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          302.14447021484375,
+          693.0134887695312,
+          637.6950073242188,
+          900.0
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 37,
+        "time_s": 3.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.04823224654012463,
+        "shake": 0.001861163518849999,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          264.99786376953125,
+          718.18408203125,
+          624.1083374023438,
+          900.0
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 38,
+        "time_s": 3.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.04534166695537666,
+        "shake": 0.002756540132280527,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          237.9587860107422,
+          744.8652954101562,
+          608.0589599609375,
+          900.0
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 39,
+        "time_s": 3.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0398717924683426,
+        "shake": 0.002415703803084111,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          218.3822021484375,
+          777.6917114257812,
+          586.3584594726562,
+          900.0
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.03125454602032745,
+        "shake": 0.0034705870066840667,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          197.81788635253906,
+          813.0982666015625,
+          560.65087890625,
+          900.0
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 41,
+        "time_s": 4.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.021896399991013782,
+        "shake": 0.0025405924492158207,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          809.6455688476562,
+          495.298828125,
+          851.7903442382812,
+          528.2860107421875
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 42,
+        "time_s": 4.1,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.000965442640396456,
+        "shake": 0.0009424440107888848,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          809.2445068359375,
+          494.2571105957031,
+          849.9783325195312,
+          527.2500610351562
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 43,
+        "time_s": 4.2,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0009332840916584246,
+        "shake": 0.0003018964866719362,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          808.6923828125,
+          492.6191101074219,
+          848.3359375,
+          526.1784057617188
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 44,
+        "time_s": 4.3,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0009238956753785412,
+        "shake": 0.0006592266184409827,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 45,
+        "time_s": 4.4,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0007404488646835443,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 46,
+        "time_s": 4.5,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0035206557943124133,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 47,
+        "time_s": 4.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.00267720266451515,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 48,
+        "time_s": 4.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0020991662698295276,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 49,
+        "time_s": 4.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0010425778440447972,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 50,
+        "time_s": 4.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.000516528093846666,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 51,
+        "time_s": 5.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0007909704973636609,
+        "shake": 0.00043908562455730206,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          804.2867431640625,
+          483.58306884765625,
+          843.0768432617188,
+          512.9461669921875
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 52,
+        "time_s": 5.1,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0007909704973636609,
+        "shake": 0.0009738222727841695,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 53,
+        "time_s": 5.2,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.001353577886220838,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 54,
+        "time_s": 5.3,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0005419976466984015,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 55,
+        "time_s": 5.4,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.002537043952811607,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 56,
+        "time_s": 5.5,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0007858799100180881,
+        "shake": 0.0007753632312039678,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          801.80419921875,
+          478.336181640625,
+          838.4063720703125,
+          509.25421142578125
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 57,
+        "time_s": 5.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0007858799100180881,
+        "shake": 0.0016363010067526138,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 58,
+        "time_s": 5.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0010162394418096962,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 59,
+        "time_s": 5.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0019670317389150565,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 60,
+        "time_s": 5.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0006936790293603206,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 61,
+        "time_s": 6.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0015268118683875117,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 62,
+        "time_s": 6.1,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0004233490858373752,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 63,
+        "time_s": 6.2,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0010921170867113916,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 64,
+        "time_s": 6.3,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0006343141217409261,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 65,
+        "time_s": 6.4,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0007017720015097236,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 66,
+        "time_s": 6.5,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0010136498541539441,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 67,
+        "time_s": 6.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.00031026469216613917,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 68,
+        "time_s": 6.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0005038697685543433,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 69,
+        "time_s": 6.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.00034289441688796046,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 70,
+        "time_s": 6.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0011586609131953587,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 71,
+        "time_s": 7.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.00038400014592956765,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 72,
+        "time_s": 7.1,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0009764055821768588,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 73,
+        "time_s": 7.2,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0003337376980071076,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 74,
+        "time_s": 7.3,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0006561514707513317,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 75,
+        "time_s": 7.4,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0008427376293401426,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 76,
+        "time_s": 7.5,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.001012342843530244,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 77,
+        "time_s": 7.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0014035268309669105,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 78,
+        "time_s": 7.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0006754745420600212,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 79,
+        "time_s": 7.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0005970241744278632,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 80,
+        "time_s": 7.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0007540735636967599,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 81,
+        "time_s": 8.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.00039515453084077996,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 82,
+        "time_s": 8.1,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0004913802236736215,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 83,
+        "time_s": 8.2,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.000368992284450073,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 84,
+        "time_s": 8.3,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0005499352882351413,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 85,
+        "time_s": 8.4,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0001984964859882897,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 86,
+        "time_s": 8.5,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0005292884633778476,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 87,
+        "time_s": 8.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0010026645262826565,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 88,
+        "time_s": 8.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0006019767372890157,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 89,
+        "time_s": 8.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0007436162160649032,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 90,
+        "time_s": 8.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0005838254831008523,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 91,
+        "time_s": 9.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0005178301977235342,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 92,
+        "time_s": 9.1,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0002876978038225052,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 93,
+        "time_s": 9.2,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.00031203536710051123,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 94,
+        "time_s": 9.3,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.000624934023578063,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 95,
+        "time_s": 9.4,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0012811720571375897,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 96,
+        "time_s": 9.5,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0003457290899274642,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 97,
+        "time_s": 9.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.0006935839943718516,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 98,
+        "time_s": 9.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.00047074042356366085,
+        "shake": 0.0006675574321658449,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          813.6995849609375,
+          469.3544616699219,
+          848.71435546875,
+          488.7138977050781
+        ]
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 99,
+        "time_s": 9.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.00047074042356366085,
+        "shake": 0.0004113928318429799,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 100,
+        "time_s": 9.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.00043055324410141873,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      }
+    ],
+    "dash_a": [
+      {
+        "camera": "dash_a",
+        "frame_id": 1,
+        "time_s": 0.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.002203048252587691,
+        "near_area": 0.023468320415976147,
+        "shake": 0.0,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          362.48614501953125,
+          475.73236083984375,
+          575.4411010742188,
+          634.4249877929688
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 2,
+        "time_s": 0.1,
+        "pair": 0.0,
+        "ego_impact": 0.03961733977065128,
+        "loom": 0.00033176565658787004,
+        "near_area": 0.02658784426056231,
+        "shake": 0.3248389944259716,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          2.689980983734131,
+          478.7135009765625,
+          174.3909912109375,
+          701.697021484375
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 3,
+        "time_s": 0.2,
+        "pair": 0.0,
+        "ego_impact": 0.019702199494639354,
+        "loom": 0.0006481126692604319,
+        "near_area": 0.031699261923968394,
+        "shake": 0.04188998271496014,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          8.785884857177734,
+          482.3448181152344,
+          200.1083984375,
+          720.93115234375
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 4,
+        "time_s": 0.3,
+        "pair": 0.0,
+        "ego_impact": 0.02399048069485553,
+        "loom": 0.0010598197295358703,
+        "near_area": 0.038568912068899876,
+        "shake": 0.014441344967903965,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          7.377216339111328,
+          483.8646545410156,
+          216.5381622314453,
+          749.3981323242188
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 5,
+        "time_s": 0.4,
+        "pair": 0.0,
+        "ego_impact": 0.02247718037620268,
+        "loom": 6.372115726856449e-05,
+        "near_area": 0.038977615604762005,
+        "shake": 0.028513590831629656,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          5.237115383148193,
+          482.6900634765625,
+          220.00843811035156,
+          744.0274047851562
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 6,
+        "time_s": 0.5,
+        "pair": 0.0,
+        "ego_impact": 0.025832447287804535,
+        "loom": 0.0,
+        "near_area": 0.038977615604762005,
+        "shake": 0.04380867421890905,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.33369845151901245,
+          488.48016357421875,
+          204.20689392089844,
+          750.646484375
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 7,
+        "time_s": 0.6,
+        "pair": 0.0,
+        "ego_impact": 0.02624555345486333,
+        "loom": 0.0,
+        "near_area": 0.03711714275424007,
+        "shake": 0.025239235054734865,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          512.06103515625,
+          163.81625366210938,
+          769.3151245117188
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 8,
+        "time_s": 0.7,
+        "pair": 0.0,
+        "ego_impact": 0.021259711176894455,
+        "loom": 0.0,
+        "near_area": 0.029265556359354458,
+        "shake": 0.05985848139528841,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          619.949462890625,
+          477.21075439453125,
+          815.1046142578125,
+          626.1173706054688
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 9,
+        "time_s": 0.8,
+        "pair": 0.0,
+        "ego_impact": 0.013694092775441188,
+        "loom": 0.0,
+        "near_area": 0.020180481407098057,
+        "shake": 0.06459779464053375,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          646.130126953125,
+          477.6359558105469,
+          839.0377197265625,
+          624.4552612304688
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 10,
+        "time_s": 0.9,
+        "pair": 0.0,
+        "ego_impact": 0.010458409844873713,
+        "loom": 4.680345798022496e-05,
+        "near_area": 0.020246367730001092,
+        "shake": 0.03345103585041944,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          665.387451171875,
+          475.33782958984375,
+          858.2468872070312,
+          626.5089111328125
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 11,
+        "time_s": 1.0,
+        "pair": 0.0,
+        "ego_impact": 0.01577222836883679,
+        "loom": 0.0,
+        "near_area": 0.020246367730001092,
+        "shake": 0.06922224134694976,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          678.1067504882812,
+          471.9627685546875,
+          872.1815185546875,
+          621.6339111328125
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 12,
+        "time_s": 1.1,
+        "pair": 0.0,
+        "ego_impact": 0.012451410890941483,
+        "loom": 0.0,
+        "near_area": 0.02017180019589141,
+        "shake": 0.032425819684528845,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          687.1033935546875,
+          467.7071228027344,
+          878.1209716796875,
+          617.7222290039062
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 13,
+        "time_s": 1.2,
+        "pair": 0.0,
+        "ego_impact": 0.011991926884668686,
+        "loom": 0.0,
+        "near_area": 0.019899668242161474,
+        "shake": 0.0396871003949501,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          693.8390502929688,
+          464.966796875,
+          879.4708862304688,
+          609.155029296875
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 14,
+        "time_s": 1.3,
+        "pair": 0.0,
+        "ego_impact": 0.009867275554500489,
+        "loom": 0.0,
+        "near_area": 0.01858744882295529,
+        "shake": 0.018136183239883828,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          698.0916137695312,
+          464.9897155761719,
+          879.447509765625,
+          604.4327392578125
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 15,
+        "time_s": 1.4,
+        "pair": 0.0,
+        "ego_impact": 0.011032119195581367,
+        "loom": 0.0,
+        "near_area": 0.017561676736241982,
+        "shake": 0.02009654635142715,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          703.8162841796875,
+          466.8690185546875,
+          878.6411743164062,
+          602.8439331054688
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "pair": 0.0,
+        "ego_impact": 0.009749200308329972,
+        "loom": 0.0,
+        "near_area": 0.01650819409561809,
+        "shake": 0.020397151652526584,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          709.8753662109375,
+          468.19036865234375,
+          878.9910278320312,
+          599.1603393554688
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 17,
+        "time_s": 1.6,
+        "pair": 0.0,
+        "ego_impact": 0.008550876700020811,
+        "loom": 0.0,
+        "near_area": 0.015381300866634895,
+        "shake": 0.015731130342911265,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          714.368896484375,
+          468.8579406738281,
+          880.0677490234375,
+          598.1552124023438
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 18,
+        "time_s": 1.7,
+        "pair": 0.0,
+        "ego_impact": 0.007870632448452044,
+        "loom": 0.0,
+        "near_area": 0.01487806219572667,
+        "shake": 0.02031206636482164,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          716.0919189453125,
+          468.659423828125,
+          880.8654174804688,
+          597.2406616210938
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 19,
+        "time_s": 1.8,
+        "pair": 0.0,
+        "ego_impact": 0.008866544703933676,
+        "loom": 0.0,
+        "near_area": 0.014713041942450218,
+        "shake": 0.015506096040537392,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          717.9071044921875,
+          466.4064636230469,
+          881.7338256835938,
+          595.7012939453125
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 20,
+        "time_s": 1.9,
+        "pair": 0.0,
+        "ego_impact": 0.007713587076632271,
+        "loom": 1.416022427374192e-05,
+        "near_area": 0.01494653414992305,
+        "shake": 0.011319271384144874,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          719.5894775390625,
+          463.4903564453125,
+          883.306396484375,
+          594.9551391601562
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 21,
+        "time_s": 2.0,
+        "pair": 0.0,
+        "ego_impact": 0.007315970276723635,
+        "loom": 1.4546314018834775e-05,
+        "near_area": 0.015186003248227968,
+        "shake": 0.012648118422956073,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          719.6809692382812,
+          460.8175048828125,
+          883.4754638671875,
+          594.3253173828125
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 22,
+        "time_s": 2.1,
+        "pair": 0.0,
+        "ego_impact": 0.008425248069218079,
+        "loom": 1.2601433754790032e-05,
+        "near_area": 0.015390695648791735,
+        "shake": 0.007870047611087214,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          720.83642578125,
+          460.7747497558594,
+          884.8709106445312,
+          595.8841552734375
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 23,
+        "time_s": 2.2,
+        "pair": 0.0,
+        "ego_impact": 0.00783741601228527,
+        "loom": 0.0,
+        "near_area": 0.015390695648791735,
+        "shake": 0.007914684531921004,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          719.8655395507812,
+          464.0091857910156,
+          885.3782958984375,
+          597.1764526367188
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "pair": 0.0,
+        "ego_impact": 0.007149680779149915,
+        "loom": 1.8804656507644795e-05,
+        "near_area": 0.015607381775637624,
+        "shake": 0.004639661027996391,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          717.736328125,
+          466.2242126464844,
+          886.7066040039062,
+          599.2335815429688
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 25,
+        "time_s": 2.4,
+        "pair": 0.0,
+        "ego_impact": 0.006828558613122669,
+        "loom": 1.4627545709659196e-05,
+        "near_area": 0.015838271019975137,
+        "shake": 0.004541544318472043,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          716.48828125,
+          468.2502136230469,
+          886.501220703125,
+          602.3994750976562
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 26,
+        "time_s": 2.5,
+        "pair": 0.0,
+        "ego_impact": 0.0071582874553060135,
+        "loom": 1.4043917651536985e-05,
+        "near_area": 0.016056929230550306,
+        "shake": 0.01399143758048074,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          715.582763671875,
+          467.618408203125,
+          886.8004760742188,
+          602.6627197265625
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 27,
+        "time_s": 2.6,
+        "pair": 0.0,
+        "ego_impact": 0.007182388671647662,
+        "loom": 1.2060420578780695e-05,
+        "near_area": 0.0162425591620539,
+        "shake": 0.0033789742531644203,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          714.958984375,
+          467.1790771484375,
+          886.9299926757812,
+          603.1862182617188
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 28,
+        "time_s": 2.7,
+        "pair": 0.0,
+        "ego_impact": 0.008723682926921881,
+        "loom": 1.2700713346670068e-05,
+        "near_area": 0.01643574651342092,
+        "shake": 0.010243284170105785,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          713.6349487304688,
+          466.4573974609375,
+          887.2992553710938,
+          602.7402954101562
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 29,
+        "time_s": 2.8,
+        "pair": 0.0,
+        "ego_impact": 0.009014274914491485,
+        "loom": 1.2449526846099555e-05,
+        "near_area": 0.01662298019088339,
+        "shake": 0.015082973766579891,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          710.9390258789062,
+          464.226806640625,
+          886.612060546875,
+          600.4861450195312
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 30,
+        "time_s": 2.9,
+        "pair": 0.0,
+        "ego_impact": 0.009737446908074177,
+        "loom": 1.0961671904176944e-05,
+        "near_area": 0.01678623407875291,
+        "shake": 0.01076505783535866,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          709.82080078125,
+          462.73748779296875,
+          886.8496704101562,
+          599.2811889648438
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 31,
+        "time_s": 3.0,
+        "pair": 0.0,
+        "ego_impact": 0.010521687310508263,
+        "loom": 3.1200795917150424e-05,
+        "near_area": 0.01723871552766197,
+        "shake": 0.01983106559070266,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          709.7416381835938,
+          463.34088134765625,
+          888.2357177734375,
+          602.4141235351562
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "pair": 0.022422738843193686,
+        "ego_impact": 0.009117184963374214,
+        "loom": 3.960161322413645e-05,
+        "near_area": 0.017795071990361126,
+        "shake": 0.010617785911009125,
+        "pair_ids": [
+          1,
+          8
+        ],
+        "pair_boxes": [
+          [
+            712.3207397460938,
+            463.2743225097656,
+            894.4194946289062,
+            603.994140625
+          ],
+          [
+            489.2196044921875,
+            450.178955078125,
+            743.3314208984375,
+            539.489501953125
+          ]
+        ],
+        "near_box": [
+          712.3207397460938,
+          463.2743225097656,
+          894.4194946289062,
+          603.994140625
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 33,
+        "time_s": 3.2,
+        "pair": 0.06083881193654247,
+        "ego_impact": 0.008251022710033471,
+        "loom": 0.00011419839138421957,
+        "near_area": 0.01927615558699472,
+        "shake": 0.004813829146503772,
+        "pair_ids": [
+          1,
+          8
+        ],
+        "pair_boxes": [
+          [
+            715.5200805664062,
+            463.6515197753906,
+            910.62353515625,
+            605.9230346679688
+          ],
+          [
+            552.678466796875,
+            450.490966796875,
+            770.58984375,
+            543.6727905273438
+          ]
+        ],
+        "near_box": [
+          715.5200805664062,
+          463.6515197753906,
+          910.62353515625,
+          605.9230346679688
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 34,
+        "time_s": 3.3,
+        "pair": 0.07692592266788133,
+        "ego_impact": 0.012319717781022588,
+        "loom": 0.000151558482111849,
+        "near_area": 0.02107408077012644,
+        "shake": 0.010026146099423492,
+        "pair_ids": [
+          1,
+          8
+        ],
+        "pair_boxes": [
+          [
+            723.5947875976562,
+            466.6626892089844,
+            935.3279418945312,
+            609.98779296875
+          ],
+          [
+            622.775146484375,
+            451.6952819824219,
+            813.3426513671875,
+            548.5762329101562
+          ]
+        ],
+        "near_box": [
+          723.5947875976562,
+          466.6626892089844,
+          935.3279418945312,
+          609.98779296875
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 35,
+        "time_s": 3.4,
+        "pair": 0.11604219648428059,
+        "ego_impact": 0.01763908324258755,
+        "loom": 0.00024227460865230868,
+        "near_area": 0.023636577485263762,
+        "shake": 0.010663534169717262,
+        "pair_ids": [
+          1,
+          8
+        ],
+        "pair_boxes": [
+          [
+            734.6971435546875,
+            466.6334228515625,
+            969.7574462890625,
+            611.4331665039062
+          ],
+          [
+            707.02880859375,
+            453.2572937011719,
+            874.7025756835938,
+            537.8310546875
+          ]
+        ],
+        "near_box": [
+          734.6971435546875,
+          466.6334228515625,
+          969.7574462890625,
+          611.4331665039062
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 36,
+        "time_s": 3.5,
+        "pair": 0.0,
+        "ego_impact": 0.016164114157742108,
+        "loom": 0.0003227814190494784,
+        "near_area": 0.02666306235379177,
+        "shake": 0.009656917724178012,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          754.2129516601562,
+          465.797607421875,
+          1011.2061767578125,
+          615.1976928710938
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 37,
+        "time_s": 3.6,
+        "pair": 0.08455669584037336,
+        "ego_impact": 0.02107492342046273,
+        "loom": 0.00037057962353044847,
+        "near_area": 0.029774603560217657,
+        "shake": 0.02717513242637,
+        "pair_ids": [
+          1,
+          10
+        ],
+        "pair_boxes": [
+          [
+            779.15625,
+            466.1206359863281,
+            1063.7845458984375,
+            616.7572021484375
+          ],
+          [
+            956.0497436523438,
+            455.786865234375,
+            1232.8695068359375,
+            566.4570922851562
+          ]
+        ],
+        "near_box": [
+          779.15625,
+          466.1206359863281,
+          1063.7845458984375,
+          616.7572021484375
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 38,
+        "time_s": 3.7,
+        "pair": 0.06768477128525466,
+        "ego_impact": 0.02334846843723009,
+        "loom": 0.00045127188297915995,
+        "near_area": 0.03317526845321991,
+        "shake": 0.009585776562926243,
+        "pair_ids": [
+          1,
+          10
+        ],
+        "pair_boxes": [
+          [
+            811.2568969726562,
+            465.2269287109375,
+            1126.0552978515625,
+            616.982421875
+          ],
+          [
+            1036.867431640625,
+            452.02325439453125,
+            1355.817138671875,
+            572.9972534179688
+          ]
+        ],
+        "near_box": [
+          811.2568969726562,
+          465.2269287109375,
+          1126.0552978515625,
+          616.982421875
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 39,
+        "time_s": 3.8,
+        "pair": 0.05063286218736766,
+        "ego_impact": 0.031764390495381406,
+        "loom": 0.0006354842689632433,
+        "near_area": 0.0374207971280182,
+        "shake": 0.008994823576370495,
+        "pair_ids": [
+          1,
+          10
+        ],
+        "pair_boxes": [
+          [
+            850.5159912109375,
+            464.4027099609375,
+            1193.438232421875,
+            621.5402221679688
+          ],
+          [
+            1139.666015625,
+            449.3836364746094,
+            1516.46630859375,
+            578.6099853515625
+          ]
+        ],
+        "near_box": [
+          850.5159912109375,
+          464.4027099609375,
+          1193.438232421875,
+          621.5402221679688
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "pair": 0.0,
+        "ego_impact": 0.034481895870393846,
+        "loom": 0.0005868967292018492,
+        "near_area": 0.0409994810198783,
+        "shake": 0.023787587386700778,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          901.1088256835938,
+          462.6887512207031,
+          1269.9310302734375,
+          622.7638549804688
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 41,
+        "time_s": 4.0,
+        "pair": 0.0,
+        "ego_impact": 0.021258446791332916,
+        "loom": 0.0008259028471941834,
+        "near_area": 0.04553401846584165,
+        "shake": 0.006338080143284707,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          964.8248901367188,
+          462.8842468261719,
+          1361.346923828125,
+          628.2445068359375
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 42,
+        "time_s": 4.1,
+        "pair": 0.0,
+        "ego_impact": 0.031468092785706184,
+        "loom": 0.0012053388654457197,
+        "near_area": 0.051396913629780626,
+        "shake": 0.011712445451967977,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1042.0504150390625,
+          462.75262451171875,
+          1467.20166015625,
+          636.8355102539062
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 43,
+        "time_s": 4.2,
+        "pair": 0.0,
+        "ego_impact": 0.028835626680989723,
+        "loom": 0.00042682673811509595,
+        "near_area": 0.053395340523992973,
+        "shake": 0.0044388644588668905,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1131.55419921875,
+          466.34893798828125,
+          1562.03759765625,
+          644.96044921875
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 44,
+        "time_s": 4.3,
+        "pair": 0.0,
+        "ego_impact": 0.033732324127524006,
+        "loom": 0.0,
+        "near_area": 0.053395340523992973,
+        "shake": 0.02036268631371564,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1234.1513671875,
+          468.74322509765625,
+          1600.0,
+          652.1978149414062
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 45,
+        "time_s": 4.4,
+        "pair": 0.0,
+        "ego_impact": 0.02689398191245019,
+        "loom": 0.0,
+        "near_area": 0.04660875755382909,
+        "shake": 0.003214829059972104,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1353.2508544921875,
+          469.2348937988281,
+          1600.0,
+          650.9412841796875
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 46,
+        "time_s": 4.5,
+        "pair": 0.0,
+        "ego_impact": 0.015029890790144973,
+        "loom": 0.0,
+        "near_area": 0.0311360392776292,
+        "shake": 0.0115999827668365,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 47,
+        "time_s": 4.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.012299762807397549,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 48,
+        "time_s": 4.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.05933514401015492,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 49,
+        "time_s": 4.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.05296410186774464,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 50,
+        "time_s": 4.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.07429105983014209,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 51,
+        "time_s": 5.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.24540673485274347,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 52,
+        "time_s": 5.1,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.23623871217701756,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 53,
+        "time_s": 5.2,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.10352196140251042,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 54,
+        "time_s": 5.3,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.11792288736096297,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 55,
+        "time_s": 5.4,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.05485605131115732,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 56,
+        "time_s": 5.5,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.11838586307482037,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 57,
+        "time_s": 5.6,
+        "pair": 0.0,
+        "ego_impact": 0.02694363276233005,
+        "loom": 0.0006326158915464776,
+        "near_area": 0.01257592831112755,
+        "shake": 0.35357599265825096,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1447.675048828125,
+          478.7060241699219,
+          1599.39697265625,
+          598.0647583007812
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 58,
+        "time_s": 5.7,
+        "pair": 0.0,
+        "ego_impact": 0.0377323863740342,
+        "loom": 0.0008584337778496445,
+        "near_area": 0.022229950784715926,
+        "shake": 0.22789753619582478,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1264.01220703125,
+          475.8963623046875,
+          1507.835205078125,
+          607.1847534179688
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 59,
+        "time_s": 5.8,
+        "pair": 0.0,
+        "ego_impact": 0.020475713892027934,
+        "loom": 0.00017885891103702338,
+        "near_area": 0.024086382630278562,
+        "shake": 0.02004994585124848,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1106.6427001953125,
+          473.4601135253906,
+          1361.71728515625,
+          609.4375610351562
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 60,
+        "time_s": 5.9,
+        "pair": 0.0,
+        "ego_impact": 0.03822122169364673,
+        "loom": 0.001546739312760342,
+        "near_area": 0.03510231717114544,
+        "shake": 0.13918973045284494,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1254.6580810546875,
+          491.5978088378906,
+          1513.8096923828125,
+          686.6470947265625
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 61,
+        "time_s": 6.0,
+        "pair": 0.0,
+        "ego_impact": 0.03682777537978275,
+        "loom": 0.0,
+        "near_area": 0.03510231717114544,
+        "shake": 0.1447063953528852,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1129.0814208984375,
+          483.5348205566406,
+          1384.8568115234375,
+          680.9622192382812
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 62,
+        "time_s": 6.1,
+        "pair": 0.0918931648922764,
+        "ego_impact": 0.04373113593115457,
+        "loom": 0.0,
+        "near_area": 0.03506740973463489,
+        "shake": 0.20150696928143585,
+        "pair_ids": [
+          13,
+          14
+        ],
+        "pair_boxes": [
+          [
+            1036.6456298828125,
+            477.14141845703125,
+            1272.155029296875,
+            658.3464965820312
+          ],
+          [
+            1183.5716552734375,
+            455.600830078125,
+            1288.1492919921875,
+            517.1760864257812
+          ]
+        ],
+        "near_box": [
+          659.2702026367188,
+          455.20654296875,
+          946.5407104492188,
+          615.0256958007812
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 63,
+        "time_s": 6.2,
+        "pair": 0.1019584292800587,
+        "ego_impact": 0.054675301959086736,
+        "loom": 0.0009975674196307353,
+        "near_area": 0.03838071102681958,
+        "shake": 0.25805631448570915,
+        "pair_ids": [
+          13,
+          14
+        ],
+        "pair_boxes": [
+          [
+            977.5783081054688,
+            476.0699768066406,
+            1201.498046875,
+            646.7221069335938
+          ],
+          [
+            1121.1995849609375,
+            451.5934143066406,
+            1213.3111572265625,
+            508.6612548828125
+          ]
+        ],
+        "near_box": [
+          541.9200439453125,
+          455.0411071777344,
+          858.3230590820312,
+          629.7177734375
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 64,
+        "time_s": 6.3,
+        "pair": 0.07062621814367677,
+        "ego_impact": 0.050954845950025814,
+        "loom": 0.0015791322730247994,
+        "near_area": 0.046813766109989954,
+        "shake": 0.1725971738227635,
+        "pair_ids": [
+          13,
+          14
+        ],
+        "pair_boxes": [
+          [
+            934.9757690429688,
+            468.10760498046875,
+            1145.5654296875,
+            633.6188354492188
+          ],
+          [
+            1083.99853515625,
+            448.7402038574219,
+            1205.310302734375,
+            500.2019348144531
+          ]
+        ],
+        "near_box": [
+          439.4057922363281,
+          452.32684326171875,
+          790.7355346679688,
+          644.2030639648438
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 65,
+        "time_s": 6.4,
+        "pair": 0.05206259327451675,
+        "ego_impact": 0.03947609478909755,
+        "loom": 0.002122596691266084,
+        "near_area": 0.056247884062374943,
+        "shake": 0.11956278115898857,
+        "pair_ids": [
+          13,
+          14
+        ],
+        "pair_boxes": [
+          [
+            906.12255859375,
+            463.8089904785156,
+            1102.788330078125,
+            619.3162841796875
+          ],
+          [
+            1058.1458740234375,
+            446.40325927734375,
+            1194.6436767578125,
+            496.6404724121094
+          ]
+        ],
+        "near_box": [
+          344.84075927734375,
+          452.8717041015625,
+          733.84521484375,
+          661.0877075195312
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 66,
+        "time_s": 6.5,
+        "pair": 0.020377257237274873,
+        "ego_impact": 0.044450372167580285,
+        "loom": 0.00371109884188506,
+        "near_area": 0.0695815206609731,
+        "shake": 0.09589088349691079,
+        "pair_ids": [
+          13,
+          14
+        ],
+        "pair_boxes": [
+          [
+            888.305419921875,
+            460.8356018066406,
+            1071.10302734375,
+            606.3242797851562
+          ],
+          [
+            1056.344970703125,
+            444.4101867675781,
+            1196.8292236328125,
+            493.6730651855469
+          ]
+        ],
+        "near_box": [
+          246.73892211914062,
+          453.26708984375,
+          687.0504150390625,
+          680.8273315429688
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 67,
+        "time_s": 6.6,
+        "pair": 0.0,
+        "ego_impact": 0.05845570437816646,
+        "loom": 0.005414498054380637,
+        "near_area": 0.0854269284118937,
+        "shake": 0.10152374627450476,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          152.38156127929688,
+          457.8935546875,
+          648.7341918945312,
+          705.7310180664062
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 68,
+        "time_s": 6.7,
+        "pair": 0.0,
+        "ego_impact": 0.039350816857257095,
+        "loom": 0.0077602580887533345,
+        "near_area": 0.10406902260664137,
+        "shake": 0.012359275317375828,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          53.81644058227539,
+          463.1419982910156,
+          608.4331665039062,
+          733.3455200195312
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 69,
+        "time_s": 6.8,
+        "pair": 0.0,
+        "ego_impact": 0.04141398979325732,
+        "loom": 0.006021624614133483,
+        "near_area": 0.11694211116734878,
+        "shake": 0.006502765289143918,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          10.76766586303711,
+          469.3243713378906,
+          567.5674438476562,
+          771.760986328125
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 70,
+        "time_s": 6.9,
+        "pair": 0.0,
+        "ego_impact": 0.0628251360830849,
+        "loom": 0.003298455864680841,
+        "near_area": 0.12361304133203295,
+        "shake": 0.035070057216914974,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          472.3251647949219,
+          521.75,
+          813.4900512695312
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 71,
+        "time_s": 7.0,
+        "pair": 0.0,
+        "ego_impact": 0.04899890179360016,
+        "loom": 0.002497563995991281,
+        "near_area": 0.12847313146810047,
+        "shake": 0.025066274434079546,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          476.87469482421875,
+          469.6842041015625,
+          870.7591552734375
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 72,
+        "time_s": 7.1,
+        "pair": 0.0,
+        "ego_impact": 0.04422019259101385,
+        "loom": 0.0,
+        "near_area": 0.12847313146810047,
+        "shake": 0.009417358938634397,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          483.81085205078125,
+          399.5518798828125,
+          870.42822265625
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 73,
+        "time_s": 7.2,
+        "pair": 0.0,
+        "ego_impact": 0.04476740598675872,
+        "loom": 0.0,
+        "near_area": 0.10727340084775351,
+        "shake": 0.01746272946302021,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          496.7601013183594,
+          304.85089111328125,
+          862.6982421875
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 74,
+        "time_s": 7.3,
+        "pair": 0.0,
+        "ego_impact": 0.02790416529864977,
+        "loom": 0.0,
+        "near_area": 0.07746983912242705,
+        "shake": 0.00674949510531071,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          537.3359375,
+          167.8966522216797,
+          886.2805786132812
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 75,
+        "time_s": 7.4,
+        "pair": 0.0,
+        "ego_impact": 0.010153106200785272,
+        "loom": 0.0,
+        "near_area": 0.04068516462056626,
+        "shake": 0.02989029866701308,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          776.6888427734375,
+          466.89385986328125,
+          898.4835815429688,
+          562.80322265625
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 76,
+        "time_s": 7.5,
+        "pair": 0.0,
+        "ego_impact": 0.003588605262124694,
+        "loom": 0.0,
+        "near_area": 0.008111983185362381,
+        "shake": 0.035027839884012126,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          770.002685546875,
+          466.6943359375,
+          886.5655517578125,
+          559.579345703125
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 77,
+        "time_s": 7.6,
+        "pair": 0.0,
+        "ego_impact": 0.000984049990529741,
+        "loom": 0.0,
+        "near_area": 0.0075187103932723405,
+        "shake": 0.02186200157824465,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          761.5779418945312,
+          466.92047119140625,
+          876.9061889648438,
+          557.5711059570312
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 78,
+        "time_s": 7.7,
+        "pair": 0.0,
+        "ego_impact": 0.0030664805710769846,
+        "loom": 2.9099782268487373e-06,
+        "near_area": 0.007358982208863987,
+        "shake": 0.04200917724961773,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          758.526611328125,
+          461.8840026855469,
+          873.3192749023438,
+          554.1976928710938
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 79,
+        "time_s": 7.8,
+        "pair": 0.0,
+        "ego_impact": 0.0014878205581115066,
+        "loom": 4.134858574293476e-06,
+        "near_area": 0.007496868401892586,
+        "shake": 0.01302374788487464,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          759.6940307617188,
+          457.6533508300781,
+          876.3367309570312,
+          550.2051391601562
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 80,
+        "time_s": 7.9,
+        "pair": 0.0,
+        "ego_impact": 0.0020371353955349987,
+        "loom": 1.461008203507158e-05,
+        "near_area": 0.007955960727017373,
+        "shake": 0.02011214649280992,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          766.8796997070312,
+          457.6678466796875,
+          896.3656616210938,
+          546.145263671875
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 81,
+        "time_s": 8.0,
+        "pair": 0.0,
+        "ego_impact": 0.002107793235668838,
+        "loom": 3.302905641829888e-05,
+        "near_area": 0.008885280219543105,
+        "shake": 0.013739450907626976,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          776.615234375,
+          456.1615295410156,
+          924.254150390625,
+          542.8243408203125
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 82,
+        "time_s": 8.1,
+        "pair": 0.0,
+        "ego_impact": 0.0032305593470282183,
+        "loom": 3.167944059267363e-05,
+        "near_area": 0.009701623974846573,
+        "shake": 0.006827582422311158,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          795.3610229492188,
+          455.1328125,
+          959.053955078125,
+          540.4776000976562
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 83,
+        "time_s": 8.2,
+        "pair": 0.0,
+        "ego_impact": 0.0036639030551767707,
+        "loom": 3.5040433430493383e-05,
+        "near_area": 0.010533283746697836,
+        "shake": 0.012444866984130483,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          819.0350952148438,
+          455.90008544921875,
+          1001.6317749023438,
+          538.968017578125
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 84,
+        "time_s": 8.3,
+        "pair": 0.0,
+        "ego_impact": 0.003343803069994754,
+        "loom": 1.559582770632008e-05,
+        "near_area": 0.010891272843349726,
+        "shake": 0.008186862028919623,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          850.4168090820312,
+          456.996826171875,
+          1044.023681640625,
+          538.00341796875
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 85,
+        "time_s": 8.4,
+        "pair": 0.0,
+        "ego_impact": 0.00505753327223822,
+        "loom": 5.146898220251419e-05,
+        "near_area": 0.01196654138860241,
+        "shake": 0.011491277071169653,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          888.7134399414062,
+          458.11065673828125,
+          1104.563232421875,
+          537.943115234375
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 86,
+        "time_s": 8.5,
+        "pair": 0.0,
+        "ego_impact": 0.005602074368104999,
+        "loom": 4.820509992300002e-05,
+        "near_area": 0.01290069819171913,
+        "shake": 0.015419566961115043,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          937.1774291992188,
+          459.37200927734375,
+          1171.6009521484375,
+          538.6174926757812
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 87,
+        "time_s": 8.6,
+        "pair": 0.0,
+        "ego_impact": 0.005110855521162836,
+        "loom": 0.00010231424273459007,
+        "near_area": 0.014647029164161843,
+        "shake": 0.0067988417981257425,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          992.8400268554688,
+          459.48529052734375,
+          1248.477783203125,
+          541.9915771484375
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 88,
+        "time_s": 8.7,
+        "pair": 0.0,
+        "ego_impact": 0.005308011706170355,
+        "loom": 0.0001161852742908869,
+        "near_area": 0.01641637905960799,
+        "shake": 0.01670186790883062,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1058.97265625,
+          458.1110534667969,
+          1332.342041015625,
+          544.5859375
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 89,
+        "time_s": 8.8,
+        "pair": 0.0,
+        "ego_impact": 0.006318181140700795,
+        "loom": 0.00017805350621049573,
+        "near_area": 0.0187858902208714,
+        "shake": 0.009132521520220397,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1128.9085693359375,
+          456.87530517578125,
+          1421.97412109375,
+          549.1812133789062
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 90,
+        "time_s": 8.9,
+        "pair": 0.0,
+        "ego_impact": 0.008478503126348746,
+        "loom": 0.0,
+        "near_area": 0.0187858902208714,
+        "shake": 0.011371699289428758,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1209.46875,
+          455.3913269042969,
+          1495.8035888671875,
+          548.7144775390625
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 91,
+        "time_s": 9.0,
+        "pair": 0.0,
+        "ego_impact": 0.005683438896318918,
+        "loom": 0.00019190839061969403,
+        "near_area": 0.020857002118498915,
+        "shake": 0.013907562566881977,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1294.315185546875,
+          458.37213134765625,
+          1584.429931640625,
+          561.89697265625
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 92,
+        "time_s": 9.1,
+        "pair": 0.0,
+        "ego_impact": 0.004276048388776971,
+        "loom": 0.0,
+        "near_area": 0.020857002118498915,
+        "shake": 0.010592980992695867,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1389.141357421875,
+          459.1824951171875,
+          1600.0,
+          567.7380981445312
+        ]
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 93,
+        "time_s": 9.2,
+        "pair": 0.0,
+        "ego_impact": 0.003989247863636064,
+        "loom": 0.0,
+        "near_area": 0.01589575492958021,
+        "shake": 0.011929621396851525,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 94,
+        "time_s": 9.3,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.007461170094410169,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 95,
+        "time_s": 9.4,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.00279564807260585,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 96,
+        "time_s": 9.5,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.02143711435916922,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 97,
+        "time_s": 9.6,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.015534956314813412,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 98,
+        "time_s": 9.7,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.009420648170735993,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 99,
+        "time_s": 9.8,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.09985820192393752,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 100,
+        "time_s": 9.9,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.0,
+        "near_area": 0.0,
+        "shake": 0.19288206569437516,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": null
+      }
+    ],
+    "dash_b": [
+      {
+        "camera": "dash_b",
+        "frame_id": 1,
+        "time_s": 0.0,
+        "pair": 0.0,
+        "ego_impact": 0.0,
+        "loom": 0.03470604113817495,
+        "near_area": 0.09314778733036946,
+        "shake": 0.0,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          483.28350830078125,
+          495.8513488769531,
+          753.7936401367188
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 2,
+        "time_s": 0.1,
+        "pair": 0.0,
+        "ego_impact": 0.04283374176903944,
+        "loom": 0.0007925035681471138,
+        "near_area": 0.09522832268426493,
+        "shake": 0.018385304359636326,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          485.9822082519531,
+          479.3884582519531,
+          772.0316162109375
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 3,
+        "time_s": 0.2,
+        "pair": 0.005250599357950872,
+        "ego_impact": 0.03937905705787959,
+        "loom": 0.0014716335541855744,
+        "near_area": 0.09894657555441178,
+        "shake": 0.01232432319547388,
+        "pair_ids": [
+          1,
+          3
+        ],
+        "pair_boxes": [
+          [
+            0.0,
+            486.8205261230469,
+            462.8332214355469,
+            794.6702270507812
+          ],
+          [
+            436.39117431640625,
+            341.1975402832031,
+            684.1314086914062,
+            571.9653930664062
+          ]
+        ],
+        "near_box": [
+          0.0,
+          486.8205261230469,
+          462.8332214355469,
+          794.6702270507812
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 4,
+        "time_s": 0.3,
+        "pair": 0.003237313708327528,
+        "ego_impact": 0.05092163156037039,
+        "loom": 0.00258649785172398,
+        "near_area": 0.10509909713237145,
+        "shake": 0.007956750484221363,
+        "pair_ids": [
+          1,
+          3
+        ],
+        "pair_boxes": [
+          [
+            0.4290255308151245,
+            486.08099365234375,
+            440.6714172363281,
+            829.852294921875
+          ],
+          [
+            423.3147888183594,
+            338.2831115722656,
+            681.3423461914062,
+            576.3670654296875
+          ]
+        ],
+        "near_box": [
+          0.4290255308151245,
+          486.08099365234375,
+          440.6714172363281,
+          829.852294921875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 5,
+        "time_s": 0.4,
+        "pair": 0.002578675926942047,
+        "ego_impact": 0.061580370022308484,
+        "loom": 0.0016675041308078114,
+        "near_area": 0.1089262377844421,
+        "shake": 0.017137734770556325,
+        "pair_ids": [
+          1,
+          3
+        ],
+        "pair_boxes": [
+          [
+            0.7558881044387817,
+            493.4029235839844,
+            411.7520751953125,
+            875.0458374023438
+          ],
+          [
+            402.7619323730469,
+            331.31829833984375,
+            678.5032348632812,
+            582.2125244140625
+          ]
+        ],
+        "near_box": [
+          0.7558881044387817,
+          493.4029235839844,
+          411.7520751953125,
+          875.0458374023438
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 6,
+        "time_s": 0.5,
+        "pair": 0.0,
+        "ego_impact": 0.060376784189202254,
+        "loom": 0.0,
+        "near_area": 0.1089262377844421,
+        "shake": 0.0404682861408114,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          494.66278076171875,
+          373.3665771484375,
+          897.465087890625
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 7,
+        "time_s": 0.6,
+        "pair": 0.0,
+        "ego_impact": 0.05913700214012603,
+        "loom": 0.0,
+        "near_area": 0.1044395268612593,
+        "shake": 0.03736944777363522,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1.0833600759506226,
+          500.6241455078125,
+          324.3188781738281,
+          900.0
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 8,
+        "time_s": 0.7,
+        "pair": 0.0,
+        "ego_impact": 0.053560341882026956,
+        "loom": 0.0,
+        "near_area": 0.08964754252955887,
+        "shake": 0.008611274120943676,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          317.981689453125,
+          313.0984191894531,
+          666.6484985351562,
+          608.9160766601562
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 9,
+        "time_s": 0.8,
+        "pair": 0.0,
+        "ego_impact": 0.05432244084405986,
+        "loom": 0.004023436862173968,
+        "near_area": 0.08365075728166849,
+        "shake": 0.018646037402323328,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          282.682861328125,
+          299.50640869140625,
+          660.580078125,
+          618.2626342773438
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 10,
+        "time_s": 0.9,
+        "pair": 0.00651169479773221,
+        "ego_impact": 0.04122628019649132,
+        "loom": 0.0063935356704785985,
+        "near_area": 0.09968509015125229,
+        "shake": 0.015715545069207658,
+        "pair_ids": [
+          2,
+          9
+        ],
+        "pair_boxes": [
+          [
+            697.88720703125,
+            474.0865783691406,
+            901.307861328125,
+            652.5902099609375
+          ],
+          [
+            715.5712890625,
+            454.7330017089844,
+            749.8118896484375,
+            478.86798095703125
+          ]
+        ],
+        "near_box": [
+          235.6979522705078,
+          284.2820129394531,
+          650.319580078125,
+          630.492919921875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 11,
+        "time_s": 1.0,
+        "pair": 0.006296678917834885,
+        "ego_impact": 0.07234725649175276,
+        "loom": 0.01184849099929468,
+        "near_area": 0.12364228795755965,
+        "shake": 0.00818305593231841,
+        "pair_ids": [
+          2,
+          9
+        ],
+        "pair_boxes": [
+          [
+            699.416748046875,
+            474.24755859375,
+            898.8124389648438,
+            648.0609741210938
+          ],
+          [
+            711.193603515625,
+            454.54241943359375,
+            749.490478515625,
+            480.29290771484375
+          ]
+        ],
+        "near_box": [
+          174.394775390625,
+          267.7112731933594,
+          643.2265625,
+          647.47412109375
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 12,
+        "time_s": 1.1,
+        "pair": 0.017664147251882333,
+        "ego_impact": 0.09061928412671304,
+        "loom": 0.020461444127800064,
+        "near_area": 0.15635798798573322,
+        "shake": 0.005390509548028472,
+        "pair_ids": [
+          2,
+          9
+        ],
+        "pair_boxes": [
+          [
+            701.354736328125,
+            474.0906677246094,
+            897.2859497070312,
+            644.9118041992188
+          ],
+          [
+            708.3088989257812,
+            453.7650146484375,
+            748.5838012695312,
+            481.6208190917969
+          ]
+        ],
+        "near_box": [
+          95.69828033447266,
+          248.7394561767578,
+          630.4046630859375,
+          669.8219604492188
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 13,
+        "time_s": 1.2,
+        "pair": 0.016661041904800358,
+        "ego_impact": 0.12268241053854916,
+        "loom": 0.03231134432929427,
+        "near_area": 0.1972999039292008,
+        "shake": 0.006892938704347189,
+        "pair_ids": [
+          2,
+          9
+        ],
+        "pair_boxes": [
+          [
+            703.2548217773438,
+            473.8088684082031,
+            895.3215942382812,
+            641.8870239257812
+          ],
+          [
+            708.3745727539062,
+            455.2369689941406,
+            747.8876342773438,
+            482.21435546875
+          ]
+        ],
+        "near_box": [
+          22.984148025512695,
+          220.53619384765625,
+          615.9299926757812,
+          699.6893310546875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 14,
+        "time_s": 1.3,
+        "pair": 0.01591420740219454,
+        "ego_impact": 0.13943862072749402,
+        "loom": 0.033602423037868465,
+        "near_area": 0.233306621989093,
+        "shake": 0.006187621632042163,
+        "pair_ids": [
+          2,
+          9
+        ],
+        "pair_boxes": [
+          [
+            705.7680053710938,
+            472.84869384765625,
+            893.1709594726562,
+            639.2242431640625
+          ],
+          [
+            707.0131225585938,
+            457.753662109375,
+            745.7017211914062,
+            484.14544677734375
+          ]
+        ],
+        "near_box": [
+          0.0,
+          184.74948120117188,
+          599.1322021484375,
+          745.4963989257812
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 15,
+        "time_s": 1.4,
+        "pair": 0.019275509026425733,
+        "ego_impact": 0.11873786033459643,
+        "loom": 0.041196832073657125,
+        "near_area": 0.2745034540627501,
+        "shake": 0.007591045158463602,
+        "pair_ids": [
+          2,
+          9
+        ],
+        "pair_boxes": [
+          [
+            708.8047485351562,
+            474.46600341796875,
+            891.5642700195312,
+            638.9524536132812
+          ],
+          [
+            706.3347778320312,
+            459.6907958984375,
+            744.50830078125,
+            485.2643127441406
+          ]
+        ],
+        "near_box": [
+          0.0,
+          132.61068725585938,
+          578.6895141601562,
+          815.6798706054688
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "pair": 0.00951389331381832,
+        "ego_impact": 0.15724064521888292,
+        "loom": 0.03471130178713938,
+        "near_area": 0.3092147558498895,
+        "shake": 0.0067577599277848675,
+        "pair_ids": [
+          2,
+          9
+        ],
+        "pair_boxes": [
+          [
+            711.3282470703125,
+            474.1020202636719,
+            887.7113647460938,
+            631.8619384765625
+          ],
+          [
+            703.1476440429688,
+            460.5522766113281,
+            743.3157348632812,
+            485.25030517578125
+          ]
+        ],
+        "near_box": [
+          0.0,
+          72.29322814941406,
+          555.043212890625,
+          874.5177001953125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 17,
+        "time_s": 1.6,
+        "pair": 0.008740108548672618,
+        "ego_impact": 0.12833838962890137,
+        "loom": 0.0074258148216085895,
+        "near_area": 0.3166405706714981,
+        "shake": 0.0073984274833777215,
+        "pair_ids": [
+          2,
+          9
+        ],
+        "pair_boxes": [
+          [
+            714.9130249023438,
+            473.800048828125,
+            883.6546020507812,
+            625.8074340820312
+          ],
+          [
+            706.07568359375,
+            460.6348571777344,
+            742.864501953125,
+            487.2833251953125
+          ]
+        ],
+        "near_box": [
+          0.0,
+          32.10165023803711,
+          527.77490234375,
+          896.03515625
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 18,
+        "time_s": 1.7,
+        "pair": 0.0,
+        "ego_impact": 0.13243978729695163,
+        "loom": 0.0,
+        "near_area": 0.3166405706714981,
+        "shake": 0.01724728771941854,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          6.355449676513672,
+          491.8031311035156,
+          900.0
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 19,
+        "time_s": 1.8,
+        "pair": 0.0,
+        "ego_impact": 0.16823362070901934,
+        "loom": 0.0,
+        "near_area": 0.30520638051575266,
+        "shake": 0.01651326262926059,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          0.0,
+          445.91522216796875,
+          900.0
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 20,
+        "time_s": 1.9,
+        "pair": 0.0,
+        "ego_impact": 0.14530455899420464,
+        "loom": 0.0,
+        "near_area": 0.27869701385498047,
+        "shake": 0.010017623916813488,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          0.0,
+          383.4146728515625,
+          900.0
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 21,
+        "time_s": 2.0,
+        "pair": 0.0,
+        "ego_impact": 0.14759391080467327,
+        "loom": 0.0,
+        "near_area": 0.23963417053222658,
+        "shake": 0.0032127581956079743,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          0.0,
+          2.14890456199646,
+          292.5255432128906,
+          900.0
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 22,
+        "time_s": 2.1,
+        "pair": 0.0,
+        "ego_impact": 0.1119839890195999,
+        "loom": 0.0,
+        "near_area": 0.18239193015089647,
+        "shake": 0.010808620556948284,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          733.4181518554688,
+          468.0496520996094,
+          864.8107299804688,
+          579.9732666015625
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 23,
+        "time_s": 2.2,
+        "pair": 0.0,
+        "ego_impact": 0.0048123583880030525,
+        "loom": 0.0,
+        "near_area": 0.010212452960055735,
+        "shake": 0.012998168098734287,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          736.3309326171875,
+          468.6069641113281,
+          862.2612915039062,
+          576.751220703125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "pair": 0.003087365284433584,
+        "ego_impact": 0.003893868628526959,
+        "loom": 0.0,
+        "near_area": 0.009457392391765542,
+        "shake": 0.015093571717268835,
+        "pair_ids": [
+          2,
+          9
+        ],
+        "pair_boxes": [
+          [
+            735.9802856445312,
+            465.84393310546875,
+            861.2291870117188,
+            572.3243408203125
+          ],
+          [
+            696.3956298828125,
+            459.0472106933594,
+            737.7586669921875,
+            489.15545654296875
+          ]
+        ],
+        "near_box": [
+          735.9802856445312,
+          465.84393310546875,
+          861.2291870117188,
+          572.3243408203125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 25,
+        "time_s": 2.4,
+        "pair": 0.007063306541445806,
+        "ego_impact": 0.004629524014067629,
+        "loom": 8.161353288918537e-07,
+        "near_area": 0.009283474067827532,
+        "shake": 0.01023849230080587,
+        "pair_ids": [
+          2,
+          9
+        ],
+        "pair_boxes": [
+          [
+            732.5693969726562,
+            464.6653747558594,
+            859.0699462890625,
+            570.3424072265625
+          ],
+          [
+            692.7035522460938,
+            459.5937805175781,
+            736.4319458007812,
+            490.4853820800781
+          ]
+        ],
+        "near_box": [
+          732.5693969726562,
+          464.6653747558594,
+          859.0699462890625,
+          570.3424072265625
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 26,
+        "time_s": 2.5,
+        "pair": 0.0,
+        "ego_impact": 0.004763921723183259,
+        "loom": 0.0,
+        "near_area": 0.009283474067827532,
+        "shake": 0.011535090063091098,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          737.7161254882812,
+          468.3241882324219,
+          856.3192749023438,
+          569.5704345703125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 27,
+        "time_s": 2.6,
+        "pair": 0.0,
+        "ego_impact": 0.00355079929446989,
+        "loom": 0.0,
+        "near_area": 0.008338974779184598,
+        "shake": 0.017066791386506755,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          739.0142822265625,
+          470.3965759277344,
+          855.5928344726562,
+          570.5641479492188
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 28,
+        "time_s": 2.7,
+        "pair": 0.0,
+        "ego_impact": 0.0030198186212865756,
+        "loom": 0.0,
+        "near_area": 0.008109298977965954,
+        "shake": 0.0070771247835319075,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          738.337158203125,
+          471.2830505371094,
+          854.1895141601562,
+          570.5842895507812
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 29,
+        "time_s": 2.8,
+        "pair": 0.0,
+        "ego_impact": 0.0019692882367026592,
+        "loom": 6.771022339650353e-06,
+        "near_area": 0.008195628773431397,
+        "shake": 0.0030056175691927744,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1122.3419189453125,
+          472.286865234375,
+          1320.7625732421875,
+          531.7650756835938
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 30,
+        "time_s": 2.9,
+        "pair": 0.0,
+        "ego_impact": 0.0023093303919181326,
+        "loom": 3.896512508073213e-06,
+        "near_area": 0.008312812711151007,
+        "shake": 0.006789092854101584,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1099.5902099609375,
+          473.4556579589844,
+          1297.956298828125,
+          533.8009033203125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 31,
+        "time_s": 3.0,
+        "pair": 0.0,
+        "ego_impact": 0.003083097734369041,
+        "loom": 0.0,
+        "near_area": 0.008312812711151007,
+        "shake": 0.021509336488480205,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1077.510498046875,
+          477.518798828125,
+          1274.26025390625,
+          537.6737060546875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "pair": 0.0,
+        "ego_impact": 0.002242805190368443,
+        "loom": 1.613198636718395e-05,
+        "near_area": 0.0086835146290871,
+        "shake": 0.009206609289102573,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1041.8709716796875,
+          478.155029296875,
+          1245.220947265625,
+          539.6463623046875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 33,
+        "time_s": 3.2,
+        "pair": 0.0,
+        "ego_impact": 0.0019112069760151664,
+        "loom": 1.1328135749325398e-05,
+        "near_area": 0.008998246390631216,
+        "shake": 0.009067944700946599,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1009.1434936523438,
+          478.68914794921875,
+          1218.177001953125,
+          540.6766967773438
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 34,
+        "time_s": 3.3,
+        "pair": 0.0,
+        "ego_impact": 0.0022319391001324163,
+        "loom": 8.660701283492001e-06,
+        "near_area": 0.009232756561716087,
+        "shake": 0.007033826815600386,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          973.947998046875,
+          477.3861389160156,
+          1182.5421142578125,
+          541.1231689453125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 35,
+        "time_s": 3.4,
+        "pair": 0.0,
+        "ego_impact": 0.0021058560887983243,
+        "loom": 0.0,
+        "near_area": 0.009232756561716087,
+        "shake": 0.0024117781668847324,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          940.7329711914062,
+          476.4263610839844,
+          1145.46337890625,
+          539.78955078125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 36,
+        "time_s": 3.5,
+        "pair": 0.0,
+        "ego_impact": 0.0015874715427287806,
+        "loom": 0.0,
+        "near_area": 0.009008591431134846,
+        "shake": 0.02374541334522418,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          903.1588745117188,
+          477.7742004394531,
+          1103.4027099609375,
+          541.263671875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 37,
+        "time_s": 3.6,
+        "pair": 0.0,
+        "ego_impact": 0.0010115019644136045,
+        "loom": 0.0,
+        "near_area": 0.008828732827012168,
+        "shake": 0.02082859219763032,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          867.5149536132812,
+          477.6211853027344,
+          1070.1278076171875,
+          540.2488403320312
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 38,
+        "time_s": 3.7,
+        "pair": 0.0,
+        "ego_impact": 0.0008055885289815122,
+        "loom": 0.0,
+        "near_area": 0.00881192217017912,
+        "shake": 0.018976441905741208,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          845.7933349609375,
+          474.9342346191406,
+          1040.853759765625,
+          537.6000366210938
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 39,
+        "time_s": 3.8,
+        "pair": 0.036699177497289806,
+        "ego_impact": 0.0004128156780463767,
+        "loom": 0.0,
+        "near_area": 0.008488623582796815,
+        "shake": 0.004494127402424723,
+        "pair_ids": [
+          2,
+          14
+        ],
+        "pair_boxes": [
+          [
+            763.7454223632812,
+            464.63653564453125,
+            836.7936401367188,
+            524.8922119140625
+          ],
+          [
+            828.3504638671875,
+            472.04364013671875,
+            1009.107177734375,
+            534.7570190429688
+          ]
+        ],
+        "near_box": [
+          828.3504638671875,
+          472.04364013671875,
+          1009.107177734375,
+          534.7570190429688
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "pair": 0.05637693760888979,
+        "ego_impact": 0.0003549758860249854,
+        "loom": 0.0,
+        "near_area": 0.007872127976806628,
+        "shake": 0.006287802013717574,
+        "pair_ids": [
+          2,
+          14
+        ],
+        "pair_boxes": [
+          [
+            765.7901611328125,
+            463.7908935546875,
+            831.9793701171875,
+            519.56494140625
+          ],
+          [
+            815.9146728515625,
+            469.8978576660156,
+            980.1524047851562,
+            531.7142944335938
+          ]
+        ],
+        "near_box": [
+          815.9146728515625,
+          469.8978576660156,
+          980.1524047851562,
+          531.7142944335938
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 41,
+        "time_s": 4.0,
+        "pair": 0.0784906165633523,
+        "ego_impact": 0.0002817615990634097,
+        "loom": 0.0,
+        "near_area": 0.007050410674252392,
+        "shake": 0.004551869312831824,
+        "pair_ids": [
+          2,
+          14
+        ],
+        "pair_boxes": [
+          [
+            768.8958129882812,
+            464.3419494628906,
+            829.6630859375,
+            515.1537475585938
+          ],
+          [
+            804.2206420898438,
+            468.4398498535156,
+            954.1735229492188,
+            529.2060546875
+          ]
+        ],
+        "near_box": [
+          804.2206420898438,
+          468.4398498535156,
+          954.1735229492188,
+          529.2060546875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 42,
+        "time_s": 4.1,
+        "pair": 0.09554947480215582,
+        "ego_impact": 0.00021284581051659598,
+        "loom": 0.0,
+        "near_area": 0.006327824634546414,
+        "shake": 0.0024102992048896875,
+        "pair_ids": [
+          2,
+          14
+        ],
+        "pair_boxes": [
+          [
+            770.3726806640625,
+            464.1024169921875,
+            827.2588500976562,
+            512.3303833007812
+          ],
+          [
+            797.2217407226562,
+            467.0730895996094,
+            929.089111328125,
+            527.1019897460938
+          ]
+        ],
+        "near_box": [
+          797.2217407226562,
+          467.0730895996094,
+          929.089111328125,
+          527.1019897460938
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 43,
+        "time_s": 4.2,
+        "pair": 0.12368885588063885,
+        "ego_impact": 6.876987411303275e-05,
+        "loom": 0.0,
+        "near_area": 0.005497120293510509,
+        "shake": 0.0012427562216110407,
+        "pair_ids": [
+          2,
+          14
+        ],
+        "pair_boxes": [
+          [
+            771.2137451171875,
+            463.3489074707031,
+            826.1951293945312,
+            509.5035705566406
+          ],
+          [
+            791.510009765625,
+            467.0399169921875,
+            906.8479614257812,
+            523.7704467773438
+          ]
+        ],
+        "near_box": [
+          791.510009765625,
+          467.0399169921875,
+          906.8479614257812,
+          523.7704467773438
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 44,
+        "time_s": 4.3,
+        "pair": 0.14887679367571713,
+        "ego_impact": 0.00012841524220765437,
+        "loom": 0.0,
+        "near_area": 0.004543877154177365,
+        "shake": 0.0005909569364278858,
+        "pair_ids": [
+          2,
+          14
+        ],
+        "pair_boxes": [
+          [
+            772.49267578125,
+            462.4527282714844,
+            822.0906982421875,
+            508.177734375
+          ],
+          [
+            785.1395263671875,
+            465.89337158203125,
+            890.2566528320312,
+            522.7384033203125
+          ]
+        ],
+        "near_box": [
+          785.1395263671875,
+          465.89337158203125,
+          890.2566528320312,
+          522.7384033203125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 45,
+        "time_s": 4.4,
+        "pair": 0.1455482698078699,
+        "ego_impact": 4.66322307115463e-05,
+        "loom": 0.0,
+        "near_area": 0.004149573882035394,
+        "shake": 0.0008121222664435214,
+        "pair_ids": [
+          2,
+          14
+        ],
+        "pair_boxes": [
+          [
+            773.0750122070312,
+            461.4871826171875,
+            818.560546875,
+            504.9463806152344
+          ],
+          [
+            781.7249755859375,
+            466.5881042480469,
+            877.5816650390625,
+            521.034423828125
+          ]
+        ],
+        "near_box": [
+          781.7249755859375,
+          466.5881042480469,
+          877.5816650390625,
+          521.034423828125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 46,
+        "time_s": 4.5,
+        "pair": 0.11902789036717036,
+        "ego_impact": 2.5859187450993153e-06,
+        "loom": 0.0,
+        "near_area": 0.0036243360748980193,
+        "shake": 0.00024148810119036004,
+        "pair_ids": [
+          2,
+          14
+        ],
+        "pair_boxes": [
+          [
+            774.9638061523438,
+            461.2703857421875,
+            814.8276977539062,
+            505.3466796875
+          ],
+          [
+            777.797119140625,
+            468.22027587890625,
+            868.8447875976562,
+            519.9800415039062
+          ]
+        ],
+        "near_box": [
+          777.797119140625,
+          468.22027587890625,
+          868.8447875976562,
+          519.9800415039062
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 47,
+        "time_s": 4.6,
+        "pair": 0.24299337362232956,
+        "ego_impact": 1.2576409045024997e-05,
+        "loom": 0.0002745126245476765,
+        "near_area": 0.010080592019623146,
+        "shake": 0.000422259996775457,
+        "pair_ids": [
+          2,
+          14
+        ],
+        "pair_boxes": [
+          [
+            776.103759765625,
+            461.2877197265625,
+            821.8713989257812,
+            512.0043334960938
+          ],
+          [
+            774.1060180664062,
+            467.12457275390625,
+            860.1412353515625,
+            519.4375
+          ]
+        ],
+        "near_box": [
+          1208.1658935546875,
+          474.7567138671875,
+          1431.23193359375,
+          539.8318481445312
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 48,
+        "time_s": 4.7,
+        "pair": 0.0,
+        "ego_impact": 7.844796983659926e-06,
+        "loom": 0.0,
+        "near_area": 0.010080592019623146,
+        "shake": 0.0002633934644750394,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1178.919921875,
+          475.09088134765625,
+          1376.6781005859375,
+          539.4840698242188
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 49,
+        "time_s": 4.8,
+        "pair": 0.0,
+        "ego_impact": 7.513710646909136e-06,
+        "loom": 2.9003611793486484e-05,
+        "near_area": 0.009598657781372054,
+        "shake": 0.00026494350804370385,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1140.581787109375,
+          472.9045715332031,
+          1351.797119140625,
+          538.34521484375
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 50,
+        "time_s": 4.9,
+        "pair": 0.0,
+        "ego_impact": 9.799284509620492e-05,
+        "loom": 0.0,
+        "near_area": 0.009598657781372054,
+        "shake": 0.00046390606654479337,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1108.0938720703125,
+          472.9946594238281,
+          1315.8663330078125,
+          539.2520141601562
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 51,
+        "time_s": 5.0,
+        "pair": 0.0,
+        "ego_impact": 9.625235175924167e-05,
+        "loom": 1.4159170230498507e-05,
+        "near_area": 0.009916979854502198,
+        "shake": 0.0002935914005837935,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1061.898193359375,
+          473.4029235839844,
+          1278.358642578125,
+          539.37548828125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 52,
+        "time_s": 5.1,
+        "pair": 0.0,
+        "ego_impact": 0.00010160907186131819,
+        "loom": 1.2352808715147278e-05,
+        "near_area": 0.010219176625528941,
+        "shake": 0.00037386341749505583,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          1020.8782348632812,
+          474.2732238769531,
+          1245.250244140625,
+          539.8590087890625
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 53,
+        "time_s": 5.2,
+        "pair": 0.0,
+        "ego_impact": 0.00010641803812103492,
+        "loom": 0.0,
+        "near_area": 0.010219176625528941,
+        "shake": 0.0005331375134733228,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          984.627685546875,
+          473.89202880859375,
+          1203.1136474609375,
+          540.0100708007812
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 54,
+        "time_s": 5.3,
+        "pair": 0.0,
+        "ego_impact": 0.0001827241800628856,
+        "loom": 0.0,
+        "near_area": 0.010031850003151016,
+        "shake": 0.00018196959625260028,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          952.22509765625,
+          473.557373046875,
+          1164.2620849609375,
+          539.35595703125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 55,
+        "time_s": 5.4,
+        "pair": 0.0,
+        "ego_impact": 8.820612581423144e-05,
+        "loom": 0.0,
+        "near_area": 0.00968870383122315,
+        "shake": 8.990665839069028e-05,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          926.3673095703125,
+          473.7607421875,
+          1128.422607421875,
+          539.5172119140625
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 56,
+        "time_s": 5.5,
+        "pair": 0.0,
+        "ego_impact": 9.73034055301744e-05,
+        "loom": 0.0,
+        "near_area": 0.009226696580741555,
+        "shake": 0.0005779133624845967,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          885.6522216796875,
+          472.508544921875,
+          1088.7586669921875,
+          537.9217529296875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 57,
+        "time_s": 5.6,
+        "pair": 0.0,
+        "ego_impact": 9.923312548841247e-05,
+        "loom": 0.0,
+        "near_area": 0.00922628066316247,
+        "shake": 0.0006488650896189855,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          863.7694091796875,
+          471.8563537597656,
+          1058.72021484375,
+          537.485107421875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 58,
+        "time_s": 5.7,
+        "pair": 0.0,
+        "ego_impact": 0.00016733693027637047,
+        "loom": 0.0,
+        "near_area": 0.008884985000803135,
+        "shake": 0.0003915690283238819,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          843.4115600585938,
+          470.43975830078125,
+          1024.6068115234375,
+          535.4027099609375
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 59,
+        "time_s": 5.8,
+        "pair": 0.028009646780522802,
+        "ego_impact": 0.00023196853022390922,
+        "loom": 0.0,
+        "near_area": 0.008174290529139237,
+        "shake": 0.0006304410182971995,
+        "pair_ids": [
+          14,
+          20
+        ],
+        "pair_boxes": [
+          [
+            777.0386352539062,
+            461.86517333984375,
+            830.820556640625,
+            507.49871826171875
+          ],
+          [
+            822.633056640625,
+            469.8889465332031,
+            990.2379150390625,
+            533.1356201171875
+          ]
+        ],
+        "near_box": [
+          822.633056640625,
+          469.8889465332031,
+          990.2379150390625,
+          533.1356201171875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 60,
+        "time_s": 5.9,
+        "pair": 0.06231169399506577,
+        "ego_impact": 0.00013678312259056966,
+        "loom": 0.0,
+        "near_area": 0.007361423451538818,
+        "shake": 0.0003060714699397689,
+        "pair_ids": [
+          14,
+          20
+        ],
+        "pair_boxes": [
+          [
+            776.8629150390625,
+            460.74676513671875,
+            827.7840576171875,
+            504.4776916503906
+          ],
+          [
+            808.4014282226562,
+            468.2928161621094,
+            957.8815307617188,
+            529.842529296875
+          ]
+        ],
+        "near_box": [
+          808.4014282226562,
+          468.2928161621094,
+          957.8815307617188,
+          529.842529296875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 61,
+        "time_s": 6.0,
+        "pair": 0.0935821576992725,
+        "ego_impact": 6.255877786760099e-05,
+        "loom": 0.0,
+        "near_area": 0.006389206549051838,
+        "shake": 0.00032253287498986696,
+        "pair_ids": [
+          14,
+          20
+        ],
+        "pair_boxes": [
+          [
+            776.579833984375,
+            459.67852783203125,
+            827.7739868164062,
+            503.130859375
+          ],
+          [
+            799.149658203125,
+            467.3021545410156,
+            929.166015625,
+            526.7213745117188
+          ]
+        ],
+        "near_box": [
+          799.149658203125,
+          467.3021545410156,
+          929.166015625,
+          526.7213745117188
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 62,
+        "time_s": 6.1,
+        "pair": 0.10877028401655121,
+        "ego_impact": 5.9661042850743424e-05,
+        "loom": 0.0,
+        "near_area": 0.005364910098222188,
+        "shake": 0.0007724438828252841,
+        "pair_ids": [
+          14,
+          20
+        ],
+        "pair_boxes": [
+          [
+            777.2611694335938,
+            460.0814208984375,
+            827.1688232421875,
+            501.7156982421875
+          ],
+          [
+            792.0158081054688,
+            468.51531982421875,
+            906.4310302734375,
+            524.4578247070312
+          ]
+        ],
+        "near_box": [
+          792.0158081054688,
+          468.51531982421875,
+          906.4310302734375,
+          524.4578247070312
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 63,
+        "time_s": 6.2,
+        "pair": 0.12236748093106546,
+        "ego_impact": 9.318684056260745e-05,
+        "loom": 0.0,
+        "near_area": 0.004444912586666436,
+        "shake": 0.001112882923225143,
+        "pair_ids": [
+          14,
+          20
+        ],
+        "pair_boxes": [
+          [
+            777.2689208984375,
+            459.5542297363281,
+            830.3345947265625,
+            501.5479736328125
+          ],
+          [
+            787.1716918945312,
+            468.4317321777344,
+            890.3823852539062,
+            523.489013671875
+          ]
+        ],
+        "near_box": [
+          787.1716918945312,
+          468.4317321777344,
+          890.3823852539062,
+          523.489013671875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 64,
+        "time_s": 6.3,
+        "pair": 0.12306670908217386,
+        "ego_impact": 1.41551554118162e-05,
+        "loom": 0.0,
+        "near_area": 0.003946180692703152,
+        "shake": 0.0012140791440960709,
+        "pair_ids": [
+          14,
+          20
+        ],
+        "pair_boxes": [
+          [
+            777.5625610351562,
+            459.9097595214844,
+            819.0039672851562,
+            500.1005859375
+          ],
+          [
+            781.9583740234375,
+            467.72894287109375,
+            877.4962158203125,
+            521.2803955078125
+          ]
+        ],
+        "near_box": [
+          781.9583740234375,
+          467.72894287109375,
+          877.4962158203125,
+          521.2803955078125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 65,
+        "time_s": 6.4,
+        "pair": 0.15737716657042164,
+        "ego_impact": 5.9705906642805e-06,
+        "loom": 0.0,
+        "near_area": 0.0035529098680553337,
+        "shake": 0.0005687775307575026,
+        "pair_ids": [
+          14,
+          20
+        ],
+        "pair_boxes": [
+          [
+            779.1571044921875,
+            461.5660400390625,
+            814.2977294921875,
+            498.91815185546875
+          ],
+          [
+            781.8561401367188,
+            467.73846435546875,
+            868.599853515625,
+            520.1458129882812
+          ]
+        ],
+        "near_box": [
+          781.8561401367188,
+          467.73846435546875,
+          868.599853515625,
+          520.1458129882812
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 66,
+        "time_s": 6.5,
+        "pair": 0.13930388732416893,
+        "ego_impact": 1.1976186435440018e-05,
+        "loom": 0.0,
+        "near_area": 0.0031569500199674317,
+        "shake": 0.0012839856381011234,
+        "pair_ids": [
+          14,
+          20
+        ],
+        "pair_boxes": [
+          [
+            780.8306274414062,
+            463.85595703125,
+            817.3128051757812,
+            506.34466552734375
+          ],
+          [
+            779.91162109375,
+            466.96478271484375,
+            861.5343627929688,
+            519.4622802734375
+          ]
+        ],
+        "near_box": [
+          779.91162109375,
+          466.96478271484375,
+          861.5343627929688,
+          519.4622802734375
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 67,
+        "time_s": 6.6,
+        "pair": 0.22640122924873632,
+        "ego_impact": 6.3451509745952084e-06,
+        "loom": 0.0,
+        "near_area": 0.002975687279916989,
+        "shake": 0.0007217121150889667,
+        "pair_ids": [
+          14,
+          20
+        ],
+        "pair_boxes": [
+          [
+            780.6760864257812,
+            464.8772888183594,
+            818.5344848632812,
+            512.5767822265625
+          ],
+          [
+            778.4696044921875,
+            467.2564697265625,
+            854.6793823242188,
+            518.1595458984375
+          ]
+        ],
+        "near_box": [
+          778.4696044921875,
+          467.2564697265625,
+          854.6793823242188,
+          518.1595458984375
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 68,
+        "time_s": 6.7,
+        "pair": 0.1618271258698601,
+        "ego_impact": 5.75857749691563e-06,
+        "loom": 0.0,
+        "near_area": 0.002693966754184415,
+        "shake": 0.0007234896258198727,
+        "pair_ids": [
+          14,
+          20
+        ],
+        "pair_boxes": [
+          [
+            780.0892944335938,
+            464.2184753417969,
+            811.6310424804688,
+            515.2357177734375
+          ],
+          [
+            778.5596923828125,
+            467.0893859863281,
+            852.9220581054688,
+            517.182373046875
+          ]
+        ],
+        "near_box": [
+          778.5596923828125,
+          467.0893859863281,
+          852.9220581054688,
+          517.182373046875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 69,
+        "time_s": 6.8,
+        "pair": 0.0,
+        "ego_impact": 2.3937395850098095e-06,
+        "loom": 0.0,
+        "near_area": 0.0025868284888449127,
+        "shake": 0.0003131977191810175,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          778.7536010742188,
+          468.012451171875,
+          849.9843139648438,
+          516.2745971679688
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 70,
+        "time_s": 6.9,
+        "pair": 0.0,
+        "ego_impact": 3.4122388105361847e-06,
+        "loom": 0.0,
+        "near_area": 0.0023873243506480424,
+        "shake": 0.000483768197270197,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          778.4755249023438,
+          468.4661560058594,
+          848.4178466796875,
+          515.5990600585938
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 71,
+        "time_s": 7.0,
+        "pair": 0.0,
+        "ego_impact": 3.33069133201635e-06,
+        "loom": 0.0,
+        "near_area": 0.002289294959414595,
+        "shake": 0.0004924271150551233,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          778.5955810546875,
+          468.62493896484375,
+          844.114990234375,
+          514.5507202148438
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 72,
+        "time_s": 7.1,
+        "pair": 0.0,
+        "ego_impact": 1.0898814217594997e-06,
+        "loom": 0.0,
+        "near_area": 0.0020896042038997015,
+        "shake": 0.0001765324467001671,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          778.7304077148438,
+          469.039306640625,
+          840.0692749023438,
+          511.2190856933594
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 73,
+        "time_s": 7.2,
+        "pair": 0.0,
+        "ego_impact": 3.3996138732621765e-06,
+        "loom": 0.0,
+        "near_area": 0.001796708239801228,
+        "shake": 0.0006404147964762505,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          778.2057495117188,
+          471.2454528808594,
+          838.380859375,
+          509.63067626953125
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 74,
+        "time_s": 7.3,
+        "pair": 0.0,
+        "ego_impact": 1.6160241006192175e-06,
+        "loom": 0.0,
+        "near_area": 0.0016040521073193911,
+        "shake": 0.00034098767788819464,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.1954345703125,
+          460.26123046875,
+          727.2981567382812,
+          501.3057556152344
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 75,
+        "time_s": 7.4,
+        "pair": 0.0,
+        "ego_impact": 3.761938305027221e-07,
+        "loom": 0.0,
+        "near_area": 0.0015991038825065415,
+        "shake": 7.962405946517342e-05,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.3219604492188,
+          460.202392578125,
+          727.0648193359375,
+          501.2019958496094
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 76,
+        "time_s": 7.5,
+        "pair": 0.0,
+        "ego_impact": 8.268527150692991e-07,
+        "loom": 1.5675137623043886e-08,
+        "near_area": 0.001589573014361991,
+        "shake": 0.0001760585009275475,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.298583984375,
+          460.2825622558594,
+          727.229736328125,
+          501.2076110839844
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 77,
+        "time_s": 7.6,
+        "pair": 0.0,
+        "ego_impact": 3.5924712620455395e-06,
+        "loom": 4.360217643798589e-09,
+        "near_area": 0.0015902584717453767,
+        "shake": 0.0007646010833045781,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.3435668945312,
+          460.1973571777344,
+          727.1968383789062,
+          501.1971435546875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 78,
+        "time_s": 7.7,
+        "pair": 0.0,
+        "ego_impact": 4.8962428968522485e-06,
+        "loom": 0.0,
+        "near_area": 0.0015902584717453767,
+        "shake": 0.0010420883982030637,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.4750366210938,
+          460.3525390625,
+          727.1101684570312,
+          501.2095031738281
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 79,
+        "time_s": 7.8,
+        "pair": 0.0,
+        "ego_impact": 2.1098944220053573e-06,
+        "loom": 0.0,
+        "near_area": 0.0015785295727429912,
+        "shake": 0.0004523945096717051,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.7194213867188,
+          460.3525695800781,
+          727.1959838867188,
+          501.1995849609375
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 80,
+        "time_s": 7.9,
+        "pair": 0.0,
+        "ego_impact": 3.852518780170164e-06,
+        "loom": 2.7627355887701197e-08,
+        "near_area": 0.001578024114051368,
+        "shake": 0.0008263051379745374,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.640380859375,
+          460.3146057128906,
+          727.1932983398438,
+          501.21893310546875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 81,
+        "time_s": 8.0,
+        "pair": 0.0,
+        "ego_impact": 2.5620832309599208e-06,
+        "loom": 7.492045975144287e-08,
+        "near_area": 0.0015898055017227308,
+        "shake": 0.0005454545421295452,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.3680419921875,
+          460.2723083496094,
+          727.1985473632812,
+          501.2771301269531
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 82,
+        "time_s": 8.1,
+        "pair": 0.0,
+        "ego_impact": 3.116588572514894e-06,
+        "loom": 3.3748727497880264e-08,
+        "near_area": 0.0015950949560229978,
+        "shake": 0.0006613056852960373,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.3409423828125,
+          460.19952392578125,
+          727.2391357421875,
+          501.29095458984375
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 83,
+        "time_s": 8.2,
+        "pair": 0.0,
+        "ego_impact": 2.6132131326588765e-06,
+        "loom": 0.0,
+        "near_area": 0.0015950949560229978,
+        "shake": 0.0005544949746520718,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.4531860351562,
+          460.15350341796875,
+          727.1622924804688,
+          501.3358154296875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 84,
+        "time_s": 8.3,
+        "pair": 0.0,
+        "ego_impact": 1.7590606484450953e-06,
+        "loom": 3.8496903136316674e-08,
+        "near_area": 0.0015992331667156476,
+        "shake": 0.0003722874098106666,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.4107666015625,
+          460.14678955078125,
+          727.234619140625,
+          501.3996887207031
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 85,
+        "time_s": 8.4,
+        "pair": 0.0,
+        "ego_impact": 1.7335758816688516e-06,
+        "loom": 0.0,
+        "near_area": 0.0015992331667156476,
+        "shake": 0.0003668938164623399,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.8869018554688,
+          460.1402893066406,
+          727.073486328125,
+          501.3049621582031
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 86,
+        "time_s": 8.5,
+        "pair": 0.0,
+        "ego_impact": 5.490865492886782e-07,
+        "loom": 6.201375292249162e-08,
+        "near_area": 0.0015873624137680356,
+        "shake": 0.00011707766078423807,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.5603637695312,
+          460.16033935546875,
+          727.1525268554688,
+          501.2776794433594
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 87,
+        "time_s": 8.6,
+        "pair": 0.0,
+        "ego_impact": 1.14837809768066e-06,
+        "loom": 0.0,
+        "near_area": 0.0015873624137680356,
+        "shake": 0.00024486016192980736,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.816650390625,
+          460.1531677246094,
+          727.1915893554688,
+          501.314697265625
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 88,
+        "time_s": 8.7,
+        "pair": 0.0,
+        "ego_impact": 2.6288118164643454e-06,
+        "loom": 3.592137778243789e-08,
+        "near_area": 0.0015885124613414518,
+        "shake": 0.0005601162807215403,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.63916015625,
+          460.1421203613281,
+          727.1487426757812,
+          501.3504638671875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 89,
+        "time_s": 8.8,
+        "pair": 0.0,
+        "ego_impact": 2.437730277422852e-06,
+        "loom": 0.0,
+        "near_area": 0.0015885124613414518,
+        "shake": 0.0005194028754134276,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.8068237304688,
+          460.17657470703125,
+          727.0904541015625,
+          501.3094177246094
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 90,
+        "time_s": 8.9,
+        "pair": 0.0,
+        "ego_impact": 1.4278401104447248e-06,
+        "loom": 2.3006279081382e-08,
+        "near_area": 0.001582781676391864,
+        "shake": 0.00030532888247726157,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.7413330078125,
+          460.1756286621094,
+          727.0479125976562,
+          501.3860168457031
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 91,
+        "time_s": 9.0,
+        "pair": 0.0,
+        "ego_impact": 6.679848526811296e-07,
+        "loom": 1.1220611546409883e-09,
+        "near_area": 0.0015829588858514195,
+        "shake": 0.00014282568102572964,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.6499633789062,
+          460.1826171875,
+          726.9982299804688,
+          501.3665771484375
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 92,
+        "time_s": 9.1,
+        "pair": 0.0,
+        "ego_impact": 2.9668746712500908e-06,
+        "loom": 0.0,
+        "near_area": 0.0015829588858514195,
+        "shake": 0.0006343645274866167,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.7031860351562,
+          460.1648254394531,
+          726.8804931640625,
+          501.37957763671875
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 93,
+        "time_s": 9.2,
+        "pair": 0.0,
+        "ego_impact": 2.9419060712509406e-06,
+        "loom": 0.0,
+        "near_area": 0.0015792493334932562,
+        "shake": 0.0006305033877598186,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.8543701171875,
+          460.1744689941406,
+          727.0492553710938,
+          501.3560485839844
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 94,
+        "time_s": 9.3,
+        "pair": 0.0,
+        "ego_impact": 2.9384631564813405e-06,
+        "loom": 0.0,
+        "near_area": 0.0015784809444694676,
+        "shake": 0.0006300720728621127,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.8958740234375,
+          460.1335754394531,
+          727.0343017578125,
+          501.2361145019531
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 95,
+        "time_s": 9.4,
+        "pair": 0.0,
+        "ego_impact": 2.669086397126385e-06,
+        "loom": 3.251023493781645e-08,
+        "near_area": 0.0015789871711904804,
+        "shake": 0.0005721282001151748,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          672.0848999023438,
+          460.1029357910156,
+          727.2084350585938,
+          501.3510437011719
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 96,
+        "time_s": 9.5,
+        "pair": 0.0,
+        "ego_impact": 3.3167109707583047e-06,
+        "loom": 8.428602600357486e-09,
+        "near_area": 0.0015803205403369955,
+        "shake": 0.0007103489887916878,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          672.0056762695312,
+          460.17626953125,
+          727.1759643554688,
+          501.4242248535156
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 97,
+        "time_s": 9.6,
+        "pair": 0.0,
+        "ego_impact": 3.547935276842617e-07,
+        "loom": 2.0886731491337526e-08,
+        "near_area": 0.0015836178527937996,
+        "shake": 7.582887690004313e-05,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.7948608398438,
+          460.18438720703125,
+          727.1151733398438,
+          501.40631103515625
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 98,
+        "time_s": 9.7,
+        "pair": 0.0,
+        "ego_impact": 3.6291597758542054e-06,
+        "loom": 3.9190671816385046e-08,
+        "near_area": 0.00158978075790219,
+        "shake": 0.0007726417589046694,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.5538330078125,
+          460.2226257324219,
+          727.1600341796875,
+          501.3922119140625
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 99,
+        "time_s": 9.8,
+        "pair": 0.0,
+        "ego_impact": 3.8254520990220695e-06,
+        "loom": 0.0,
+        "near_area": 0.00158978075790219,
+        "shake": 0.000814432050652352,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.4728393554688,
+          460.25579833984375,
+          727.0313110351562,
+          501.3441162109375
+        ]
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 100,
+        "time_s": 9.9,
+        "pair": 0.0,
+        "ego_impact": 5.462878037690612e-06,
+        "loom": 0.0,
+        "near_area": 0.0015852806561160832,
+        "shake": 0.0011663386529893558,
+        "pair_ids": [],
+        "pair_boxes": [],
+        "near_box": [
+          671.6318969726562,
+          460.1819763183594,
+          727.0662841796875,
+          501.3052062988281
+        ]
+      }
+    ]
+  },
+  "frame_map": [
+    {
+      "frame_id": 1,
+      "time_s": 0.0,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000001.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000001.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000001.jpg"
+      }
+    },
+    {
+      "frame_id": 2,
+      "time_s": 0.1,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000002.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000002.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000002.jpg"
+      }
+    },
+    {
+      "frame_id": 3,
+      "time_s": 0.2,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000003.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000003.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000003.jpg"
+      }
+    },
+    {
+      "frame_id": 4,
+      "time_s": 0.3,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000004.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000004.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000004.jpg"
+      }
+    },
+    {
+      "frame_id": 5,
+      "time_s": 0.4,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000005.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000005.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000005.jpg"
+      }
+    },
+    {
+      "frame_id": 6,
+      "time_s": 0.5,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000006.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000006.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000006.jpg"
+      }
+    },
+    {
+      "frame_id": 7,
+      "time_s": 0.6,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000007.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000007.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000007.jpg"
+      }
+    },
+    {
+      "frame_id": 8,
+      "time_s": 0.7,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000008.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000008.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000008.jpg"
+      }
+    },
+    {
+      "frame_id": 9,
+      "time_s": 0.8,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000009.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000009.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000009.jpg"
+      }
+    },
+    {
+      "frame_id": 10,
+      "time_s": 0.9,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000010.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000010.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000010.jpg"
+      }
+    },
+    {
+      "frame_id": 11,
+      "time_s": 1.0,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000011.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000011.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000011.jpg"
+      }
+    },
+    {
+      "frame_id": 12,
+      "time_s": 1.1,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000012.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000012.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000012.jpg"
+      }
+    },
+    {
+      "frame_id": 13,
+      "time_s": 1.2,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000013.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000013.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000013.jpg"
+      }
+    },
+    {
+      "frame_id": 14,
+      "time_s": 1.3,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000014.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000014.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000014.jpg"
+      }
+    },
+    {
+      "frame_id": 15,
+      "time_s": 1.4,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000015.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000015.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000015.jpg"
+      }
+    },
+    {
+      "frame_id": 16,
+      "time_s": 1.5,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000016.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000016.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000016.jpg"
+      }
+    },
+    {
+      "frame_id": 17,
+      "time_s": 1.6,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000017.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000017.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000017.jpg"
+      }
+    },
+    {
+      "frame_id": 18,
+      "time_s": 1.7,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000018.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000018.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000018.jpg"
+      }
+    },
+    {
+      "frame_id": 19,
+      "time_s": 1.8,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000019.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000019.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000019.jpg"
+      }
+    },
+    {
+      "frame_id": 20,
+      "time_s": 1.9,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000020.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000020.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000020.jpg"
+      }
+    },
+    {
+      "frame_id": 21,
+      "time_s": 2.0,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000021.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000021.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000021.jpg"
+      }
+    },
+    {
+      "frame_id": 22,
+      "time_s": 2.1,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000022.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000022.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000022.jpg"
+      }
+    },
+    {
+      "frame_id": 23,
+      "time_s": 2.2,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000023.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000023.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000023.jpg"
+      }
+    },
+    {
+      "frame_id": 24,
+      "time_s": 2.3,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000024.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000024.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000024.jpg"
+      }
+    },
+    {
+      "frame_id": 25,
+      "time_s": 2.4,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000025.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000025.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000025.jpg"
+      }
+    },
+    {
+      "frame_id": 26,
+      "time_s": 2.5,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000026.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000026.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000026.jpg"
+      }
+    },
+    {
+      "frame_id": 27,
+      "time_s": 2.6,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000027.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000027.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000027.jpg"
+      }
+    },
+    {
+      "frame_id": 28,
+      "time_s": 2.7,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000028.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000028.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000028.jpg"
+      }
+    },
+    {
+      "frame_id": 29,
+      "time_s": 2.8,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000029.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000029.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000029.jpg"
+      }
+    },
+    {
+      "frame_id": 30,
+      "time_s": 2.9,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000030.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000030.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000030.jpg"
+      }
+    },
+    {
+      "frame_id": 31,
+      "time_s": 3.0,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000031.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000031.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000031.jpg"
+      }
+    },
+    {
+      "frame_id": 32,
+      "time_s": 3.1,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000032.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000032.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000032.jpg"
+      }
+    },
+    {
+      "frame_id": 33,
+      "time_s": 3.2,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000033.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000033.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000033.jpg"
+      }
+    },
+    {
+      "frame_id": 34,
+      "time_s": 3.3,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000034.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000034.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000034.jpg"
+      }
+    },
+    {
+      "frame_id": 35,
+      "time_s": 3.4,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000035.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000035.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000035.jpg"
+      }
+    },
+    {
+      "frame_id": 36,
+      "time_s": 3.5,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000036.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000036.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000036.jpg"
+      }
+    },
+    {
+      "frame_id": 37,
+      "time_s": 3.6,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000037.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000037.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000037.jpg"
+      }
+    },
+    {
+      "frame_id": 38,
+      "time_s": 3.7,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000038.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000038.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000038.jpg"
+      }
+    },
+    {
+      "frame_id": 39,
+      "time_s": 3.8,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000039.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000039.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000039.jpg"
+      }
+    },
+    {
+      "frame_id": 40,
+      "time_s": 3.9,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000040.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000040.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000040.jpg"
+      }
+    },
+    {
+      "frame_id": 41,
+      "time_s": 4.0,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000041.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000041.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000041.jpg"
+      }
+    },
+    {
+      "frame_id": 42,
+      "time_s": 4.1,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000042.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000042.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000042.jpg"
+      }
+    },
+    {
+      "frame_id": 43,
+      "time_s": 4.2,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000043.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000043.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000043.jpg"
+      }
+    },
+    {
+      "frame_id": 44,
+      "time_s": 4.3,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000044.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000044.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000044.jpg"
+      }
+    },
+    {
+      "frame_id": 45,
+      "time_s": 4.4,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000045.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000045.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000045.jpg"
+      }
+    },
+    {
+      "frame_id": 46,
+      "time_s": 4.5,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000046.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000046.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000046.jpg"
+      }
+    },
+    {
+      "frame_id": 47,
+      "time_s": 4.6,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000047.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000047.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000047.jpg"
+      }
+    },
+    {
+      "frame_id": 48,
+      "time_s": 4.7,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000048.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000048.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000048.jpg"
+      }
+    },
+    {
+      "frame_id": 49,
+      "time_s": 4.8,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000049.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000049.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000049.jpg"
+      }
+    },
+    {
+      "frame_id": 50,
+      "time_s": 4.9,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000050.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000050.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000050.jpg"
+      }
+    },
+    {
+      "frame_id": 51,
+      "time_s": 5.0,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000051.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000051.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000051.jpg"
+      }
+    },
+    {
+      "frame_id": 52,
+      "time_s": 5.1,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000052.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000052.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000052.jpg"
+      }
+    },
+    {
+      "frame_id": 53,
+      "time_s": 5.2,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000053.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000053.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000053.jpg"
+      }
+    },
+    {
+      "frame_id": 54,
+      "time_s": 5.3,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000054.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000054.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000054.jpg"
+      }
+    },
+    {
+      "frame_id": 55,
+      "time_s": 5.4,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000055.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000055.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000055.jpg"
+      }
+    },
+    {
+      "frame_id": 56,
+      "time_s": 5.5,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000056.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000056.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000056.jpg"
+      }
+    },
+    {
+      "frame_id": 57,
+      "time_s": 5.6,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000057.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000057.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000057.jpg"
+      }
+    },
+    {
+      "frame_id": 58,
+      "time_s": 5.7,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000058.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000058.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000058.jpg"
+      }
+    },
+    {
+      "frame_id": 59,
+      "time_s": 5.8,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000059.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000059.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000059.jpg"
+      }
+    },
+    {
+      "frame_id": 60,
+      "time_s": 5.9,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000060.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000060.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000060.jpg"
+      }
+    },
+    {
+      "frame_id": 61,
+      "time_s": 6.0,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000061.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000061.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000061.jpg"
+      }
+    },
+    {
+      "frame_id": 62,
+      "time_s": 6.1,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000062.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000062.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000062.jpg"
+      }
+    },
+    {
+      "frame_id": 63,
+      "time_s": 6.2,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000063.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000063.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000063.jpg"
+      }
+    },
+    {
+      "frame_id": 64,
+      "time_s": 6.3,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000064.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000064.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000064.jpg"
+      }
+    },
+    {
+      "frame_id": 65,
+      "time_s": 6.4,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000065.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000065.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000065.jpg"
+      }
+    },
+    {
+      "frame_id": 66,
+      "time_s": 6.5,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000066.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000066.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000066.jpg"
+      }
+    },
+    {
+      "frame_id": 67,
+      "time_s": 6.6,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000067.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000067.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000067.jpg"
+      }
+    },
+    {
+      "frame_id": 68,
+      "time_s": 6.7,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000068.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000068.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000068.jpg"
+      }
+    },
+    {
+      "frame_id": 69,
+      "time_s": 6.8,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000069.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000069.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000069.jpg"
+      }
+    },
+    {
+      "frame_id": 70,
+      "time_s": 6.9,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000070.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000070.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000070.jpg"
+      }
+    },
+    {
+      "frame_id": 71,
+      "time_s": 7.0,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000071.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000071.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000071.jpg"
+      }
+    },
+    {
+      "frame_id": 72,
+      "time_s": 7.1,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000072.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000072.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000072.jpg"
+      }
+    },
+    {
+      "frame_id": 73,
+      "time_s": 7.2,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000073.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000073.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000073.jpg"
+      }
+    },
+    {
+      "frame_id": 74,
+      "time_s": 7.3,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000074.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000074.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000074.jpg"
+      }
+    },
+    {
+      "frame_id": 75,
+      "time_s": 7.4,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000075.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000075.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000075.jpg"
+      }
+    },
+    {
+      "frame_id": 76,
+      "time_s": 7.5,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000076.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000076.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000076.jpg"
+      }
+    },
+    {
+      "frame_id": 77,
+      "time_s": 7.6,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000077.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000077.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000077.jpg"
+      }
+    },
+    {
+      "frame_id": 78,
+      "time_s": 7.7,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000078.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000078.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000078.jpg"
+      }
+    },
+    {
+      "frame_id": 79,
+      "time_s": 7.8,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000079.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000079.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000079.jpg"
+      }
+    },
+    {
+      "frame_id": 80,
+      "time_s": 7.9,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000080.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000080.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000080.jpg"
+      }
+    },
+    {
+      "frame_id": 81,
+      "time_s": 8.0,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000081.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000081.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000081.jpg"
+      }
+    },
+    {
+      "frame_id": 82,
+      "time_s": 8.1,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000082.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000082.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000082.jpg"
+      }
+    },
+    {
+      "frame_id": 83,
+      "time_s": 8.2,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000083.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000083.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000083.jpg"
+      }
+    },
+    {
+      "frame_id": 84,
+      "time_s": 8.3,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000084.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000084.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000084.jpg"
+      }
+    },
+    {
+      "frame_id": 85,
+      "time_s": 8.4,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000085.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000085.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000085.jpg"
+      }
+    },
+    {
+      "frame_id": 86,
+      "time_s": 8.5,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000086.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000086.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000086.jpg"
+      }
+    },
+    {
+      "frame_id": 87,
+      "time_s": 8.6,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000087.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000087.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000087.jpg"
+      }
+    },
+    {
+      "frame_id": 88,
+      "time_s": 8.7,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000088.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000088.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000088.jpg"
+      }
+    },
+    {
+      "frame_id": 89,
+      "time_s": 8.8,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000089.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000089.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000089.jpg"
+      }
+    },
+    {
+      "frame_id": 90,
+      "time_s": 8.9,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000090.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000090.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000090.jpg"
+      }
+    },
+    {
+      "frame_id": 91,
+      "time_s": 9.0,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000091.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000091.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000091.jpg"
+      }
+    },
+    {
+      "frame_id": 92,
+      "time_s": 9.1,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000092.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000092.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000092.jpg"
+      }
+    },
+    {
+      "frame_id": 93,
+      "time_s": 9.2,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000093.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000093.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000093.jpg"
+      }
+    },
+    {
+      "frame_id": 94,
+      "time_s": 9.3,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000094.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000094.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000094.jpg"
+      }
+    },
+    {
+      "frame_id": 95,
+      "time_s": 9.4,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000095.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000095.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000095.jpg"
+      }
+    },
+    {
+      "frame_id": 96,
+      "time_s": 9.5,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000096.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000096.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000096.jpg"
+      }
+    },
+    {
+      "frame_id": 97,
+      "time_s": 9.6,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000097.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000097.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000097.jpg"
+      }
+    },
+    {
+      "frame_id": 98,
+      "time_s": 9.7,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000098.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000098.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000098.jpg"
+      }
+    },
+    {
+      "frame_id": 99,
+      "time_s": 9.8,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000099.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000099.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000099.jpg"
+      }
+    },
+    {
+      "frame_id": 100,
+      "time_s": 9.9,
+      "paths": {
+        "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000100.jpg",
+        "dash_a": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000100.jpg",
+        "dash_b": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000100.jpg"
+      }
+    }
+  ],
+  "fixed": {
+    "camera": "roadside",
+    "frame_id": 5,
+    "time_s": 0.4,
+    "pair": 0.007835403962106134,
+    "ego_impact": 0.0,
+    "loom": 0.0,
+    "near_area": 0.008548350791477909,
+    "shake": 0.003941043378165089,
+    "pair_ids": [
+      1,
+      3
+    ],
+    "pair_boxes": [
+      [
+        593.9203491210938,
+        566.3079833984375,
+        720.1004028320312,
+        663.864013671875
+      ],
+      [
+        682.7612915039062,
+        525.3975219726562,
+        762.9717407226562,
+        571.2064208984375
+      ]
+    ],
+    "near_box": [
+      593.9203491210938,
+      566.3079833984375,
+      720.1004028320312,
+      663.864013671875
+    ],
+    "score": 0.007835403962106134,
+    "cue": "vehicle_pair"
+  },
+  "multi": {
+    "camera": "dash_b",
+    "frame_id": 47,
+    "time_s": 4.6,
+    "pair": 0.24299337362232956,
+    "ego_impact": 1.2576409045024997e-05,
+    "loom": 0.0002745126245476765,
+    "near_area": 0.010080592019623146,
+    "shake": 0.000422259996775457,
+    "pair_ids": [
+      2,
+      14
+    ],
+    "pair_boxes": [
+      [
+        776.103759765625,
+        461.2877197265625,
+        821.8713989257812,
+        512.0043334960938
+      ],
+      [
+        774.1060180664062,
+        467.12457275390625,
+        860.1412353515625,
+        519.4375
+      ]
+    ],
+    "near_box": [
+      1208.1658935546875,
+      474.7567138671875,
+      1431.23193359375,
+      539.8318481445312
+    ],
+    "score": 0.24299337362232956,
+    "cue": "vehicle_pair"
+  },
+  "elapsed_s": 53.492,
+  "camera_elapsed_s": {
+    "roadside": 20.82,
+    "dash_a": 16.151,
+    "dash_b": 16.512
+  }
+}

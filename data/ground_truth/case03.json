@@ -1,0 +1,38 @@
+{
+  "scope": "可见性与排错抽查。雨夜轮廓中未建立足够可靠的同车轨迹对；空正例集合不用于召回率估计。",
+  "pairs": [],
+  "excluded_pairs": [
+    [
+      [
+        "dash_a",
+        1
+      ],
+      [
+        "dash_b",
+        2
+      ]
+    ],
+    [
+      [
+        "roadside",
+        1
+      ],
+      [
+        "dash_a",
+        3
+      ]
+    ]
+  ],
+  "facts": {
+    "white_van_visible_in_dash_a": {
+      "frames": [
+        4,
+        23
+      ]
+    },
+    "signal_state_at_entry": "unknown",
+    "collision_contact": "unknown",
+    "suspected_violation": "unknown",
+    "apparent_fault": "unknown"
+  }
+}

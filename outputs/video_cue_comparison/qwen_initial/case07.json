@@ -1,0 +1,17 @@
+{
+  "frame_id": 72,
+  "prompt": "Is a large red van visible very close to the camera in the left foreground? A small or distant red vehicle does not qualify. Return JSON exactly {\"answer\":\"yes\"} if the stated cue is directly and clearly visible, otherwise return {\"answer\":\"unknown\"}. Look at the image before answering.",
+  "sources": [
+    "data/input/case07/infrastructure/Camera_Front/rgb/000072.jpg",
+    "data/input/case07/ego_vehicle_behind/Camera_Front/rgb/000072.jpg"
+  ],
+  "observations": [
+    {
+      "answer": "yes"
+    },
+    {
+      "answer": "yes"
+    }
+  ],
+  "errors": []
+}

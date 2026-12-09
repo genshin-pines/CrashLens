@@ -1,0 +1,45 @@
+{
+  "collision": "unknown",
+  "participants": [
+    "V02"
+  ],
+  "timeline": [
+    {
+      "text": "V02 进入西侧进口道（west_approach），进入时刻约 3.63 秒。",
+      "vehicle_id": "V02",
+      "fact_ids": [
+        "F001"
+      ],
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "rule_ids": []
+    },
+    {
+      "text": "V02 进入西侧进口道时，该进口道信号灯状态为绿灯（方向未知，未排除例外）。",
+      "vehicle_id": "V02",
+      "fact_ids": [
+        "F002"
+      ],
+      "evidence_ids": [
+        "E003",
+        "E004"
+      ],
+      "rule_ids": []
+    }
+  ],
+  "findings": [],
+  "apparent_fault": "unknown",
+  "missing_information": [
+    "碰撞接触事实 F003、F004、F005 均为 unknown，无法确认是否发生碰撞及碰撞双方",
+    "F002 信号灯方向为 unknown 且 exceptions_excluded 为 false，无法据此认定信号通行合规性",
+    "无已通过规则核查的候选，无法形成违规认定",
+    "缺少车辆 V02 与路边目标 roadside:L16、dash_a:L4、dash_a:L17 之间的明确交互证据"
+  ],
+  "human_review_required": true,
+  "status": "model_validated",
+  "rule_candidates": [],
+  "errors": [],
+  "model": "deepseek-flash"
+}

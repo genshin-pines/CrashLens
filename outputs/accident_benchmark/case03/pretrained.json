@@ -1,0 +1,105 @@
+{
+  "views": {
+    "roadside": [
+      {
+        "camera": "roadside",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "window_start": 1,
+        "score": 0.03898537904024124
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "window_start": 9,
+        "score": 0.08700186759233475
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "window_start": 17,
+        "score": 0.06706257909536362
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 36,
+        "time_s": 3.5,
+        "window_start": 21,
+        "score": 0.11797795444726944
+      }
+    ],
+    "dash_a": [
+      {
+        "camera": "dash_a",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "window_start": 1,
+        "score": 0.0481424480676651
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "window_start": 9,
+        "score": 0.1011931449174881
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "window_start": 17,
+        "score": 0.26366621255874634
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 36,
+        "time_s": 3.5,
+        "window_start": 21,
+        "score": 0.12276610732078552
+      }
+    ],
+    "dash_b": [
+      {
+        "camera": "dash_b",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "window_start": 1,
+        "score": 0.07084554433822632
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "window_start": 9,
+        "score": 0.07657314091920853
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "window_start": 17,
+        "score": 0.23462815582752228
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 36,
+        "time_s": 3.5,
+        "window_start": 21,
+        "score": 0.07031846791505814
+      }
+    ]
+  },
+  "seconds": {
+    "roadside": 1.626,
+    "dash_a": 1.734,
+    "dash_b": 2.359
+  },
+  "endpoints": [
+    16,
+    24,
+    32,
+    36
+  ]
+}

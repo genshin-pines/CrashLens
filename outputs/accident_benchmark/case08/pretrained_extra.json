@@ -1,0 +1,194 @@
+{
+  "views": {
+    "dash_ego": [
+      {
+        "camera": "dash_ego",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "window_start": 1,
+        "score": 0.03346754610538483
+      },
+      {
+        "camera": "dash_ego",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "window_start": 9,
+        "score": 0.01965797133743763
+      },
+      {
+        "camera": "dash_ego",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "window_start": 17,
+        "score": 0.02726724185049534
+      },
+      {
+        "camera": "dash_ego",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "window_start": 25,
+        "score": 0.018884919583797455
+      },
+      {
+        "camera": "dash_ego",
+        "frame_id": 48,
+        "time_s": 4.7,
+        "window_start": 33,
+        "score": 0.023223264142870903
+      },
+      {
+        "camera": "dash_ego",
+        "frame_id": 56,
+        "time_s": 5.5,
+        "window_start": 41,
+        "score": 0.02331935428082943
+      },
+      {
+        "camera": "dash_ego",
+        "frame_id": 64,
+        "time_s": 6.3,
+        "window_start": 49,
+        "score": 0.04162118583917618
+      },
+      {
+        "camera": "dash_ego",
+        "frame_id": 72,
+        "time_s": 7.1,
+        "window_start": 57,
+        "score": 0.08718009293079376
+      },
+      {
+        "camera": "dash_ego",
+        "frame_id": 80,
+        "time_s": 7.9,
+        "window_start": 65,
+        "score": 0.0849730595946312
+      },
+      {
+        "camera": "dash_ego",
+        "frame_id": 88,
+        "time_s": 8.7,
+        "window_start": 73,
+        "score": 0.14888671040534973
+      },
+      {
+        "camera": "dash_ego",
+        "frame_id": 96,
+        "time_s": 9.5,
+        "window_start": 81,
+        "score": 0.14597368240356445
+      },
+      {
+        "camera": "dash_ego",
+        "frame_id": 98,
+        "time_s": 9.7,
+        "window_start": 83,
+        "score": 0.144849494099617
+      }
+    ],
+    "dash_other": [
+      {
+        "camera": "dash_other",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "window_start": 1,
+        "score": 0.03596772626042366
+      },
+      {
+        "camera": "dash_other",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "window_start": 9,
+        "score": 0.05323013290762901
+      },
+      {
+        "camera": "dash_other",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "window_start": 17,
+        "score": 0.04628103971481323
+      },
+      {
+        "camera": "dash_other",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "window_start": 25,
+        "score": 0.5269030332565308
+      },
+      {
+        "camera": "dash_other",
+        "frame_id": 48,
+        "time_s": 4.7,
+        "window_start": 33,
+        "score": 0.4565572738647461
+      },
+      {
+        "camera": "dash_other",
+        "frame_id": 56,
+        "time_s": 5.5,
+        "window_start": 41,
+        "score": 0.18338093161582947
+      },
+      {
+        "camera": "dash_other",
+        "frame_id": 64,
+        "time_s": 6.3,
+        "window_start": 49,
+        "score": 0.381738543510437
+      },
+      {
+        "camera": "dash_other",
+        "frame_id": 72,
+        "time_s": 7.1,
+        "window_start": 57,
+        "score": 0.2343871146440506
+      },
+      {
+        "camera": "dash_other",
+        "frame_id": 80,
+        "time_s": 7.9,
+        "window_start": 65,
+        "score": 0.13837018609046936
+      },
+      {
+        "camera": "dash_other",
+        "frame_id": 88,
+        "time_s": 8.7,
+        "window_start": 73,
+        "score": 0.06166096031665802
+      },
+      {
+        "camera": "dash_other",
+        "frame_id": 96,
+        "time_s": 9.5,
+        "window_start": 81,
+        "score": 0.04042738303542137
+      },
+      {
+        "camera": "dash_other",
+        "frame_id": 98,
+        "time_s": 9.7,
+        "window_start": 83,
+        "score": 0.0371127687394619
+      }
+    ]
+  },
+  "seconds": {
+    "dash_ego": 3.518,
+    "dash_other": 3.573
+  },
+  "endpoints": [
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80,
+    88,
+    96,
+    98
+  ]
+}

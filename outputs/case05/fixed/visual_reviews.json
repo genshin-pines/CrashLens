@@ -1,0 +1,48 @@
+[
+  {
+    "camera": "roadside",
+    "pair": [
+      "roadside:L14",
+      "roadside:L16"
+    ],
+    "frames": [
+      52,
+      53,
+      54,
+      55,
+      56
+    ],
+    "response": {
+      "contact": "unknown",
+      "frame_id": 52,
+      "cue": "unknown",
+      "vehicle_ids": [
+        "roadside:L14",
+        "roadside:L16"
+      ]
+    }
+  },
+  {
+    "camera": "roadside",
+    "pair": [
+      "roadside:L1",
+      "roadside:L14"
+    ],
+    "frames": [
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "response": {
+      "contact": "unknown",
+      "frame_id": 52,
+      "cue": "unknown",
+      "vehicle_ids": [
+        "roadside:L1",
+        "roadside:L14"
+      ]
+    }
+  }
+]

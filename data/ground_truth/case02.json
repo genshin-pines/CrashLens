@@ -1,0 +1,53 @@
+{
+  "scope": "人工复核子集；路侧及车载B的共同白色高车身、车头格栅和位置。不是全量对应关系。",
+  "pairs": [
+    [
+      [
+        "roadside",
+        1
+      ],
+      [
+        "dash_b",
+        16
+      ]
+    ]
+  ],
+  "excluded_pairs": [
+    [
+      [
+        "roadside",
+        1
+      ],
+      [
+        "dash_b",
+        15
+      ]
+    ],
+    [
+      [
+        "roadside",
+        6
+      ],
+      [
+        "dash_b",
+        15
+      ]
+    ]
+  ],
+  "facts": {
+    "shared_white_vehicle": {
+      "roadside_frames": [
+        30,
+        36
+      ],
+      "dash_b_frames": [
+        30,
+        36
+      ]
+    },
+    "collision_contact": "unknown",
+    "signal_state_at_entry": "unknown",
+    "suspected_violation": "unknown",
+    "apparent_fault": "unknown"
+  }
+}

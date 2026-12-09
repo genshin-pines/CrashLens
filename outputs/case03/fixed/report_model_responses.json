@@ -1,0 +1,19 @@
+{
+  "model": "deepseek-flash",
+  "responses": [
+    {
+      "collision": "unknown",
+      "participants": [],
+      "timeline": [],
+      "findings": [],
+      "apparent_fault": "unknown",
+      "missing_information": [
+        "两条 collision_contact 事实均为 status=unknown，无法确认是否发生碰撞接触",
+        "候选车辆 roadside:L1、roadside:L3、roadside:L6 的身份与轨迹未核实",
+        "无已通过规则核查的候选，无法形成违规认定",
+        "缺少碰撞点、停止线位置及信号灯状态等结构化事实"
+      ],
+      "human_review_required": true
+    }
+  ]
+}

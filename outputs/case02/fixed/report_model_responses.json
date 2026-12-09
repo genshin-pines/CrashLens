@@ -1,0 +1,20 @@
+{
+  "model": "deepseek-flash",
+  "responses": [
+    {
+      "collision": "unknown",
+      "participants": [],
+      "timeline": [],
+      "findings": [],
+      "apparent_fault": "unknown",
+      "missing_information": [
+        "碰撞接触事实未确认（collision_contact 状态为 unknown，重叠分数 0.489 偏低）",
+        "候选车辆 roadside:L4 与 roadside:L6 的身份、位置与运动状态未核实",
+        "缺少能确认碰撞发生及涉事车辆的清晰证据",
+        "缺少交通信号状态、停止线位置及车辆是否越线的事实",
+        "缺少各候选车辆在事发时段的行为事实（是否按信号通行、是否依次停车）"
+      ],
+      "human_review_required": true
+    }
+  ]
+}

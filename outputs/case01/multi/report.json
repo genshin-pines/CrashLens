@@ -1,0 +1,46 @@
+{
+  "collision": "unknown",
+  "participants": [],
+  "timeline": [
+    {
+      "text": "V01 进入 approach_1 路口，进入时信号为绿灯。",
+      "vehicle_id": "V01",
+      "fact_ids": [
+        "F001",
+        "F002"
+      ],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004"
+      ],
+      "rule_ids": []
+    },
+    {
+      "text": "dash_b 视角可见一处信号灯头显示红灯（cross_approach_head），未绑定具体车辆。",
+      "vehicle_id": null,
+      "fact_ids": [
+        "F003"
+      ],
+      "evidence_ids": [
+        "E005",
+        "E006"
+      ],
+      "rule_ids": []
+    }
+  ],
+  "findings": [],
+  "apparent_fault": "unknown",
+  "missing_information": [
+    "碰撞接触事实 F004、F005、F006 均为 unknown，无法确认是否发生碰撞及涉事车辆",
+    "F003 的可见红灯信号头未绑定到具体车辆或进口道，无法判定哪一方向车辆违反信号",
+    "候选车辆 dash_b:L1、dash_a:L1、dash_a:L12、dash_a:L14 的身份与轨迹未确认",
+    "无已通过规则核查的候选，无法形成违规认定"
+  ],
+  "human_review_required": true,
+  "status": "model_validated",
+  "rule_candidates": [],
+  "errors": [],
+  "model": "deepseek-flash"
+}

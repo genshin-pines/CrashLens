@@ -1,0 +1,72 @@
+{
+  "facts": [
+    {
+      "fact_id": "F001",
+      "predicate": "collision_contact",
+      "value": "unknown",
+      "vehicle_id": null,
+      "time_s": 5.2,
+      "status": "unknown",
+      "method": "overlap_candidate_and_vlm",
+      "evidence": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005"
+      ],
+      "candidate_vehicle_ids": [
+        "roadside:L4",
+        "roadside:L6"
+      ],
+      "overlap_score": 0.489
+    }
+  ],
+  "evidence": {
+    "E001": {
+      "camera": "roadside",
+      "frame_id": 49,
+      "time_s": 4.8,
+      "image_path": "evidence/E001.jpg",
+      "source": "data/input/case02/infrastructure/Camera_Front/rgb/000049.jpg",
+      "roi": null,
+      "annotated": true
+    },
+    "E002": {
+      "camera": "roadside",
+      "frame_id": 50,
+      "time_s": 4.9,
+      "image_path": "evidence/E002.jpg",
+      "source": "data/input/case02/infrastructure/Camera_Front/rgb/000050.jpg",
+      "roi": null,
+      "annotated": true
+    },
+    "E003": {
+      "camera": "roadside",
+      "frame_id": 51,
+      "time_s": 5.0,
+      "image_path": "evidence/E003.jpg",
+      "source": "data/input/case02/infrastructure/Camera_Front/rgb/000051.jpg",
+      "roi": null,
+      "annotated": true
+    },
+    "E004": {
+      "camera": "roadside",
+      "frame_id": 52,
+      "time_s": 5.1,
+      "image_path": "evidence/E004.jpg",
+      "source": "data/input/case02/infrastructure/Camera_Front/rgb/000052.jpg",
+      "roi": null,
+      "annotated": true
+    },
+    "E005": {
+      "camera": "roadside",
+      "frame_id": 53,
+      "time_s": 5.2,
+      "image_path": "evidence/E005.jpg",
+      "source": "data/input/case02/infrastructure/Camera_Front/rgb/000053.jpg",
+      "roi": null,
+      "annotated": true
+    }
+  }
+}

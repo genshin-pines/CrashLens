@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-flash",
+  "responses": [
+    {
+      "collision": "unknown",
+      "participants": [],
+      "timeline": [],
+      "findings": [],
+      "apparent_fault": "unknown",
+      "missing_information": [
+        "所有碰撞接触事实（F001、F002、F003）状态均为 unknown，无法确认是否发生碰撞及碰撞双方",
+        "缺少可确认的车辆轨迹、位置与信号灯状态等结构化事实",
+        "无已通过规则核查的候选，无法形成违规认定"
+      ],
+      "human_review_required": true
+    }
+  ]
+}

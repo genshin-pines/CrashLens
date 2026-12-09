@@ -1,0 +1,32 @@
+{
+  "collision": "unknown",
+  "participants": [
+    "roadside:L2"
+  ],
+  "timeline": [
+    {
+      "text": "roadside:L2 于约 2.2 秒进入路口（approach_1），该事实有直接分段证据支持。",
+      "vehicle_id": "roadside:L2",
+      "fact_ids": [
+        "F001"
+      ],
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "rule_ids": []
+    }
+  ],
+  "findings": [],
+  "apparent_fault": "unknown",
+  "missing_information": [
+    "碰撞接触事实为 unknown（no_candidate_window），无法确认碰撞是否发生及涉及车辆",
+    "无已通过规则核查的候选违规，无法认定过错方",
+    "缺少信号灯状态与停止线位置等证据，无法核查 R38/R38I/R51I"
+  ],
+  "human_review_required": true,
+  "status": "model_validated",
+  "rule_candidates": [],
+  "errors": [],
+  "model": "deepseek-flash"
+}

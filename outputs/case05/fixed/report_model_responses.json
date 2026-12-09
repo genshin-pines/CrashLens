@@ -1,0 +1,33 @@
+{
+  "model": "deepseek-flash",
+  "responses": [
+    {
+      "collision": "unknown",
+      "participants": [],
+      "timeline": [
+        {
+          "text": "roadside:L14 于约3.63秒进入西侧进口道（intersection_entry=entered），属已支持事实。",
+          "vehicle_id": "roadside:L14",
+          "fact_ids": [
+            "F001"
+          ],
+          "evidence_ids": [
+            "E001",
+            "E002"
+          ],
+          "rule_ids": []
+        }
+      ],
+      "findings": [],
+      "apparent_fault": "unknown",
+      "missing_information": [
+        "F002：roadside:L14 进入路口时信号灯状态未知（unobserved），无法核查是否违反信号通行规则",
+        "F003：约5.4秒 roadside:L14 与 roadside:L16 的碰撞接触为未知（overlap_score 0.343，仅候选）",
+        "F004：约4.9秒 roadside:L1 与 roadside:L14 的碰撞接触为未知（overlap_score 0.207，仅候选）",
+        "无已通过规则核查的候选，无法形成违规认定",
+        "碰撞是否发生及参与车辆无法确认"
+      ],
+      "human_review_required": true
+    }
+  ]
+}

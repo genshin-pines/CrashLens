@@ -1,0 +1,102 @@
+[
+  {
+    "case": "case01",
+    "scenario": "Town01_type001_subtype0001_scenario00003",
+    "variant": "accident"
+  },
+  {
+    "case": "case31",
+    "scenario": "Town01_type001_subtype0001_scenario00003",
+    "variant": "normal"
+  },
+  {
+    "case": "case02",
+    "scenario": "Town05_type001_subtype0001_scenario00007",
+    "variant": "accident"
+  },
+  {
+    "case": "case32",
+    "scenario": "Town05_type001_subtype0001_scenario00007",
+    "variant": "normal"
+  },
+  {
+    "case": "case03",
+    "scenario": "Town10HD_type001_subtype0001_scenario00003",
+    "variant": "accident"
+  },
+  {
+    "case": "case33",
+    "scenario": "Town10HD_type001_subtype0001_scenario00003",
+    "variant": "normal"
+  },
+  {
+    "case": "case04",
+    "scenario": "Town02_type001_subtype0001_scenario00013",
+    "variant": "accident"
+  },
+  {
+    "case": "case34",
+    "scenario": "Town02_type001_subtype0001_scenario00013",
+    "variant": "normal"
+  },
+  {
+    "case": "case05",
+    "scenario": "Town03_type001_subtype0001_scenario00024",
+    "variant": "accident"
+  },
+  {
+    "case": "case35",
+    "scenario": "Town03_type001_subtype0001_scenario00024",
+    "variant": "normal"
+  },
+  {
+    "case": "case06",
+    "scenario": "Town07_type001_subtype0001_scenario00031",
+    "variant": "accident"
+  },
+  {
+    "case": "case36",
+    "scenario": "Town07_type001_subtype0001_scenario00031",
+    "variant": "normal"
+  },
+  {
+    "case": "case07",
+    "scenario": "Town10HD_type001_subtype0001_scenario00014",
+    "variant": "accident"
+  },
+  {
+    "case": "case37",
+    "scenario": "Town10HD_type001_subtype0001_scenario00014",
+    "variant": "normal"
+  },
+  {
+    "case": "case08",
+    "scenario": "Town03_type001_subtype0002_scenario00024",
+    "variant": "accident"
+  },
+  {
+    "case": "case38",
+    "scenario": "Town03_type001_subtype0002_scenario00024",
+    "variant": "normal"
+  },
+  {
+    "case": "case09",
+    "scenario": "Town04_type001_subtype0002_scenario00017",
+    "variant": "accident"
+  },
+  {
+    "case": "case39",
+    "scenario": "Town04_type001_subtype0002_scenario00017",
+    "variant": "normal"
+  },
+  {
+    "case": "case10",
+    "scenario": "Town05_type001_subtype0002_scenario00036",
+    "variant": "accident"
+  },
+  {
+    "case": "case40",
+    "scenario": "Town05_type001_subtype0002_scenario00036",
+    "variant": "normal"
+  }
+]

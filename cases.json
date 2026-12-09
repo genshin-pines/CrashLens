@@ -1,0 +1,186 @@
+{
+  "case01": {
+    "fps": 10,
+    "views": {
+      "roadside": {
+        "kind": "fixed",
+        "owner": "infrastructure",
+        "path": "data/input/case01/infrastructure/Camera_Front/rgb"
+      },
+      "dash_a": {
+        "kind": "dashcam",
+        "owner": "ego_vehicle_behind",
+        "path": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb"
+      },
+      "dash_b": {
+        "kind": "dashcam",
+        "owner": "other_vehicle_behind",
+        "path": "data/input/case01/other_vehicle_behind/Camera_Front/rgb"
+      }
+    },
+    "stop_lines": [
+      {
+        "id": "approach_1",
+        "points": [
+          [
+            922,
+            572
+          ],
+          [
+            783,
+            572
+          ]
+        ],
+        "signal_id": "approach_1",
+        "direction": "unknown",
+        "exceptions_excluded": false,
+        "signal_regions": {
+          "roadside": {
+            "same_signal_head": true,
+            "roi": [
+              940,
+              468,
+              957,
+              508
+            ],
+            "method": "hsv"
+          }
+        },
+        "entry_proxy": true
+      }
+    ],
+    "match": {
+      "similarity": 0.6,
+      "margin": 0.08,
+      "max_gap_frames": 10
+    },
+    "review_window": [
+      28,
+      55
+    ],
+    "context_signals": [
+      {
+        "id": "cross_approach_head",
+        "camera": "dash_b",
+        "frames": [
+          33,
+          34
+        ],
+        "roi": [
+          1073,
+          330,
+          1122,
+          441
+        ]
+      }
+    ]
+  },
+  "case02": {
+    "fps": 10,
+    "views": {
+      "roadside": {
+        "kind": "fixed",
+        "owner": "infrastructure",
+        "path": "data/input/case02/infrastructure/Camera_Front/rgb"
+      },
+      "dash_a": {
+        "kind": "dashcam",
+        "owner": "ego_vehicle_behind",
+        "path": "data/input/case02/ego_vehicle_behind/Camera_Front/rgb"
+      },
+      "dash_b": {
+        "kind": "dashcam",
+        "owner": "other_vehicle_behind",
+        "path": "data/input/case02/other_vehicle_behind/Camera_Front/rgb"
+      }
+    },
+    "stop_lines": [],
+    "review_window": [
+      39,
+      53
+    ]
+  },
+  "case03": {
+    "fps": 10,
+    "views": {
+      "roadside": {
+        "kind": "fixed",
+        "owner": "infrastructure",
+        "path": "data/input/case03/infrastructure/Camera_Front/rgb"
+      },
+      "dash_a": {
+        "kind": "dashcam",
+        "owner": "ego_vehicle_behind",
+        "path": "data/input/case03/ego_vehicle_behind/Camera_Front/rgb"
+      },
+      "dash_b": {
+        "kind": "dashcam",
+        "owner": "other_vehicle_behind",
+        "path": "data/input/case03/other_vehicle_behind/Camera_Front/rgb"
+      }
+    },
+    "stop_lines": []
+  },
+  "case05": {
+    "fps": 10,
+    "views": {
+      "roadside": {
+        "kind": "fixed",
+        "owner": "infrastructure",
+        "path": "data/input/case05/infrastructure/Camera_Front/rgb"
+      },
+      "dash_a": {
+        "kind": "dashcam",
+        "owner": "ego_vehicle_behind",
+        "path": "data/input/case05/ego_vehicle_behind/Camera_Front/rgb"
+      },
+      "dash_b": {
+        "kind": "dashcam",
+        "owner": "other_vehicle_behind",
+        "path": "data/input/case05/other_vehicle_behind/Camera_Front/rgb"
+      }
+    },
+    "stop_lines": [
+      {
+        "id": "west_approach",
+        "points": [
+          [
+            154,
+            899
+          ],
+          [
+            527,
+            670
+          ]
+        ],
+        "signal_id": "west_approach",
+        "entry_proxy": true,
+        "direction": "unknown",
+        "exceptions_excluded": false,
+        "signal_regions": {
+          "dash_b": {
+            "same_signal_head": true,
+            "requires_match": true,
+            "roi": [
+              805,
+              325,
+              822,
+              340
+            ],
+            "method": "hsv",
+            "min_saturation": 40
+          }
+        }
+      }
+    ],
+    "review_window": [
+      45,
+      56
+    ],
+    "match": {
+      "similarity": 0.6,
+      "margin": 0.08,
+      "max_gap_frames": 10
+    }
+  }
+}

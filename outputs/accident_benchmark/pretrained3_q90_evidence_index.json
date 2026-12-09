@@ -1,0 +1,18 @@
+[
+  {
+    "case": "case07",
+    "camera": "dash_a",
+    "candidate_frame": 72,
+    "reference_terminal_frame": 74,
+    "absolute_terminal_error_s": 0.2,
+    "video": "pretrained3_q90_case07_evidence.mp4"
+  },
+  {
+    "case": "case10",
+    "camera": "dash_a",
+    "candidate_frame": 88,
+    "reference_terminal_frame": 93,
+    "absolute_terminal_error_s": 0.5,
+    "video": "pretrained3_q90_case10_evidence.mp4"
+  }
+]

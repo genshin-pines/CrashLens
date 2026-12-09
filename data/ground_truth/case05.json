@@ -1,0 +1,101 @@
+{
+  "scope": "已人工复核自动配对及一例反例；紫色 SUV 的车身、轮毂和原始同步位置有一致性，两个车载早期黑车的轮毂及轮廓一致。路侧方形越野车和车载 B 复古厢型车为不同目标。",
+  "pairs": [
+    [
+      [
+        "roadside",
+        14
+      ],
+      [
+        "dash_a",
+        16
+      ]
+    ],
+    [
+      [
+        "roadside",
+        14
+      ],
+      [
+        "dash_b",
+        3
+      ]
+    ],
+    [
+      [
+        "dash_a",
+        16
+      ],
+      [
+        "dash_b",
+        3
+      ]
+    ],
+    [
+      [
+        "dash_a",
+        1
+      ],
+      [
+        "dash_b",
+        1
+      ]
+    ]
+  ],
+  "excluded_pairs": [
+    [
+      [
+        "roadside",
+        2
+      ],
+      [
+        "dash_b",
+        18
+      ]
+    ]
+  ],
+  "facts": {
+    "west_approach_entry": {
+      "vehicle": "purple SUV",
+      "reference_frames": [
+        37,
+        38
+      ],
+      "boundary": "approximate"
+    },
+    "west_approach_signal": {
+      "camera": "dash_b",
+      "reference_frames": [
+        37,
+        38
+      ],
+      "state": "green"
+    },
+    "vehicles_approached": {
+      "reference_frames": [
+        51,
+        52,
+        53,
+        54
+      ]
+    },
+    "collision_contact": "ambiguous",
+    "suspected_violation": "unknown",
+    "apparent_fault": "unknown"
+  },
+  "signal_checks": [
+    {
+      "lane": "west_approach",
+      "time_interval_s": [
+        3.6,
+        3.7
+      ],
+      "color": "green",
+      "review_frames": [
+        37,
+        38
+      ],
+      "source": "dash_b"
+    }
+  ]
+}

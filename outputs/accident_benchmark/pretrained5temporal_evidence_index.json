@@ -1,0 +1,26 @@
+[
+  {
+    "case": "case04",
+    "camera": "dash_ego",
+    "candidate_frame": 40,
+    "reference_terminal_frame": 45,
+    "absolute_terminal_error_s": 0.5,
+    "video": "pretrained5temporal_case04_evidence.mp4"
+  },
+  {
+    "case": "case06",
+    "camera": "dash_ego",
+    "candidate_frame": 60,
+    "reference_terminal_frame": 60,
+    "absolute_terminal_error_s": 0.0,
+    "video": "pretrained5temporal_case06_evidence.mp4"
+  },
+  {
+    "case": "case07",
+    "camera": "dash_a",
+    "candidate_frame": 72,
+    "reference_terminal_frame": 74,
+    "absolute_terminal_error_s": 0.2,
+    "video": "pretrained5temporal_case07_evidence.mp4"
+  }
+]

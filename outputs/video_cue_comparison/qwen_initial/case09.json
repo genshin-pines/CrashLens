@@ -1,0 +1,17 @@
+{
+  "frame_id": 33,
+  "prompt": "Can you directly read the white word STOP painted on the road surface? Return JSON exactly {\"answer\":\"yes\"} if the stated cue is directly and clearly visible, otherwise return {\"answer\":\"unknown\"}. Look at the image before answering.",
+  "sources": [
+    "data/input/case09/infrastructure/Camera_Front/rgb/000033.jpg",
+    "data/input/case09/ego_vehicle_behind/Camera_Front/rgb/000033.jpg"
+  ],
+  "observations": [
+    {
+      "answer": "yes"
+    },
+    {
+      "answer": "yes"
+    }
+  ],
+  "errors": []
+}

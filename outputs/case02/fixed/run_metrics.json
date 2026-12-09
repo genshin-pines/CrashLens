@@ -1,0 +1,17 @@
+{
+  "case": "case02",
+  "mode": "fixed",
+  "shared_frames": 53,
+  "cameras": {
+    "roadside": {
+      "rows": 67,
+      "tracks": 4,
+      "missing_id": 0
+    }
+  },
+  "matched_groups": 0,
+  "facts": 1,
+  "report_status": "model_validated",
+  "track_cache": false,
+  "elapsed_s": 9.81
+}

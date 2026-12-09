@@ -1,0 +1,24 @@
+{
+  "frame_id": 37,
+  "question": "Transcribe any clearly readable white word painted on the roadway.",
+  "method": "Qwen OCR",
+  "sources": [
+    "data/input/case08/infrastructure/Camera_Front/rgb/000037.jpg",
+    "data/input/case08/other_vehicle_behind/Camera_Front/rgb/000037.jpg"
+  ],
+  "observations": [
+    {
+      "answer": "yes",
+      "response": {
+        "word": "STOP"
+      }
+    },
+    {
+      "answer": "yes",
+      "response": {
+        "word": "STOP"
+      }
+    }
+  ],
+  "errors": []
+}

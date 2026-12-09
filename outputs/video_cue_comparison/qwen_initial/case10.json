@@ -1,0 +1,17 @@
+{
+  "frame_id": 65,
+  "prompt": "Can you directly read the white word STOP on a red octagonal roadside sign? Do not use pavement markings or traffic lights as evidence. Return JSON exactly {\"answer\":\"yes\"} if the stated cue is directly and clearly visible, otherwise return {\"answer\":\"unknown\"}. Look at the image before answering.",
+  "sources": [
+    "data/input/case10/infrastructure/Camera_Front/rgb/000065.jpg",
+    "data/input/case10/ego_vehicle_behind/Camera_Front/rgb/000065.jpg"
+  ],
+  "observations": [
+    {
+      "answer": "yes"
+    },
+    {
+      "answer": "yes"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "camera": "roadside",
+    "pair": [
+      "V02",
+      "roadside:L16"
+    ],
+    "frames": [
+      52,
+      53,
+      54,
+      55,
+      56
+    ],
+    "response": {
+      "contact": "unknown",
+      "frame_id": 52,
+      "cue": "unknown",
+      "vehicle_ids": [
+        "V02",
+        "roadside:L16"
+      ]
+    }
+  },
+  {
+    "camera": "dash_a",
+    "pair": [
+      "V02",
+      "dash_a:L4"
+    ],
+    "frames": [
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "response": {
+      "contact": "unknown",
+      "frame_id": 51,
+      "cue": "unknown",
+      "vehicle_ids": [
+        "V02",
+        "dash_a:L4"
+      ]
+    }
+  },
+  {
+    "camera": "dash_a",
+    "pair": [
+      "dash_a:L17",
+      "dash_a:L4"
+    ],
+    "frames": [
+      52,
+      53,
+      54,
+      55,
+      56
+    ],
+    "response": {
+      "contact": "unknown",
+      "frame_id": 52,
+      "cue": "unknown",
+      "vehicle_ids": [
+        "dash_a:L17",
+        "dash_a:L4"
+      ]
+    }
+  }
+]

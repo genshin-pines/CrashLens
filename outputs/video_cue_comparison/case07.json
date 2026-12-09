@@ -1,0 +1,33 @@
+{
+  "frame_id": 70,
+  "question": "Is a large red van visible very close to the camera in the left foreground? A small or distant red vehicle does not qualify.",
+  "method": "YOLOv8n",
+  "sources": [
+    "data/input/case07/infrastructure/Camera_Front/rgb/000070.jpg",
+    "data/input/case07/ego_vehicle_behind/Camera_Front/rgb/000070.jpg"
+  ],
+  "observations": [
+    {
+      "answer": "unknown",
+      "detections": []
+    },
+    {
+      "answer": "yes",
+      "detections": [
+        {
+          "bbox_xyxy": [
+            98.04071807861328,
+            312.5021667480469,
+            727.9727783203125,
+            791.3468627929688
+          ],
+          "confidence": 0.6715021133422852,
+          "box_area_fraction": 0.2092298611111111,
+          "color_fraction": 0.52166510118125,
+          "accepted": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

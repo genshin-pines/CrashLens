@@ -1,0 +1,38 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Share runtime models and their upstream license notices.
+weights/*
+!weights/simpletad-verified.pth
+!weights/vehicle-reid.onnx
+!weights/yolov8n.pt
+!weights/licenses/
+!weights/simple-tad-code/
+weights/simple-tad-code/*
+!weights/simple-tad-code/run_inference_simple.py
+!weights/simple-tad-code/LICENSE
+!weights/simple-tad-code/NOTICE.md
+
+# DeepAccident frames are fetched from the official dataset.
+data/*
+!data/ground_truth/
+data/ground_truth/official_accident_metadata.json
+
+# Share structured evaluation results. Regenerate local media and logs.
+outputs/**/*
+!outputs/**/
+!outputs/**/*.csv
+!outputs/**/*.json
+!outputs/**/*.jsonl
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm

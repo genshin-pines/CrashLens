@@ -1,0 +1,18 @@
+{
+  "collision": "unknown",
+  "participants": [],
+  "timeline": [],
+  "findings": [],
+  "apparent_fault": "unknown",
+  "missing_information": [
+    "碰撞接触事实未确认：F001、F002、F003 的 collision_contact 均为 unknown，仅有重叠候选与 VLM 方法，无可见碰撞证据",
+    "候选车辆身份未确认：dash_a:L44、dash_a:L5、dash_b:L24、dash_b:L35、roadside:L4、roadside:L6 均未核实为实际参与方",
+    "无已通过规则核查的候选，无法将事实与 R38、R38I、R51I 条款关联",
+    "缺少交通信号状态、停止线位置及车辆行驶轨迹等证据"
+  ],
+  "human_review_required": true,
+  "status": "model_validated",
+  "rule_candidates": [],
+  "errors": [],
+  "model": "deepseek-flash"
+}

@@ -1,0 +1,33 @@
+{
+  "frame_id": 65,
+  "question": "Can you directly read the white word STOP on a red octagonal roadside sign? Do not use pavement markings or traffic lights as evidence.",
+  "method": "YOLOv8n",
+  "sources": [
+    "data/input/case10/infrastructure/Camera_Front/rgb/000065.jpg",
+    "data/input/case10/ego_vehicle_behind/Camera_Front/rgb/000065.jpg"
+  ],
+  "observations": [
+    {
+      "answer": "unknown",
+      "detections": []
+    },
+    {
+      "answer": "yes",
+      "detections": [
+        {
+          "bbox_xyxy": [
+            1295.9835205078125,
+            398.84661865234375,
+            1453.748046875,
+            558.2496948242188
+          ],
+          "confidence": 0.9499049782752991,
+          "box_area_fraction": 0.017555555555555557,
+          "color_fraction": null,
+          "accepted": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,33 @@
+{
+  "frame_id": 33,
+  "question": "Can you see a person riding a yellow motorcycle in the opposing lane in the near foreground? A distant or stationary object does not qualify.",
+  "method": "YOLOv8n",
+  "sources": [
+    "data/input/case06/infrastructure/Camera_Front/rgb/000033.jpg",
+    "data/input/case06/ego_vehicle_behind/Camera_Front/rgb/000033.jpg"
+  ],
+  "observations": [
+    {
+      "answer": "unknown",
+      "detections": []
+    },
+    {
+      "answer": "yes",
+      "detections": [
+        {
+          "bbox_xyxy": [
+            335.9146423339844,
+            536.9943237304688,
+            444.5925598144531,
+            685.849365234375
+          ],
+          "confidence": 0.687613844871521,
+          "box_area_fraction": 0.011278472222222223,
+          "color_fraction": 0.281386614124746,
+          "accepted": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

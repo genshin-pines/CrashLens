@@ -1,0 +1,127 @@
+{
+  "views": {
+    "roadside": [
+      {
+        "camera": "roadside",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "window_start": 1,
+        "score": 0.1356705129146576
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "window_start": 9,
+        "score": 0.21554723381996155
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "window_start": 17,
+        "score": 0.07544638216495514
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "window_start": 25,
+        "score": 0.10765594244003296
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 45,
+        "time_s": 4.4,
+        "window_start": 30,
+        "score": 0.12115500122308731
+      }
+    ],
+    "dash_a": [
+      {
+        "camera": "dash_a",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "window_start": 1,
+        "score": 0.025856630876660347
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "window_start": 9,
+        "score": 0.029774773865938187
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "window_start": 17,
+        "score": 0.03166155517101288
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "window_start": 25,
+        "score": 0.04209074378013611
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 45,
+        "time_s": 4.4,
+        "window_start": 30,
+        "score": 0.06401989609003067
+      }
+    ],
+    "dash_b": [
+      {
+        "camera": "dash_b",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "window_start": 1,
+        "score": 0.05328627675771713
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "window_start": 9,
+        "score": 0.04064181074500084
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "window_start": 17,
+        "score": 0.32125169038772583
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "window_start": 25,
+        "score": 0.20161846280097961
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 45,
+        "time_s": 4.4,
+        "window_start": 30,
+        "score": 0.15753498673439026
+      }
+    ]
+  },
+  "seconds": {
+    "roadside": 1.57,
+    "dash_a": 2.286,
+    "dash_b": 2.138
+  },
+  "endpoints": [
+    16,
+    24,
+    32,
+    40,
+    45
+  ]
+}

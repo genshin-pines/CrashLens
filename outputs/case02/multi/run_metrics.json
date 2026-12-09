@@ -1,0 +1,27 @@
+{
+  "case": "case02",
+  "mode": "multi",
+  "shared_frames": 53,
+  "cameras": {
+    "roadside": {
+      "rows": 67,
+      "tracks": 4,
+      "missing_id": 0
+    },
+    "dash_a": {
+      "rows": 233,
+      "tracks": 19,
+      "missing_id": 0
+    },
+    "dash_b": {
+      "rows": 117,
+      "tracks": 12,
+      "missing_id": 0
+    }
+  },
+  "matched_groups": 0,
+  "facts": 3,
+  "report_status": "model_validated",
+  "track_cache": true,
+  "elapsed_s": 5.71
+}
