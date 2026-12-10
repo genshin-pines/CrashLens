@@ -230,6 +230,54 @@ def assess_parties(facts, evidence, rules):
     return rows
 
 
+def _fact_narrative(fact):
+    vehicle = fact.get("vehicle_id") or "未绑定车辆"
+    return f"{fact['predicate']}={fact['value']} ({vehicle})"
+
+
+def _timeline_item(item, fact_index):
+    refs = list(item.get("fact_ids", []))
+    supported = [fact_index[ref] for ref in refs
+                 if ref in fact_index and fact_index[ref].get("status") == "supported"]
+    text = "。".join(_fact_narrative(fact) for fact in supported)
+    if not text:
+        text = "证据不足以支持该时间点的正面事实。"
+    return dict(text=text, vehicle_id=item.get("vehicle_id"), fact_ids=refs,
+                evidence_ids=list(item.get("evidence_ids", [])),
+                rule_ids=list(item.get("rule_ids", [])))
+
+
+def _finding_item(item):
+    laws = list(item.get("rule_ids", []))
+    vehicle = item.get("vehicle_id") or "未绑定车辆"
+    return dict(text=f"规则候选 {','.join(laws)}（{vehicle}）。",
+                vehicle_id=item.get("vehicle_id"), fact_ids=list(item.get("fact_ids", [])),
+                evidence_ids=list(item.get("evidence_ids", [])), rule_ids=laws)
+
+
+def publish_fields(report, facts, evidence, rules):
+    """Render server-owned prose from validated structured citations."""
+    fact_index = {f["fact_id"]: f for f in facts}
+    parties = assess_parties(facts, evidence, rules)
+    missing = []
+    for row in parties:
+        missing.extend(row.get("missing_information", []))
+    missing = list(dict.fromkeys(missing)) or ["需要人工核查原始帧及结构化证据。"]
+    published = dict(
+        collision=report["collision"],
+        participants=list(report["participants"]),
+        timeline=[_timeline_item(item, fact_index) for item in report["timeline"]],
+        findings=[_finding_item(item) for item in report["findings"]],
+        apparent_fault=report["apparent_fault"],
+        missing_information=missing,
+        human_review_required=True,
+    )
+    canonical = {row["party"]: row["assessment"] for row in parties}
+    if report.get("proposed_assessments") == canonical:
+        published["proposed_assessments"] = canonical
+    return published
+
+
 def valid(report, facts, evidence, rules, possible, permitted):
     if not isinstance(report, dict):
         return False
@@ -247,7 +295,8 @@ def valid(report, facts, evidence, rules, possible, permitted):
     if report.get("human_review_required") is not True or report.get("collision") not in ("visible", "unknown"):
         return False
     if report["collision"] == "visible" and not any(
-            f["predicate"] == "collision_contact" and f["status"] == "supported" for f in facts):
+            f["predicate"] == "collision_contact" and f["status"] == "supported"
+            and f["value"] == "visible" for f in facts):
         return False
     if not all(isinstance(v, str) and v in possible for v in report["participants"]):
         return False
@@ -327,7 +376,8 @@ def decide(bundle, rules, output, vlm, errors, model_name=None, *, route=None):
                 continue
             if valid(report, facts, evidence, rules, possible, checks) and (
                     report["apparent_fault"] == "unknown" or report["apparent_fault"] in eligible):
-                return {**report, **extra, "status": "model_validated", "rule_candidates": checks,
+                published = publish_fields(report, facts, evidence, rules)
+                return {**published, **extra, "status": "model_validated", "rule_candidates": checks,
                         "errors": errors, "route": route or "qwen_then_deepseek"}
             errors.append("Report failed schema or evidence validation")
             prompt += " 上次输出未通过校验。仅使用给出的车辆和证据 ID，严格按示例字段类型输出。"

@@ -187,7 +187,7 @@ def collect(case, views, frames, tracks, ids, annotate, output, vlm):
              time_interval_s=[by_frame[indices[0]]["time_s"], by_frame[indices[-1]]["time_s"]])
 
     # Image overlap generates review windows. It does not establish physical contact.
-    candidates = []
+    overlap_candidates = []
     first_review, last_review = case.get("review_window", [frames[0]["frame_id"], frames[-1]["frame_id"]])
     for camera, items in tracks.items():
         observations = defaultdict(list)
@@ -204,10 +204,10 @@ def collect(case, views, frames, tracks, ids, annotate, output, vlm):
                 if overlap:
                     score = overlap / min((aa[2:]-aa[:2]).prod(), (bb[2:]-bb[:2]).prod())
                     if score >= 0.12:
-                        candidates.append((score, camera, index, a["local_id"], b["local_id"]))
+                        overlap_candidates.append((score, camera, index, a["local_id"], b["local_id"]))
     seen = set()
     reviews = []
-    for score, camera, index, a, b in sorted(candidates, reverse=True):
+    for score, camera, index, a, b in sorted(overlap_candidates, reverse=True):
         pair = sorted(ids.get((camera, n), f"{camera}:L{n}") for n in (a, b))
         key = tuple(pair)
         if key in seen or len(seen) >= 3:

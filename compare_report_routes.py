@@ -9,10 +9,10 @@ from urllib.parse import urlparse
 
 from dotenv import load_dotenv
 
-from decide import DEEPSEEK_URL, candidates, decide, json_completion, valid
+from decide import DEEPSEEK_URL, candidates, decide, json_completion, publish_fields, valid
 from facts import SEQUENCE_PROMPT, contribution_fact, source_frame_number
-from ingest import ROOT, image, read_json, save, write_image
-from report_route_frames import prepare
+from ingest import ROOT, read_json, save, write_image
+from report_route_frames import prepare, report_image
 
 
 ROUTES = ("qwen_then_deepseek", "deepseek_vision")
@@ -104,6 +104,16 @@ def extract(answer, prepared):
                 f["candidate_vehicle_ids"] = prepared["pair"]
             f["time_s"] = max(times)
         facts.append(f)
+    observed_direction = next((f for f in facts if f.get("question") == "direction"
+                               and f.get("vehicle_id") == vehicle and f.get("status") == "supported"), None)
+    configured_direction = lane.get("direction", "unknown")
+    if (observed_direction and observed_direction.get("observed_value") in ("turn", "straight")
+            and configured_direction in ("turn", "straight")
+            and observed_direction["observed_value"] != configured_direction):
+        issues.append("direction_conflict")
+        for f in facts:
+            if f.get("question") in ("entry", "signal"):
+                f["direction"] = "unknown"
     return dict(schema_version=1, facts=facts, evidence=evidence), issues
 
 
@@ -116,11 +126,11 @@ def replay(case_id, mode, dest, rules):
         saved = legacy / ev["image_path"]
         relative_media = dest / "evidence" / f"{eid}.jpg"
         if saved.is_file() and saved.drive != dest.resolve().drive:
-            write_image(relative_media, image(saved))
+            write_image(relative_media, report_image(saved))
             saved = relative_media
         original = ROOT / ev["source"]
         if not saved.is_file() and original.is_file():
-            pixels = image(original)
+            pixels = report_image(original)
             if ev.get("roi"):
                 x1,y1,x2,y2 = ev["roi"]
                 pixels = pixels[y1:y2, x1:x2]
@@ -135,8 +145,12 @@ def replay(case_id, mode, dest, rules):
     possible = {f["vehicle_id"] for f in data["facts"] if f["vehicle_id"]} | {
         v for f in data["facts"] for v in f.get("candidate_vehicle_ids", [])}
     if valid(old, data["facts"], data["evidence"], rules, possible, candidates(data["facts"])):
-        for field in ("collision","participants","timeline","findings","missing_information","model"):
-            report[field] = old.get(field)
+        published = publish_fields(old, data["facts"], data["evidence"], rules)
+        for field in ("collision", "participants", "timeline", "findings",
+                      "missing_information", "proposed_assessments"):
+            if field in published:
+                report[field] = published[field]
+        report["model"] = old.get("model")
     report["status"] = "offline_replay"
     return data, report
 

@@ -10,6 +10,16 @@ from facts import crossing, source_frame_number
 from ingest import ROOT, image, read_json, write_image
 
 
+def report_image(path):
+    try:
+        frame = image(path)
+    except (cv2.error, ValueError) as exc:
+        raise ValueError(f"invalid_image: {path}") from exc
+    if frame is None:
+        raise ValueError(f"invalid_image: {path}")
+    return frame
+
+
 def prepare(spec, mode, folder):
     case_id = spec["case_id"]
     config = read_json(ROOT / "cases.json")[case_id]
@@ -45,7 +55,7 @@ def prepare(spec, mode, folder):
             raise ValueError("unexpected_frame_path")
         if not path.is_file():
             raise ValueError(f"missing_image: {source}")
-        im = image(path)
+        im = report_image(path)
         labeled = []
         if roi:
             x1, y1, x2, y2 = map(int, roi)
