@@ -1,0 +1,218 @@
+{
+  "case_id": "case317",
+  "fps": 10,
+  "stride_frames": 8,
+  "window_frames": 16,
+  "common_frames": [
+    1,
+    52
+  ],
+  "cameras": {
+    "roadside": "infrastructure/Camera_Front",
+    "dash_a": "ego_vehicle_behind/Camera_Front",
+    "dash_b": "other_vehicle_behind/Camera_Front"
+  },
+  "model": "simpletad-dota-vit-s",
+  "schema_version": 1,
+  "views": {
+    "roadside": [
+      {
+        "camera": "roadside",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "window_start": 1,
+        "start_s": 0.0,
+        "source_start_frame_id": 1,
+        "source_end_frame_id": 16,
+        "score": 0.07360298186540604
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "window_start": 9,
+        "start_s": 0.8,
+        "source_start_frame_id": 9,
+        "source_end_frame_id": 24,
+        "score": 0.441217303276062
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "window_start": 17,
+        "start_s": 1.6,
+        "source_start_frame_id": 17,
+        "source_end_frame_id": 32,
+        "score": 0.23989814519882202
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "window_start": 25,
+        "start_s": 2.4,
+        "source_start_frame_id": 25,
+        "source_end_frame_id": 40,
+        "score": 0.3045898675918579
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 48,
+        "time_s": 4.7,
+        "window_start": 33,
+        "start_s": 3.2,
+        "source_start_frame_id": 33,
+        "source_end_frame_id": 48,
+        "score": 0.9070424437522888
+      },
+      {
+        "camera": "roadside",
+        "frame_id": 52,
+        "time_s": 5.1,
+        "window_start": 37,
+        "start_s": 3.6,
+        "source_start_frame_id": 37,
+        "source_end_frame_id": 52,
+        "score": 0.9262204170227051
+      }
+    ],
+    "dash_a": [
+      {
+        "camera": "dash_a",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "window_start": 1,
+        "start_s": 0.0,
+        "source_start_frame_id": 1,
+        "source_end_frame_id": 16,
+        "score": 0.02897828072309494
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "window_start": 9,
+        "start_s": 0.8,
+        "source_start_frame_id": 9,
+        "source_end_frame_id": 24,
+        "score": 0.024480517953634262
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "window_start": 17,
+        "start_s": 1.6,
+        "source_start_frame_id": 17,
+        "source_end_frame_id": 32,
+        "score": 0.01158411055803299
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "window_start": 25,
+        "start_s": 2.4,
+        "source_start_frame_id": 25,
+        "source_end_frame_id": 40,
+        "score": 0.02414477802813053
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 48,
+        "time_s": 4.7,
+        "window_start": 33,
+        "start_s": 3.2,
+        "source_start_frame_id": 33,
+        "source_end_frame_id": 48,
+        "score": 0.9725572466850281
+      },
+      {
+        "camera": "dash_a",
+        "frame_id": 52,
+        "time_s": 5.1,
+        "window_start": 37,
+        "start_s": 3.6,
+        "source_start_frame_id": 37,
+        "source_end_frame_id": 52,
+        "score": 0.8636861443519592
+      }
+    ],
+    "dash_b": [
+      {
+        "camera": "dash_b",
+        "frame_id": 16,
+        "time_s": 1.5,
+        "window_start": 1,
+        "start_s": 0.0,
+        "source_start_frame_id": 1,
+        "source_end_frame_id": 16,
+        "score": 0.09147673100233078
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 24,
+        "time_s": 2.3,
+        "window_start": 9,
+        "start_s": 0.8,
+        "source_start_frame_id": 9,
+        "source_end_frame_id": 24,
+        "score": 0.034978099167346954
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 32,
+        "time_s": 3.1,
+        "window_start": 17,
+        "start_s": 1.6,
+        "source_start_frame_id": 17,
+        "source_end_frame_id": 32,
+        "score": 0.030222119763493538
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 40,
+        "time_s": 3.9,
+        "window_start": 25,
+        "start_s": 2.4,
+        "source_start_frame_id": 25,
+        "source_end_frame_id": 40,
+        "score": 0.6257537603378296
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 48,
+        "time_s": 4.7,
+        "window_start": 33,
+        "start_s": 3.2,
+        "source_start_frame_id": 33,
+        "source_end_frame_id": 48,
+        "score": 0.6071751713752747
+      },
+      {
+        "camera": "dash_b",
+        "frame_id": 52,
+        "time_s": 5.1,
+        "window_start": 37,
+        "start_s": 3.6,
+        "source_start_frame_id": 37,
+        "source_end_frame_id": 52,
+        "score": 0.8565725088119507
+      }
+    ]
+  },
+  "seconds": {
+    "roadside": 3.356,
+    "dash_a": 2.733,
+    "dash_b": 3.408
+  },
+  "endpoints": [
+    16,
+    24,
+    32,
+    40,
+    48,
+    52
+  ]
+}

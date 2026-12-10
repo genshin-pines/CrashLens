@@ -1,0 +1,4396 @@
+{
+  "schema_version": 1,
+  "validation_cohort": "val_01",
+  "test_cohort": "test_02",
+  "criterion": "balanced accuracy, then specificity on validation clips",
+  "settings": {
+    "frozen": {
+      "thresholds": {
+        "fixed": 0.8119539320468903,
+        "multi": 0.8272835461604124
+      },
+      "isolated_discount": 0.15
+    },
+    "calibrated": {
+      "isolated_discount": 0.15,
+      "thresholds": {
+        "fixed": 0.5903275310993195,
+        "multi": 0.8272835461604124
+      },
+      "validation_balanced_accuracy": {
+        "fixed": 0.6,
+        "multi": 0.75
+      },
+      "validation_specificity": {
+        "fixed": 0.7,
+        "multi": 0.9
+      }
+    },
+    "learned": {
+      "thresholds": {
+        "fixed": 0.5903275310993195,
+        "multi": 0.5
+      },
+      "training_cohorts": [
+        "mvp",
+        "test_01",
+        "val_01"
+      ],
+      "training_case_ids": [
+        "case01",
+        "case31",
+        "case02",
+        "case32",
+        "case03",
+        "case33",
+        "case04",
+        "case34",
+        "case05",
+        "case35",
+        "case06",
+        "case36",
+        "case07",
+        "case37",
+        "case08",
+        "case38",
+        "case09",
+        "case39",
+        "case10",
+        "case40",
+        "case101",
+        "case102",
+        "case103",
+        "case104",
+        "case105",
+        "case106",
+        "case107",
+        "case108",
+        "case109",
+        "case110",
+        "case111",
+        "case112",
+        "case113",
+        "case114",
+        "case115",
+        "case116",
+        "case117",
+        "case118",
+        "case119",
+        "case120",
+        "case201",
+        "case202",
+        "case203",
+        "case204",
+        "case205",
+        "case206",
+        "case207",
+        "case208",
+        "case209",
+        "case210",
+        "case211",
+        "case212",
+        "case213",
+        "case214",
+        "case215",
+        "case216",
+        "case217",
+        "case218",
+        "case219",
+        "case220"
+      ],
+      "features": [
+        "roadside_peak",
+        "winner_raw_score",
+        "winner_consensus_score",
+        "simultaneous_second_peak"
+      ],
+      "coefficients": [
+        0.06126169435926717,
+        -0.29145854951586053,
+        0.1739640041173716,
+        0.8229142461429564
+      ],
+      "intercept": -0.023336600819119226,
+      "feature_means": [
+        0.5067074985864262,
+        0.7736004635691642,
+        0.7201027882781845,
+        0.5490509193390608
+      ],
+      "feature_scales": [
+        0.3181499551304038,
+        0.20310941149658607,
+        0.207180685944893,
+        0.2476202510968169
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "isolated_discount": 0.15,
+      "thresholds": {
+        "fixed": 0.5903275310993195,
+        "multi": 0.8272835461604124
+      },
+      "validation_balanced_accuracy": {
+        "fixed": 0.6,
+        "multi": 0.75
+      },
+      "validation_specificity": {
+        "fixed": 0.7,
+        "multi": 0.9
+      }
+    },
+    {
+      "isolated_discount": 0.0,
+      "thresholds": {
+        "fixed": 0.5903275310993195,
+        "multi": 0.9279480576515198
+      },
+      "validation_balanced_accuracy": {
+        "fixed": 0.6,
+        "multi": 0.7
+      },
+      "validation_specificity": {
+        "fixed": 0.7,
+        "multi": 0.9
+      }
+    },
+    {
+      "isolated_discount": 0.3,
+      "thresholds": {
+        "fixed": 0.5903275310993195,
+        "multi": 0.7597538424325878
+      },
+      "validation_balanced_accuracy": {
+        "fixed": 0.6,
+        "multi": 0.75
+      },
+      "validation_specificity": {
+        "fixed": 0.7,
+        "multi": 0.9
+      }
+    },
+    {
+      "isolated_discount": 0.5,
+      "thresholds": {
+        "fixed": 0.5903275310993195,
+        "multi": 0.6652974805555236
+      },
+      "validation_balanced_accuracy": {
+        "fixed": 0.6,
+        "multi": 0.75
+      },
+      "validation_specificity": {
+        "fixed": 0.7,
+        "multi": 0.9
+      }
+    }
+  ],
+  "metrics": {
+    "val_01": {
+      "frozen": {
+        "fixed": {
+          "TP": 4,
+          "TN": 7,
+          "FP": 3,
+          "FN": 6,
+          "n": 20,
+          "accuracy": 0.55,
+          "recall": 0.4,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 0,
+              "eligible": 1,
+              "hit_rate": 0.0,
+              "median_error_s": null
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            }
+          }
+        },
+        "multi": {
+          "TP": 6,
+          "TN": 9,
+          "FP": 1,
+          "FN": 4,
+          "n": 20,
+          "accuracy": 0.75,
+          "recall": 0.6,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 1,
+              "eligible": 1,
+              "hit_rate": 1.0,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            }
+          }
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "TP": 5,
+          "TN": 7,
+          "FP": 3,
+          "FN": 5,
+          "n": 20,
+          "accuracy": 0.6,
+          "recall": 0.5,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 0,
+              "eligible": 1,
+              "hit_rate": 0.0,
+              "median_error_s": null
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            }
+          }
+        },
+        "multi": {
+          "TP": 6,
+          "TN": 9,
+          "FP": 1,
+          "FN": 4,
+          "n": 20,
+          "accuracy": 0.75,
+          "recall": 0.6,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 1,
+              "eligible": 1,
+              "hit_rate": 1.0,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            }
+          }
+        }
+      }
+    },
+    "test_02": {
+      "frozen": {
+        "fixed": {
+          "TP": 7,
+          "TN": 8,
+          "FP": 2,
+          "FN": 3,
+          "n": 20,
+          "accuracy": 0.75,
+          "recall": 0.7,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 4,
+              "eligible": 7,
+              "hit_rate": 0.5714285714285714,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            }
+          }
+        },
+        "multi": {
+          "TP": 7,
+          "TN": 7,
+          "FP": 3,
+          "FN": 3,
+          "n": 20,
+          "accuracy": 0.7,
+          "recall": 0.7,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 4,
+              "eligible": 7,
+              "hit_rate": 0.5714285714285714,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            }
+          }
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "TP": 8,
+          "TN": 4,
+          "FP": 6,
+          "FN": 2,
+          "n": 20,
+          "accuracy": 0.6,
+          "recall": 0.8,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 4,
+              "eligible": 7,
+              "hit_rate": 0.5714285714285714,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            }
+          }
+        },
+        "multi": {
+          "TP": 7,
+          "TN": 7,
+          "FP": 3,
+          "FN": 3,
+          "n": 20,
+          "accuracy": 0.7,
+          "recall": 0.7,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 4,
+              "eligible": 7,
+              "hit_rate": 0.5714285714285714,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            }
+          }
+        }
+      },
+      "learned": {
+        "fixed": {
+          "TP": 8,
+          "TN": 4,
+          "FP": 6,
+          "FN": 2,
+          "n": 20,
+          "accuracy": 0.6,
+          "recall": 0.8,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 4,
+              "eligible": 7,
+              "hit_rate": 0.5714285714285714,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            }
+          }
+        },
+        "multi": {
+          "TP": 8,
+          "TN": 4,
+          "FP": 6,
+          "FN": 2,
+          "n": 20,
+          "accuracy": 0.6,
+          "recall": 0.8,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 4,
+              "eligible": 7,
+              "hit_rate": 0.5714285714285714,
+              "median_error_s": 0.19999999999999973
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "case201",
+      "scene": "Town01_type001_subtype0001_scenario00010",
+      "cohort": "val_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town01_type001_subtype0001_scenario00010",
+        "localization": null,
+        "review_note": "暴雨路口。路侧画幅末段基本看不到两车。车载 A 第 47–54 帧可见白色厢式车靠近黑色 SUV，两车在画面左缘相遇。接触点靠近画面外缘，时间留空。",
+        "review_camera": "dash_a"
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.22859151661396027,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.22859151661396027,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5309578729468118,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 3.9,
+            "end_s": 5.4,
+            "source_start_frame_id": 40,
+            "source_end_frame_id": 55
+          },
+          "raw_score": 0.6005619168281555,
+          "corroboration": 0.22734534740447998,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.22859151661396027,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.22859151661396027,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5309578729468118,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 3.9,
+            "end_s": 5.4,
+            "source_start_frame_id": 40,
+            "source_end_frame_id": 55
+          },
+          "raw_score": 0.6005619168281555,
+          "corroboration": 0.22734534740447998,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case202",
+      "scene": "Town01_type001_subtype0001_scenario00010",
+      "cohort": "val_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town01_type001_subtype0001_scenario00010",
+        "localization": null,
+        "negative_control": "close_pass",
+        "review_note": "与 case201 同场景。车载 B 第 84 帧可见白色厢式车横向经过，随后的画面显示车辆继续分离。"
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.06733400374650955,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.06733400374650955,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6303128501849096,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.7216489911079407,
+          "corroboration": 0.1562274545431137,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.06733400374650955,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.06733400374650955,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6303128501849096,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.7216489911079407,
+          "corroboration": 0.1562274545431137,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case203",
+      "scene": "Town01_type001_subtype0001_scenario00014",
+      "cohort": "val_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town01_type001_subtype0001_scenario00014",
+        "localization": null,
+        "review_note": "低照度路口。车载 B 第 44–53 帧显示浅色车与深色 SUV 相遇，路侧难以辨认这组车辆。接触时点未标。",
+        "review_camera": "dash_b"
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.05226994678378105,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.05226994678378105,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8409834649617913,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 3.7,
+            "end_s": 5.2,
+            "source_start_frame_id": 38,
+            "source_end_frame_id": 53
+          },
+          "raw_score": 0.9117504358291626,
+          "corroboration": 0.48255598545074463,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.05226994678378105,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.05226994678378105,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8409834649617913,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 3.7,
+            "end_s": 5.2,
+            "source_start_frame_id": 38,
+            "source_end_frame_id": 53
+          },
+          "raw_score": 0.9117504358291626,
+          "corroboration": 0.48255598545074463,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case204",
+      "scene": "Town01_type001_subtype0001_scenario00014",
+      "cohort": "val_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town01_type001_subtype0001_scenario00014",
+        "localization": null,
+        "negative_control": "normal_traffic",
+        "review_note": "同一路口夜间正常变体。车载 B 第 84–100 帧可见 SUV 在路口等待，侧向车辆先通过。"
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.17523030936717987,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.17523030936717987,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.54259355207657,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 6.4,
+            "end_s": 7.9,
+            "source_start_frame_id": 65,
+            "source_end_frame_id": 80
+          },
+          "raw_score": 0.6362695097923279,
+          "corroboration": 0.01848764531314373,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.17523030936717987,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.17523030936717987,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.54259355207657,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 6.4,
+            "end_s": 7.9,
+            "source_start_frame_id": 65,
+            "source_end_frame_id": 80
+          },
+          "raw_score": 0.6362695097923279,
+          "corroboration": 0.01848764531314373,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case205",
+      "scene": "Town03_type001_subtype0001_scenario00006",
+      "cohort": "val_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town03_type001_subtype0001_scenario00006",
+        "localization": null,
+        "review_note": "强逆光。车载 B 第 72–78 帧显示黑白警车迅速进入画面，末段接触点超出画幅。",
+        "review_camera": "dash_b"
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8303743600845337,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 6.2,
+            "end_s": 7.7,
+            "source_start_frame_id": 63,
+            "source_end_frame_id": 78
+          },
+          "raw_score": 0.8303743600845337,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.953022324332354,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 6.2,
+            "end_s": 7.7,
+            "source_start_frame_id": 63,
+            "source_end_frame_id": 78
+          },
+          "raw_score": 0.9779039621353149,
+          "corroboration": 0.8303743600845337,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8303743600845337,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 6.2,
+            "end_s": 7.7,
+            "source_start_frame_id": 63,
+            "source_end_frame_id": 78
+          },
+          "raw_score": 0.8303743600845337,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.953022324332354,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 6.2,
+            "end_s": 7.7,
+            "source_start_frame_id": 63,
+            "source_end_frame_id": 78
+          },
+          "raw_score": 0.9779039621353149,
+          "corroboration": 0.8303743600845337,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case206",
+      "scene": "Town03_type001_subtype0001_scenario00006",
+      "cohort": "val_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town03_type001_subtype0001_scenario00006",
+        "localization": null,
+        "negative_control": "close_pass",
+        "review_note": "与 case205 同一逆光路口。车载 B 第 91–100 帧显示黑白警车横穿近处，随后离开。"
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9693199396133423,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.9693199396133423,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9551686948993616,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.9693199396133423,
+          "corroboration": 0.9026723504066467,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9693199396133423,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.9693199396133423,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9551686948993616,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.9693199396133423,
+          "corroboration": 0.9026723504066467,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case207",
+      "scene": "Town03_type001_subtype0002_scenario00004",
+      "cohort": "val_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town03_type001_subtype0002_scenario00004",
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 4.2,
+          "camera": "dash_b",
+          "source_frame_id": 43,
+          "method": "manual_rgb_review",
+          "note": "横穿的灰车触及深色 SUV，后者车身抬起。"
+        }
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.1454959660768509,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.7,
+            "end_s": 4.2,
+            "source_start_frame_id": 28,
+            "source_end_frame_id": 43
+          },
+          "raw_score": 0.1454959660768509,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8939588524829283,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 2.7,
+            "end_s": 4.2,
+            "source_start_frame_id": 28,
+            "source_end_frame_id": 43
+          },
+          "raw_score": 0.9300367832183838,
+          "corroboration": 0.7413870692253113,
+          "localization_error_s": 0.0
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.1454959660768509,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.7,
+            "end_s": 4.2,
+            "source_start_frame_id": 28,
+            "source_end_frame_id": 43
+          },
+          "raw_score": 0.1454959660768509,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8939588524829283,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 2.7,
+            "end_s": 4.2,
+            "source_start_frame_id": 28,
+            "source_end_frame_id": 43
+          },
+          "raw_score": 0.9300367832183838,
+          "corroboration": 0.7413870692253113,
+          "localization_error_s": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "case208",
+      "scene": "Town03_type001_subtype0002_scenario00004",
+      "cohort": "val_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town03_type001_subtype0002_scenario00004",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.32143768668174744,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.32143768668174744,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.694194073761921,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.7962194085121155,
+          "corroboration": 0.1457519233226776,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.32143768668174744,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.32143768668174744,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.694194073761921,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.7962194085121155,
+          "corroboration": 0.1457519233226776,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case209",
+      "scene": "Town04_type001_subtype0002_scenario00024",
+      "cohort": "val_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town04_type001_subtype0002_scenario00024",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.928435742855072,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.5,
+            "end_s": 5.0,
+            "source_start_frame_id": 36,
+            "source_end_frame_id": 51
+          },
+          "raw_score": 0.928435742855072,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9705581613959378,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.9804875254631042,
+          "corroboration": 0.932486891746521,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.928435742855072,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.5,
+            "end_s": 5.0,
+            "source_start_frame_id": 36,
+            "source_end_frame_id": 51
+          },
+          "raw_score": 0.928435742855072,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9705581613959378,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.9804875254631042,
+          "corroboration": 0.932486891746521,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case210",
+      "scene": "Town04_type001_subtype0002_scenario00024",
+      "cohort": "val_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town04_type001_subtype0002_scenario00024",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8911263346672058,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 6.4,
+            "end_s": 7.9,
+            "source_start_frame_id": 65,
+            "source_end_frame_id": 80
+          },
+          "raw_score": 0.8911263346672058,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8202087627189808,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 6.4,
+            "end_s": 7.9,
+            "source_start_frame_id": 65,
+            "source_end_frame_id": 80
+          },
+          "raw_score": 0.8911263346672058,
+          "corroboration": 0.4694536626338959,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8911263346672058,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 6.4,
+            "end_s": 7.9,
+            "source_start_frame_id": 65,
+            "source_end_frame_id": 80
+          },
+          "raw_score": 0.8911263346672058,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8202087627189808,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 6.4,
+            "end_s": 7.9,
+            "source_start_frame_id": 65,
+            "source_end_frame_id": 80
+          },
+          "raw_score": 0.8911263346672058,
+          "corroboration": 0.4694536626338959,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case211",
+      "scene": "Town04_type001_subtype0002_scenario00034",
+      "cohort": "val_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town04_type001_subtype0002_scenario00034",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.030986322090029716,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 7.2,
+            "end_s": 8.7,
+            "source_start_frame_id": 73,
+            "source_end_frame_id": 88
+          },
+          "raw_score": 0.030986322090029716,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.4370103122414119,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 7.2,
+            "end_s": 8.7,
+            "source_start_frame_id": 73,
+            "source_end_frame_id": 88
+          },
+          "raw_score": 0.485539972782135,
+          "corroboration": 0.33366748690605164,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.030986322090029716,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 7.2,
+            "end_s": 8.7,
+            "source_start_frame_id": 73,
+            "source_end_frame_id": 88
+          },
+          "raw_score": 0.030986322090029716,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.4370103122414119,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 7.2,
+            "end_s": 8.7,
+            "source_start_frame_id": 73,
+            "source_end_frame_id": 88
+          },
+          "raw_score": 0.485539972782135,
+          "corroboration": 0.33366748690605164,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case212",
+      "scene": "Town04_type001_subtype0002_scenario00034",
+      "cohort": "val_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town04_type001_subtype0002_scenario00034",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.042679764330387115,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.0,
+            "end_s": 9.5,
+            "source_start_frame_id": 81,
+            "source_end_frame_id": 96
+          },
+          "raw_score": 0.042679764330387115,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.529638452475345,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.6127136945724487,
+          "corroboration": 0.09609504044055939,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.042679764330387115,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.0,
+            "end_s": 9.5,
+            "source_start_frame_id": 81,
+            "source_end_frame_id": 96
+          },
+          "raw_score": 0.042679764330387115,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.529638452475345,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.6127136945724487,
+          "corroboration": 0.09609504044055939,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case213",
+      "scene": "Town04_type001_subtype0002_scenario00038",
+      "cohort": "val_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town04_type001_subtype0002_scenario00038",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.11559969931840897,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.11559969931840897,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.609752473532398,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 6.7,
+            "end_s": 8.2,
+            "source_start_frame_id": 68,
+            "source_end_frame_id": 83
+          },
+          "raw_score": 0.6679031252861023,
+          "corroboration": 0.4195699989795685,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.11559969931840897,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.11559969931840897,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.609752473532398,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 6.7,
+            "end_s": 8.2,
+            "source_start_frame_id": 68,
+            "source_end_frame_id": 83
+          },
+          "raw_score": 0.6679031252861023,
+          "corroboration": 0.4195699989795685,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case214",
+      "scene": "Town04_type001_subtype0002_scenario00038",
+      "cohort": "val_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town04_type001_subtype0002_scenario00038",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.24151423573493958,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 7.2,
+            "end_s": 8.7,
+            "source_start_frame_id": 73,
+            "source_end_frame_id": 88
+          },
+          "raw_score": 0.24151423573493958,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5707996302541164,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.621006429195404,
+          "corroboration": 0.46101686358451843,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.24151423573493958,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 7.2,
+            "end_s": 8.7,
+            "source_start_frame_id": 73,
+            "source_end_frame_id": 88
+          },
+          "raw_score": 0.24151423573493958,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5707996302541164,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.621006429195404,
+          "corroboration": 0.46101686358451843,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case215",
+      "scene": "Town05_type001_subtype0002_scenario00035",
+      "cohort": "val_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town05_type001_subtype0002_scenario00035",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8280265927314758,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.8280265927314758,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7594475254514808,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.8280265927314758,
+          "corroboration": 0.4478513300418854,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8280265927314758,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.8280265927314758,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7594475254514808,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.8280265927314758,
+          "corroboration": 0.4478513300418854,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case216",
+      "scene": "Town05_type001_subtype0002_scenario00035",
+      "cohort": "val_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town05_type001_subtype0002_scenario00035",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.4548870325088501,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.4548870325088501,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6530583484991762,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.7112119793891907,
+          "corroboration": 0.4548870325088501,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.4548870325088501,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.4548870325088501,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6530583484991762,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.7112119793891907,
+          "corroboration": 0.4548870325088501,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case217",
+      "scene": "Town07_type001_subtype0001_scenario00006",
+      "cohort": "val_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town07_type001_subtype0001_scenario00006",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9422849416732788,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.9422849416732788,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9484755424445227,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.9583591818809509,
+          "corroboration": 0.9312461018562317,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9422849416732788,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.9422849416732788,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9484755424445227,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.9583591818809509,
+          "corroboration": 0.9312461018562317,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case218",
+      "scene": "Town07_type001_subtype0001_scenario00006",
+      "cohort": "val_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town07_type001_subtype0001_scenario00006",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.845503568649292,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.845503568649292,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.784839932277628,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.845503568649292,
+          "corroboration": 0.5216764807701111,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.845503568649292,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.845503568649292,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.784839932277628,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.845503568649292,
+          "corroboration": 0.5216764807701111,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case219",
+      "scene": "Town07_type001_subtype0002_scenario00028",
+      "cohort": "val_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town07_type001_subtype0002_scenario00028",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7257680296897888,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.7257680296897888,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8925117404307037,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 8.0,
+            "end_s": 9.5,
+            "source_start_frame_id": 81,
+            "source_end_frame_id": 96
+          },
+          "raw_score": 0.9471977949142456,
+          "corroboration": 0.6151028871536255,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7257680296897888,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.7257680296897888,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8925117404307037,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 8.0,
+            "end_s": 9.5,
+            "source_start_frame_id": 81,
+            "source_end_frame_id": 96
+          },
+          "raw_score": 0.9471977949142456,
+          "corroboration": 0.6151028871536255,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case220",
+      "scene": "Town07_type001_subtype0002_scenario00028",
+      "cohort": "val_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: val.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town07_type001_subtype0002_scenario00028",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.3698417842388153,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.3698417842388153,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6168311166906859,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 7.5,
+            "end_s": 9.0,
+            "source_start_frame_id": 76,
+            "source_end_frame_id": 91
+          },
+          "raw_score": 0.6514119505882263,
+          "corroboration": 0.6460935473442078,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.3698417842388153,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.3698417842388153,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6168311166906859,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 7.5,
+            "end_s": 9.0,
+            "source_start_frame_id": 76,
+            "source_end_frame_id": 91
+          },
+          "raw_score": 0.6514119505882263,
+          "corroboration": 0.6460935473442078,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case301",
+      "scene": "Town03_type001_subtype0001_scenario00023",
+      "cohort": "test_02",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town03_type001_subtype0001_scenario00023",
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 5.4,
+          "camera": "roadside",
+          "source_frame_id": 55,
+          "method": "manual_rgb_review",
+          "note": "蓝车与黄车由第 54 帧可辨间隙到第 55 帧车身相接，取第 55 帧。"
+        }
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8787828683853149,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.9,
+            "end_s": 5.4,
+            "source_start_frame_id": 40,
+            "source_end_frame_id": 55
+          },
+          "raw_score": 0.8787828683853149,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8067701938350895,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.9,
+            "end_s": 5.4,
+            "source_start_frame_id": 40,
+            "source_end_frame_id": 55
+          },
+          "raw_score": 0.8787828683853149,
+          "corroboration": 0.45369383692741394,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8787828683853149,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.9,
+            "end_s": 5.4,
+            "source_start_frame_id": 40,
+            "source_end_frame_id": 55
+          },
+          "raw_score": 0.8787828683853149,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8067701938350895,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.9,
+            "end_s": 5.4,
+            "source_start_frame_id": 40,
+            "source_end_frame_id": 55
+          },
+          "raw_score": 0.8787828683853149,
+          "corroboration": 0.45369383692741394,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8787828683853149,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.9,
+            "end_s": 5.4,
+            "source_start_frame_id": 40,
+            "source_end_frame_id": 55
+          },
+          "raw_score": 0.8787828683853149,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.4721480163096807,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.9,
+            "end_s": 5.4,
+            "source_start_frame_id": 40,
+            "source_end_frame_id": 55
+          },
+          "raw_score": 0.8787828683853149,
+          "corroboration": 0.45369383692741394,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case302",
+      "scene": "Town03_type001_subtype0001_scenario00023",
+      "cohort": "test_02",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town03_type001_subtype0001_scenario00023",
+        "localization": null,
+        "negative_control": "normal_traffic",
+        "review_note": "与 case301 同一大路口。车载 A 可见白色厢式车在前，车载 B 有车辆和行人在路口依次经过。"
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.3543129861354828,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.3543129861354828,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6664798235175041,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.7108703851699829,
+          "corroboration": 0.5836975574493408,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.3543129861354828,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.3543129861354828,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6664798235175041,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.7108703851699829,
+          "corroboration": 0.5836975574493408,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.3543129861354828,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.3543129861354828,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.526836843091913,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.7108703851699829,
+          "corroboration": 0.5836975574493408,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case303",
+      "scene": "Town03_type001_subtype0001_scenario00039",
+      "cohort": "test_02",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town03_type001_subtype0001_scenario00039",
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 6.1,
+          "camera": "dash_b",
+          "source_frame_id": 62,
+          "method": "manual_rgb_review",
+          "note": "粉色车车头在第 61 帧与深色 SUV 车尾仍有间隙，第 62 帧相接。路侧只看到粉色车驶离画面右缘。"
+        }
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6391115784645081,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.6391115784645081,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8020802289515219,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8504542708396912,
+          "corroboration": 0.6207984089851379,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.6391115784645081,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.6391115784645081,
+          "corroboration": null,
+          "localization_error_s": 4.6
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8020802289515219,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8504542708396912,
+          "corroboration": 0.6207984089851379,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.6391115784645081,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.6391115784645081,
+          "corroboration": null,
+          "localization_error_s": 4.6
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.5496227939005537,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8504542708396912,
+          "corroboration": 0.6207984089851379,
+          "localization_error_s": 1.3999999999999995
+        }
+      }
+    },
+    {
+      "case_id": "case304",
+      "scene": "Town03_type001_subtype0001_scenario00039",
+      "cohort": "test_02",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town03_type001_subtype0001_scenario00039",
+        "localization": null,
+        "negative_control": "close_pass",
+        "review_note": "同一高架下路口。第 82 帧粉色车驶过，随后车载 A 内深色 SUV 沿道路前行。"
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5918110609054565,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.5918110609054565,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6523401798109116,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 7.2,
+            "end_s": 8.7,
+            "source_start_frame_id": 73,
+            "source_end_frame_id": 88
+          },
+          "raw_score": 0.7521355152130127,
+          "corroboration": 0.1154489815235138,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.5918110609054565,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.5918110609054565,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6523401798109116,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 7.2,
+            "end_s": 8.7,
+            "source_start_frame_id": 73,
+            "source_end_frame_id": 88
+          },
+          "raw_score": 0.7521355152130127,
+          "corroboration": 0.1154489815235138,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.5918110609054565,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.5918110609054565,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.20411435881209178,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 7.2,
+            "end_s": 8.7,
+            "source_start_frame_id": 73,
+            "source_end_frame_id": 88
+          },
+          "raw_score": 0.7521355152130127,
+          "corroboration": 0.1154489815235138,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case305",
+      "scene": "Town04_type001_subtype0001_scenario00014",
+      "cohort": "test_02",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town04_type001_subtype0001_scenario00014",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8301491141319275,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.8301491141319275,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8936349432295779,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.9388299584388733,
+          "corroboration": 0.6790685057640076,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8301491141319275,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.8301491141319275,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8936349432295779,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.9388299584388733,
+          "corroboration": 0.6790685057640076,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8301491141319275,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.8301491141319275,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.5937860529658024,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.9388299584388733,
+          "corroboration": 0.6790685057640076,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case306",
+      "scene": "Town04_type001_subtype0001_scenario00014",
+      "cohort": "test_02",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town04_type001_subtype0001_scenario00014",
+        "localization": null,
+        "negative_control": "close_pass",
+        "review_note": "车载 A 第 95–100 帧可见深色车快速靠近并驶出右下画幅。车载 B 有橙色面包车转向。"
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7212529182434082,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.7212529182434082,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9656668634611266,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.0,
+            "end_s": 9.5,
+            "source_start_frame_id": 81,
+            "source_end_frame_id": 96
+          },
+          "raw_score": 0.9740169644355774,
+          "corroboration": 0.9428476691246033,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7212529182434082,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.7212529182434082,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9656668634611266,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.0,
+            "end_s": 9.5,
+            "source_start_frame_id": 81,
+            "source_end_frame_id": 96
+          },
+          "raw_score": 0.9740169644355774,
+          "corroboration": 0.9428476691246033,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7212529182434082,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.7212529182434082,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7764810405964441,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.0,
+            "end_s": 9.5,
+            "source_start_frame_id": 81,
+            "source_end_frame_id": 96
+          },
+          "raw_score": 0.9740169644355774,
+          "corroboration": 0.9428476691246033,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case307",
+      "scene": "Town04_type001_subtype0001_scenario00016",
+      "cohort": "test_02",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town04_type001_subtype0001_scenario00016",
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 3.4,
+          "camera": "dash_a",
+          "source_frame_id": 35,
+          "method": "manual_rgb_review",
+          "note": "车载 A 可见横穿 SUV 与前车相撞且车身抬起，路侧未覆盖接触位置。"
+        }
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.08485375344753265,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.08485375344753265,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9573978460843033,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 1.9,
+            "end_s": 3.4,
+            "source_start_frame_id": 20,
+            "source_end_frame_id": 35
+          },
+          "raw_score": 0.9652385115623474,
+          "corroboration": 0.945846438407898,
+          "localization_error_s": 0.0
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.08485375344753265,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.08485375344753265,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9573978460843033,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 1.9,
+            "end_s": 3.4,
+            "source_start_frame_id": 20,
+            "source_end_frame_id": 35
+          },
+          "raw_score": 0.9652385115623474,
+          "corroboration": 0.945846438407898,
+          "localization_error_s": 0.0
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.08485375344753265,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.08485375344753265,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7573771066319308,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 1.9,
+            "end_s": 3.4,
+            "source_start_frame_id": 20,
+            "source_end_frame_id": 35
+          },
+          "raw_score": 0.9652385115623474,
+          "corroboration": 0.945846438407898,
+          "localization_error_s": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "case308",
+      "scene": "Town04_type001_subtype0001_scenario00016",
+      "cohort": "test_02",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town04_type001_subtype0001_scenario00016",
+        "localization": null,
+        "negative_control": "close_pass",
+        "review_note": "case307 同场景正常变体。车载 B 第 84–100 帧显示大型消防车横穿，SUV 在路口等待。"
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.19417494535446167,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.19417494535446167,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.752304338001147,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.8557409644126892,
+          "corroboration": 0.19417494535446167,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.19417494535446167,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.19417494535446167,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.752304338001147,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.8557409644126892,
+          "corroboration": 0.19417494535446167,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.19417494535446167,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.19417494535446167,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.20526541590038527,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.8557409644126892,
+          "corroboration": 0.19417494535446167,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case309",
+      "scene": "Town04_type001_subtype0002_scenario00001",
+      "cohort": "test_02",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town04_type001_subtype0002_scenario00001",
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 4.3,
+          "camera": "dash_b",
+          "source_frame_id": 44,
+          "method": "manual_rgb_review",
+          "note": "救护车车头碰到红车侧面，红车朝左侧明显偏转。"
+        }
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9906176924705505,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.8,
+            "end_s": 4.3,
+            "source_start_frame_id": 29,
+            "source_end_frame_id": 44
+          },
+          "raw_score": 0.9906176924705505,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9784082932278202,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.8,
+            "end_s": 4.3,
+            "source_start_frame_id": 29,
+            "source_end_frame_id": 44
+          },
+          "raw_score": 0.9906176924705505,
+          "corroboration": 0.9178330898284912,
+          "localization_error_s": 0.0
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9906176924705505,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.8,
+            "end_s": 4.3,
+            "source_start_frame_id": 29,
+            "source_end_frame_id": 44
+          },
+          "raw_score": 0.9906176924705505,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9784082932278202,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.8,
+            "end_s": 4.3,
+            "source_start_frame_id": 29,
+            "source_end_frame_id": 44
+          },
+          "raw_score": 0.9906176924705505,
+          "corroboration": 0.9178330898284912,
+          "localization_error_s": 0.0
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9906176924705505,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.8,
+            "end_s": 4.3,
+            "source_start_frame_id": 29,
+            "source_end_frame_id": 44
+          },
+          "raw_score": 0.9906176924705505,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7686830600013317,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.8,
+            "end_s": 4.3,
+            "source_start_frame_id": 29,
+            "source_end_frame_id": 44
+          },
+          "raw_score": 0.9906176924705505,
+          "corroboration": 0.9178330898284912,
+          "localization_error_s": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "case310",
+      "scene": "Town04_type001_subtype0002_scenario00001",
+      "cohort": "test_02",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town04_type001_subtype0002_scenario00001",
+        "localization": null,
+        "negative_control": "close_pass",
+        "review_note": "case309 同场景。车载 B 第 84–100 帧有救护车横穿并遮挡视线，随后驶离。"
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.4868544042110443,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.4868544042110443,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.733172636558113,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.0,
+            "end_s": 9.5,
+            "source_start_frame_id": 81,
+            "source_end_frame_id": 96
+          },
+          "raw_score": 0.8253028988838196,
+          "corroboration": 0.255786269903183,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.4868544042110443,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.4868544042110443,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.733172636558113,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.0,
+            "end_s": 9.5,
+            "source_start_frame_id": 81,
+            "source_end_frame_id": 96
+          },
+          "raw_score": 0.8253028988838196,
+          "corroboration": 0.255786269903183,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.4868544042110443,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.4868544042110443,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.35047760917095844,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.0,
+            "end_s": 9.5,
+            "source_start_frame_id": 81,
+            "source_end_frame_id": 96
+          },
+          "raw_score": 0.8253028988838196,
+          "corroboration": 0.255786269903183,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case311",
+      "scene": "Town07_type001_subtype0001_scenario00009",
+      "cohort": "test_02",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town07_type001_subtype0001_scenario00009",
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 4.8,
+          "camera": "roadside",
+          "source_frame_id": 49,
+          "method": "manual_rgb_review",
+          "note": "橙白面包车在接触深色车后发生明显侧偏。"
+        }
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9803428053855896,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.9803428053855896,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9761386368661865,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.9803428053855896,
+          "corroboration": 0.9714102149009705,
+          "localization_error_s": 0.0
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9803428053855896,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.9803428053855896,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9761386368661865,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.9803428053855896,
+          "corroboration": 0.9714102149009705,
+          "localization_error_s": 0.0
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9803428053855896,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.9803428053855896,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8005606891437146,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.9803428053855896,
+          "corroboration": 0.9714102149009705,
+          "localization_error_s": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "case312",
+      "scene": "Town07_type001_subtype0001_scenario00009",
+      "cohort": "test_02",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town07_type001_subtype0001_scenario00009",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7565592527389526,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.7565592527389526,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7335369667984981,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.7624009251594543,
+          "corroboration": 0.7476047277450562,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7565592527389526,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.7565592527389526,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7335369667984981,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.7624009251594543,
+          "corroboration": 0.7476047277450562,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7565592527389526,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.7565592527389526,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.6708379644224436,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.7624009251594543,
+          "corroboration": 0.7476047277450562,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case313",
+      "scene": "Town07_type001_subtype0001_scenario00011",
+      "cohort": "test_02",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town07_type001_subtype0001_scenario00011",
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 7.0,
+          "camera": "dash_a",
+          "source_frame_id": 71,
+          "method": "manual_rgb_review",
+          "note": "橙车在红车侧前方抬起并侧倾，路侧视角较难观察到冲击。"
+        }
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9441202878952026,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.9441202878952026,
+          "corroboration": null,
+          "localization_error_s": 0.7000000000000002
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9076037728098054,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.9441202878952026,
+          "corroboration": 0.7421478629112244,
+          "localization_error_s": 0.7000000000000002
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9441202878952026,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.9441202878952026,
+          "corroboration": null,
+          "localization_error_s": 0.7000000000000002
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9076037728098054,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.9441202878952026,
+          "corroboration": 0.7421478629112244,
+          "localization_error_s": 0.7000000000000002
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9441202878952026,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.9441202878952026,
+          "corroboration": null,
+          "localization_error_s": 0.7000000000000002
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.649161090027262,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.9441202878952026,
+          "corroboration": 0.7421478629112244,
+          "localization_error_s": 0.7000000000000002
+        }
+      }
+    },
+    {
+      "case_id": "case314",
+      "scene": "Town07_type001_subtype0001_scenario00011",
+      "cohort": "test_02",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town07_type001_subtype0001_scenario00011",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9225822687149048,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 6.4,
+            "end_s": 7.9,
+            "source_start_frame_id": 65,
+            "source_end_frame_id": 80
+          },
+          "raw_score": 0.9225822687149048,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8926254332212435,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.9374281764030457,
+          "corroboration": 0.6813783049583435,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9225822687149048,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 6.4,
+            "end_s": 7.9,
+            "source_start_frame_id": 65,
+            "source_end_frame_id": 80
+          },
+          "raw_score": 0.9225822687149048,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8926254332212435,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.9374281764030457,
+          "corroboration": 0.6813783049583435,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9225822687149048,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 6.4,
+            "end_s": 7.9,
+            "source_start_frame_id": 65,
+            "source_end_frame_id": 80
+          },
+          "raw_score": 0.9225822687149048,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.6751531270976604,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.9374281764030457,
+          "corroboration": 0.6813783049583435,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case315",
+      "scene": "Town07_type001_subtype0002_scenario00008",
+      "cohort": "test_02",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town07_type001_subtype0002_scenario00008",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9852845072746277,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.1,
+            "end_s": 3.6,
+            "source_start_frame_id": 22,
+            "source_end_frame_id": 37
+          },
+          "raw_score": 0.9852845072746277,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.971323542651121,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.1,
+            "end_s": 3.6,
+            "source_start_frame_id": 22,
+            "source_end_frame_id": 37
+          },
+          "raw_score": 0.9852845072746277,
+          "corroboration": 0.9055368304252625,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9852845072746277,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.1,
+            "end_s": 3.6,
+            "source_start_frame_id": 22,
+            "source_end_frame_id": 37
+          },
+          "raw_score": 0.9852845072746277,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.971323542651121,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.1,
+            "end_s": 3.6,
+            "source_start_frame_id": 22,
+            "source_end_frame_id": 37
+          },
+          "raw_score": 0.9852845072746277,
+          "corroboration": 0.9055368304252625,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9852845072746277,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.1,
+            "end_s": 3.6,
+            "source_start_frame_id": 22,
+            "source_end_frame_id": 37
+          },
+          "raw_score": 0.9852845072746277,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7614604485396264,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.1,
+            "end_s": 3.6,
+            "source_start_frame_id": 22,
+            "source_end_frame_id": 37
+          },
+          "raw_score": 0.9852845072746277,
+          "corroboration": 0.9055368304252625,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case316",
+      "scene": "Town07_type001_subtype0002_scenario00008",
+      "cohort": "test_02",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town07_type001_subtype0002_scenario00008",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8813697099685669,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.8813697099685669,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8457831337755355,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.8813697099685669,
+          "corroboration": 0.7308236956596375,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8813697099685669,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.8813697099685669,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8457831337755355,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.8813697099685669,
+          "corroboration": 0.7308236956596375,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8813697099685669,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.8813697099685669,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.6465192885448303,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.8813697099685669,
+          "corroboration": 0.7308236956596375,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case317",
+      "scene": "Town07_type001_subtype0002_scenario00014",
+      "cohort": "test_02",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town07_type001_subtype0002_scenario00014",
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 5.1,
+          "camera": "roadside",
+          "source_frame_id": 52,
+          "method": "manual_rgb_review",
+          "note": "第 51 帧两车车头仍可见间隙，第 52 帧接触并抬起。"
+        }
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9262204170227051,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.6,
+            "end_s": 5.1,
+            "source_start_frame_id": 37,
+            "source_end_frame_id": 52
+          },
+          "raw_score": 0.9262204170227051,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9617940164727329,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.9725572466850281,
+          "corroboration": 0.9262204170227051,
+          "localization_error_s": 0.39999999999999947
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9262204170227051,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.6,
+            "end_s": 5.1,
+            "source_start_frame_id": 37,
+            "source_end_frame_id": 52
+          },
+          "raw_score": 0.9262204170227051,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9617940164727329,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.9725572466850281,
+          "corroboration": 0.9262204170227051,
+          "localization_error_s": 0.39999999999999947
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9262204170227051,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.6,
+            "end_s": 5.1,
+            "source_start_frame_id": 37,
+            "source_end_frame_id": 52
+          },
+          "raw_score": 0.9262204170227051,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7621666952088965,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.9725572466850281,
+          "corroboration": 0.9262204170227051,
+          "localization_error_s": 0.39999999999999947
+        }
+      }
+    },
+    {
+      "case_id": "case318",
+      "scene": "Town07_type001_subtype0002_scenario00014",
+      "cohort": "test_02",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town07_type001_subtype0002_scenario00014",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7166069149971008,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.7166069149971008,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7924961167137985,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.8276799321174622,
+          "corroboration": 0.7166069149971008,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7166069149971008,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.7166069149971008,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7924961167137985,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.8276799321174622,
+          "corroboration": 0.7166069149971008,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.7166069149971008,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.7166069149971008,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.6357816862049955,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.8276799321174622,
+          "corroboration": 0.7166069149971008,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case319",
+      "scene": "Town10HD_type001_subtype0002_scenario00003",
+      "cohort": "test_02",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town10HD_type001_subtype0002_scenario00003",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.13416224718093872,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.13416224718093872,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6020131975625399,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 6.2,
+            "end_s": 7.7,
+            "source_start_frame_id": 63,
+            "source_end_frame_id": 78
+          },
+          "raw_score": 0.7017430663108826,
+          "corroboration": 0.052550964057445526,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.13416224718093872,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.13416224718093872,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6020131975625399,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 6.2,
+            "end_s": 7.7,
+            "source_start_frame_id": 63,
+            "source_end_frame_id": 78
+          },
+          "raw_score": 0.7017430663108826,
+          "corroboration": 0.052550964057445526,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.13416224718093872,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.13416224718093872,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.18695616154752245,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 6.2,
+            "end_s": 7.7,
+            "source_start_frame_id": 63,
+            "source_end_frame_id": 78
+          },
+          "raw_score": 0.7017430663108826,
+          "corroboration": 0.052550964057445526,
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case320",
+      "scene": "Town10HD_type001_subtype0002_scenario00003",
+      "cohort": "test_02",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town10HD_type001_subtype0002_scenario00003",
+        "localization": null
+      },
+      "frozen": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.16638053953647614,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.16638053953647614,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6589731989551773,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.7621229887008667,
+          "corroboration": 0.09769777953624725,
+          "localization_error_s": null
+        }
+      },
+      "calibrated": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.16638053953647614,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.16638053953647614,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6589731989551773,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.7621229887008667,
+          "corroboration": 0.09769777953624725,
+          "localization_error_s": null
+        }
+      },
+      "learned": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.16638053953647614,
+          "threshold": 0.5903275310993195,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.16638053953647614,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.22429152975273547,
+          "threshold": 0.5,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.7621229887008667,
+          "corroboration": 0.09769777953624725,
+          "localization_error_s": null
+        }
+      }
+    }
+  ]
+}

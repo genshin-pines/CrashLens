@@ -74,7 +74,12 @@ class RemoteArchive(io.RawIOBase):
             return self.cached_tail[start - base:end - base]
         if not (self.offset <= start and end <= self.offset + len(self.buffer)):
             block_size = 8 * 2**20 if start < self.size - 8 * 2**20 else 65536
-            _, self.buffer = self.fetch(start, min(self.size, max(end, start + block_size)) - 1)
+            # ZIP metadata reads usually stop just before the end record.
+            # Cache that tail once so each extraction worker can reuse it.
+            stop = min(self.size, max(end, start + block_size))
+            if self.size - stop < 65536:
+                stop = self.size
+            _, self.buffer = self.fetch(start, stop - 1)
             self.offset = start
         self.position = end
         return self.buffer[start - self.offset:end - self.offset]
@@ -138,20 +143,22 @@ def fetch_manifest(manifest, archive_path=None, selected=()):
                     target = root / "data" / "input" / case / owner / camera_folder / "rgb"
                     jobs.append((case, camera, entries, target))
 
-            def extract(job):
-                case, camera, entries, target = job
-                # The index was checked once. ZipFile.open accepts its ZipInfo
-                # objects with the same underlying archive bytes.
-                if archive_path:
-                    with ZipFile(archive_path) as source:
-                        extract_frames(source, entries, target)
-                else:
-                    with RemoteArchive(remote) as reader, ZipFile(reader) as source:
-                        extract_frames(source, entries, target)
-                print(case, camera, len(entries), flush=True)
+            def extract(batch):
+                source_path = archive_path or RemoteArchive(remote)
+                try:
+                    with ZipFile(source_path) as source:
+                        for case, camera, entries, target in batch:
+                            extract_frames(source, entries, target)
+                            print(case, camera, len(entries), flush=True)
+                finally:
+                    if not archive_path:
+                        source_path.close()
 
-            with ThreadPoolExecutor(max_workers=6) as pool:
-                list(pool.map(extract, jobs))
+            workers = min(6, len(jobs))
+            if workers:
+                batches = [jobs[i::workers] for i in range(workers)]
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                    list(pool.map(extract, batches))
 
 
 def main():

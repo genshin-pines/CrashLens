@@ -59,13 +59,15 @@ def best_result(items, threshold):
     )
 
 
-def fuse_risks(series, baseline_camera, thresholds):
+def fuse_risks(series, baseline_camera, thresholds, *, isolated_discount=ISOLATED_DISCOUNT):
     """Fuse by common timestamps and preserve the winning camera's source frames.
 
     Missing supplements allow fixed-mode review. Available supplements contribute
     only inside the shared interval. A nearby window from another view softens
     the discount on an isolated peak.
     """
+    if not 0 <= isolated_discount <= 1:
+        raise ValueError("isolated_discount must be between zero and one")
     usable = {
         camera: [row for row in rows if valid_window(row, camera)]
         for camera, rows in series.items()
@@ -111,7 +113,7 @@ def fuse_risks(series, baseline_camera, thresholds):
                  and other["start_s"] <= row["end_s"] + EPSILON),
                 default=0.0,
             )
-            score = row["score"] * (1 - ISOLATED_DISCOUNT * (1 - support))
+            score = row["score"] * (1 - isolated_discount * (1 - support))
             candidates.append((row, score, support))
     modes["multi"] = best_result(candidates, thresholds.get("multi"))
     return result

@@ -1,0 +1,1571 @@
+{
+  "schema_version": 1,
+  "archives": {
+    "mini": {
+      "url": "https://drive.usercontent.google.com/download?id=1NXC_-zTWFdHj-30g3zSUfNFMp4Mk_7Hh&export=download&confirm=t",
+      "filename": "DeepAccident_mini.zip",
+      "official_entry": "https://deepaccident.github.io/download.html"
+    },
+    "test_01": {
+      "url": "https://drive.usercontent.google.com/download?id=1C6-O0gAVZM_4chzTRjPgeSSzmTI3k3OD&export=download&confirm=t",
+      "filename": "DeepAccident_test_01.zip",
+      "official_entry": "https://deepaccident.github.io/download.html"
+    },
+    "val_01": {
+      "url": "https://drive.usercontent.google.com/download?id=1r1nUm_DMu-7-AAe6eelCquHx8fku-dth&export=download&confirm=t",
+      "filename": "DeepAccident_val_01.zip",
+      "official_entry": "https://deepaccident.github.io/download.html"
+    },
+    "test_02": {
+      "url": "https://drive.usercontent.google.com/download?id=19TK77uMnMdkFaRG5plln4GZBe-I0VURz&export=download&confirm=t",
+      "filename": "DeepAccident_test_02.zip",
+      "official_entry": "https://deepaccident.github.io/download.html"
+    }
+  },
+  "reference_file": "tangjiahao_expanded_references.json",
+  "negative_quantile": 0.9,
+  "cases": [
+    {
+      "case_id": "case01",
+      "scene": "Town01_type001_subtype0001_scenario00003",
+      "branch": "type1_subtype1_accident",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case01/pretrained.json"
+    },
+    {
+      "case_id": "case31",
+      "scene": "Town01_type001_subtype0001_scenario00003",
+      "branch": "type1_subtype1_normal",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case31/pretrained.json"
+    },
+    {
+      "case_id": "case02",
+      "scene": "Town05_type001_subtype0001_scenario00007",
+      "branch": "type1_subtype1_accident",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        53
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case02/pretrained.json"
+    },
+    {
+      "case_id": "case32",
+      "scene": "Town05_type001_subtype0001_scenario00007",
+      "branch": "type1_subtype1_normal",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        53
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case32/pretrained.json"
+    },
+    {
+      "case_id": "case03",
+      "scene": "Town10HD_type001_subtype0001_scenario00003",
+      "branch": "type1_subtype1_accident",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        36
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case03/pretrained.json"
+    },
+    {
+      "case_id": "case33",
+      "scene": "Town10HD_type001_subtype0001_scenario00003",
+      "branch": "type1_subtype1_normal",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        36
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case33/pretrained.json"
+    },
+    {
+      "case_id": "case04",
+      "scene": "Town02_type001_subtype0001_scenario00013",
+      "branch": "type1_subtype1_accident",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        45
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case04/pretrained.json"
+    },
+    {
+      "case_id": "case34",
+      "scene": "Town02_type001_subtype0001_scenario00013",
+      "branch": "type1_subtype1_normal",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        45
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case34/pretrained.json"
+    },
+    {
+      "case_id": "case05",
+      "scene": "Town03_type001_subtype0001_scenario00024",
+      "branch": "type1_subtype1_accident",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        56
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case05/pretrained.json"
+    },
+    {
+      "case_id": "case35",
+      "scene": "Town03_type001_subtype0001_scenario00024",
+      "branch": "type1_subtype1_normal",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        56
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case35/pretrained.json"
+    },
+    {
+      "case_id": "case06",
+      "scene": "Town07_type001_subtype0001_scenario00031",
+      "branch": "type1_subtype1_accident",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        60
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case06/pretrained.json"
+    },
+    {
+      "case_id": "case36",
+      "scene": "Town07_type001_subtype0001_scenario00031",
+      "branch": "type1_subtype1_normal",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        60
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case36/pretrained.json"
+    },
+    {
+      "case_id": "case07",
+      "scene": "Town10HD_type001_subtype0001_scenario00014",
+      "branch": "type1_subtype1_accident",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        74
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case07/pretrained.json"
+    },
+    {
+      "case_id": "case37",
+      "scene": "Town10HD_type001_subtype0001_scenario00014",
+      "branch": "type1_subtype1_normal",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        74
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case37/pretrained.json"
+    },
+    {
+      "case_id": "case08",
+      "scene": "Town03_type001_subtype0002_scenario00024",
+      "branch": "type1_subtype2_accident",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        98
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case08/pretrained.json"
+    },
+    {
+      "case_id": "case38",
+      "scene": "Town03_type001_subtype0002_scenario00024",
+      "branch": "type1_subtype2_normal",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        98
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case38/pretrained.json"
+    },
+    {
+      "case_id": "case09",
+      "scene": "Town04_type001_subtype0002_scenario00017",
+      "branch": "type1_subtype2_accident",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        49
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case09/pretrained.json"
+    },
+    {
+      "case_id": "case39",
+      "scene": "Town04_type001_subtype0002_scenario00017",
+      "branch": "type1_subtype2_normal",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        49
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case39/pretrained.json"
+    },
+    {
+      "case_id": "case10",
+      "scene": "Town05_type001_subtype0002_scenario00036",
+      "branch": "type1_subtype2_accident",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        93
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case10/pretrained.json"
+    },
+    {
+      "case_id": "case40",
+      "scene": "Town05_type001_subtype0002_scenario00036",
+      "branch": "type1_subtype2_normal",
+      "archive": "mini",
+      "common_frames": [
+        1,
+        93
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "mvp",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case40/pretrained.json"
+    },
+    {
+      "case_id": "case101",
+      "scene": "Town01_type001_subtype0001_scenario00009",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        66
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case101/pretrained.json"
+    },
+    {
+      "case_id": "case102",
+      "scene": "Town01_type001_subtype0001_scenario00009",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case102/pretrained.json"
+    },
+    {
+      "case_id": "case103",
+      "scene": "Town02_type001_subtype0001_scenario00001",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        49
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case103/pretrained.json"
+    },
+    {
+      "case_id": "case104",
+      "scene": "Town02_type001_subtype0001_scenario00001",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case104/pretrained.json"
+    },
+    {
+      "case_id": "case105",
+      "scene": "Town03_type001_subtype0001_scenario00037",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        72
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case105/pretrained.json"
+    },
+    {
+      "case_id": "case106",
+      "scene": "Town03_type001_subtype0001_scenario00037",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        73
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case106/pretrained.json"
+    },
+    {
+      "case_id": "case107",
+      "scene": "Town04_type001_subtype0001_scenario00003",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        46
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case107/pretrained.json"
+    },
+    {
+      "case_id": "case108",
+      "scene": "Town04_type001_subtype0001_scenario00003",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case108/pretrained.json"
+    },
+    {
+      "case_id": "case109",
+      "scene": "Town04_type001_subtype0001_scenario00020",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        57
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case109/pretrained.json"
+    },
+    {
+      "case_id": "case110",
+      "scene": "Town04_type001_subtype0001_scenario00020",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case110/pretrained.json"
+    },
+    {
+      "case_id": "case111",
+      "scene": "Town05_type001_subtype0001_scenario00037",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        53
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case111/pretrained.json"
+    },
+    {
+      "case_id": "case112",
+      "scene": "Town05_type001_subtype0001_scenario00037",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case112/pretrained.json"
+    },
+    {
+      "case_id": "case113",
+      "scene": "Town05_type001_subtype0002_scenario00007",
+      "branch": "type1_subtype2_accident",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        54
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case113/pretrained.json"
+    },
+    {
+      "case_id": "case114",
+      "scene": "Town05_type001_subtype0002_scenario00007",
+      "branch": "type1_subtype2_normal",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case114/pretrained.json"
+    },
+    {
+      "case_id": "case115",
+      "scene": "Town07_type001_subtype0001_scenario00024",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case115/pretrained.json"
+    },
+    {
+      "case_id": "case116",
+      "scene": "Town07_type001_subtype0001_scenario00024",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case116/pretrained.json"
+    },
+    {
+      "case_id": "case117",
+      "scene": "Town07_type001_subtype0002_scenario00004",
+      "branch": "type1_subtype2_accident",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        41
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case117/pretrained.json"
+    },
+    {
+      "case_id": "case118",
+      "scene": "Town07_type001_subtype0002_scenario00004",
+      "branch": "type1_subtype2_normal",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case118/pretrained.json"
+    },
+    {
+      "case_id": "case119",
+      "scene": "Town10HD_type001_subtype0001_scenario00009",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        49
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case119/pretrained.json"
+    },
+    {
+      "case_id": "case120",
+      "scene": "Town10HD_type001_subtype0001_scenario00009",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_01",
+      "fps": 10,
+      "stride_frames": 8,
+      "common_frames": [
+        1,
+        88
+      ],
+      "cohort": "test_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case120/pretrained.json"
+    },
+    {
+      "case_id": "case201",
+      "scene": "Town01_type001_subtype0001_scenario00010",
+      "branch": "type1_subtype1_accident",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        55
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case201/pretrained.json"
+    },
+    {
+      "case_id": "case202",
+      "scene": "Town01_type001_subtype0001_scenario00010",
+      "branch": "type1_subtype1_normal",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case202/pretrained.json"
+    },
+    {
+      "case_id": "case203",
+      "scene": "Town01_type001_subtype0001_scenario00014",
+      "branch": "type1_subtype1_accident",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        53
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case203/pretrained.json"
+    },
+    {
+      "case_id": "case204",
+      "scene": "Town01_type001_subtype0001_scenario00014",
+      "branch": "type1_subtype1_normal",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case204/pretrained.json"
+    },
+    {
+      "case_id": "case205",
+      "scene": "Town03_type001_subtype0001_scenario00006",
+      "branch": "type1_subtype1_accident",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        78
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case205/pretrained.json"
+    },
+    {
+      "case_id": "case206",
+      "scene": "Town03_type001_subtype0001_scenario00006",
+      "branch": "type1_subtype1_normal",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case206/pretrained.json"
+    },
+    {
+      "case_id": "case207",
+      "scene": "Town03_type001_subtype0002_scenario00004",
+      "branch": "type1_subtype2_accident",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        43
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case207/pretrained.json"
+    },
+    {
+      "case_id": "case208",
+      "scene": "Town03_type001_subtype0002_scenario00004",
+      "branch": "type1_subtype2_normal",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case208/pretrained.json"
+    },
+    {
+      "case_id": "case209",
+      "scene": "Town04_type001_subtype0002_scenario00024",
+      "branch": "type1_subtype2_accident",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        51
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case209/pretrained.json"
+    },
+    {
+      "case_id": "case210",
+      "scene": "Town04_type001_subtype0002_scenario00024",
+      "branch": "type1_subtype2_normal",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case210/pretrained.json"
+    },
+    {
+      "case_id": "case211",
+      "scene": "Town04_type001_subtype0002_scenario00034",
+      "branch": "type1_subtype2_accident",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        89
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case211/pretrained.json"
+    },
+    {
+      "case_id": "case212",
+      "scene": "Town04_type001_subtype0002_scenario00034",
+      "branch": "type1_subtype2_normal",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case212/pretrained.json"
+    },
+    {
+      "case_id": "case213",
+      "scene": "Town04_type001_subtype0002_scenario00038",
+      "branch": "type1_subtype2_accident",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        83
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case213/pretrained.json"
+    },
+    {
+      "case_id": "case214",
+      "scene": "Town04_type001_subtype0002_scenario00038",
+      "branch": "type1_subtype2_normal",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case214/pretrained.json"
+    },
+    {
+      "case_id": "case215",
+      "scene": "Town05_type001_subtype0002_scenario00035",
+      "branch": "type1_subtype2_accident",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        48
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case215/pretrained.json"
+    },
+    {
+      "case_id": "case216",
+      "scene": "Town05_type001_subtype0002_scenario00035",
+      "branch": "type1_subtype2_normal",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case216/pretrained.json"
+    },
+    {
+      "case_id": "case217",
+      "scene": "Town07_type001_subtype0001_scenario00006",
+      "branch": "type1_subtype1_accident",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        61
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case217/pretrained.json"
+    },
+    {
+      "case_id": "case218",
+      "scene": "Town07_type001_subtype0001_scenario00006",
+      "branch": "type1_subtype1_normal",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case218/pretrained.json"
+    },
+    {
+      "case_id": "case219",
+      "scene": "Town07_type001_subtype0002_scenario00028",
+      "branch": "type1_subtype2_accident",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case219/pretrained.json"
+    },
+    {
+      "case_id": "case220",
+      "scene": "Town07_type001_subtype0002_scenario00028",
+      "branch": "type1_subtype2_normal",
+      "archive": "val_01",
+      "common_frames": [
+        1,
+        91
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "val_01",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case220/pretrained.json"
+    },
+    {
+      "case_id": "case301",
+      "scene": "Town03_type001_subtype0001_scenario00023",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        55
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case301/pretrained.json"
+    },
+    {
+      "case_id": "case302",
+      "scene": "Town03_type001_subtype0001_scenario00023",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        99
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case302/pretrained.json"
+    },
+    {
+      "case_id": "case303",
+      "scene": "Town03_type001_subtype0001_scenario00039",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        62
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case303/pretrained.json"
+    },
+    {
+      "case_id": "case304",
+      "scene": "Town03_type001_subtype0001_scenario00039",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        98
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case304/pretrained.json"
+    },
+    {
+      "case_id": "case305",
+      "scene": "Town04_type001_subtype0001_scenario00014",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        49
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case305/pretrained.json"
+    },
+    {
+      "case_id": "case306",
+      "scene": "Town04_type001_subtype0001_scenario00014",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case306/pretrained.json"
+    },
+    {
+      "case_id": "case307",
+      "scene": "Town04_type001_subtype0001_scenario00016",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        35
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case307/pretrained.json"
+    },
+    {
+      "case_id": "case308",
+      "scene": "Town04_type001_subtype0001_scenario00016",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case308/pretrained.json"
+    },
+    {
+      "case_id": "case309",
+      "scene": "Town04_type001_subtype0002_scenario00001",
+      "branch": "type1_subtype2_accident",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        44
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case309/pretrained.json"
+    },
+    {
+      "case_id": "case310",
+      "scene": "Town04_type001_subtype0002_scenario00001",
+      "branch": "type1_subtype2_normal",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case310/pretrained.json"
+    },
+    {
+      "case_id": "case311",
+      "scene": "Town07_type001_subtype0001_scenario00009",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        49
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case311/pretrained.json"
+    },
+    {
+      "case_id": "case312",
+      "scene": "Town07_type001_subtype0001_scenario00009",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case312/pretrained.json"
+    },
+    {
+      "case_id": "case313",
+      "scene": "Town07_type001_subtype0001_scenario00011",
+      "branch": "type1_subtype1_accident",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        71
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case313/pretrained.json"
+    },
+    {
+      "case_id": "case314",
+      "scene": "Town07_type001_subtype0001_scenario00011",
+      "branch": "type1_subtype1_normal",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case314/pretrained.json"
+    },
+    {
+      "case_id": "case315",
+      "scene": "Town07_type001_subtype0002_scenario00008",
+      "branch": "type1_subtype2_accident",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        37
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case315/pretrained.json"
+    },
+    {
+      "case_id": "case316",
+      "scene": "Town07_type001_subtype0002_scenario00008",
+      "branch": "type1_subtype2_normal",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case316/pretrained.json"
+    },
+    {
+      "case_id": "case317",
+      "scene": "Town07_type001_subtype0002_scenario00014",
+      "branch": "type1_subtype2_accident",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        52
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case317/pretrained.json"
+    },
+    {
+      "case_id": "case318",
+      "scene": "Town07_type001_subtype0002_scenario00014",
+      "branch": "type1_subtype2_normal",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case318/pretrained.json"
+    },
+    {
+      "case_id": "case319",
+      "scene": "Town10HD_type001_subtype0002_scenario00003",
+      "branch": "type1_subtype2_accident",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        78
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case319/pretrained.json"
+    },
+    {
+      "case_id": "case320",
+      "scene": "Town10HD_type001_subtype0002_scenario00003",
+      "branch": "type1_subtype2_normal",
+      "archive": "test_02",
+      "common_frames": [
+        1,
+        100
+      ],
+      "fps": 10,
+      "stride_frames": 8,
+      "cohort": "test_02",
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "score_file": "outputs/accident_benchmark/case320/pretrained.json"
+    }
+  ],
+  "sampling": {
+    "added_archive": "DeepAccident_test_01.zip",
+    "available_paired_scenes": 16,
+    "selected_paired_scenes": 10,
+    "method": "sort paired scenes lexically, select indices floor(i * eligible / 10) for i=0..9; exclude MVP scenes",
+    "reference_index": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7"
+  },
+  "followup_sampling": {
+    "groups": {
+      "val_01": {
+        "eligible_pairs": 13,
+        "selected_pairs": 10
+      },
+      "test_02": {
+        "eligible_pairs": 16,
+        "selected_pairs": 10
+      }
+    },
+    "method": "Keep both official branches of new scenes with continuous synchronized RGB of at least 32 frames per branch and three cameras. Sort unique scene IDs and select floor(i * eligible / 10), before model inference.",
+    "calibration_group": "val_01",
+    "evaluation_group": "test_02"
+  }
+}
