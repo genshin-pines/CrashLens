@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import io
+import json
 from pathlib import Path
 import re
 from zlib import crc32
@@ -19,8 +20,9 @@ PATTERN = re.compile(r"/(infrastructure|ego_vehicle(?:_behind)?|other_vehicle(?:
 class RemoteArchive(io.RawIOBase):
     """Seekable range reader with bounded readahead for contiguous image entries."""
 
-    def __init__(self, seed=None, cached_tail=None):
+    def __init__(self, seed=None, cached_tail=None, url=URL):
         self.session = requests.Session()
+        self.url = seed.url if seed else url
         self.size = seed.size if seed else self.fetch(0, 0)[0]
         self.tail = seed.tail if seed else {}
         self.cached_tail = seed.cached_tail if seed else cached_tail
@@ -34,13 +36,15 @@ class RemoteArchive(io.RawIOBase):
             return self.size, self.tail[key]
         for attempt in range(3):
             try:
-                with self.session.get(URL, headers={"Range": f"bytes={start}-{end}"},
+                with self.session.get(self.url, headers={"Range": f"bytes={start}-{end}"},
                                       timeout=(12, 22), stream=True) as response:
                     response.raise_for_status()
                     match = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", response.headers.get("Content-Range", ""))
                     if not match or (int(match[1]), int(match[2])) != (start, end):
                         raise IOError("官方服务器未返回所请求的 ZIP 字节区间")
                     data = response.content
+                    if len(data) != end - start + 1:
+                        raise IOError("Incomplete ZIP byte range")
                     size = int(match[3])
                     if hasattr(self, "tail") and end == size - 1:
                         self.tail[key] = data
@@ -69,26 +73,93 @@ class RemoteArchive(io.RawIOBase):
             base = self.size - len(self.cached_tail)
             return self.cached_tail[start - base:end - base]
         if not (self.offset <= start and end <= self.offset + len(self.buffer)):
-            block_size = 2**20 if start < self.size - 2**20 else 65536
+            block_size = 8 * 2**20 if start < self.size - 8 * 2**20 else 65536
             _, self.buffer = self.fetch(start, min(self.size, max(end, start + block_size)) - 1)
             self.offset = start
         self.position = end
         return self.buffer[start - self.offset:end - self.offset]
 
 
-def clips(archive, variant="accident"):
+def clips(archive, variant="accident", branch=None):
     result = defaultdict(list)
     for info in archive.infolist():
         match = PATTERN.search(info.filename)
-        if match and info.filename.split("/")[0].endswith(f"_{variant}"):
+        folder = info.filename.split("/")[0]
+        if match and (folder == branch if branch else folder.endswith(f"_{variant}")):
             owner, camera, scenario, frame = match.groups()
             result[scenario, owner, camera].append((int(frame), info))
     return result
 
 
+def extract_frames(source, entries, target):
+    target.mkdir(parents=True, exist_ok=True)
+    for frame, info in sorted(entries, key=lambda item: item[1].header_offset):
+        path = target / f"{frame:06}.jpg"
+        for cached in (path, target.parent / path.name):
+            if cached.is_file() and cached.stat().st_size == info.file_size:
+                data = cached.read_bytes()
+                if crc32(data) == info.CRC:
+                    if cached != path:
+                        path.write_bytes(data)
+                    break
+        else:
+            path.write_bytes(source.read(info))
+
+
+def fetch_manifest(manifest, archive_path=None, selected=()):
+    """Verify exact branch and common frame coverage before copying RGB."""
+    root = Path(__file__).resolve().parent
+    cases = [row for row in manifest["cases"] if not selected or row["case_id"] in selected]
+    if selected and set(selected) != {row["case_id"] for row in cases}:
+        raise ValueError("Unknown case ID")
+    archive_ids = sorted({row["archive"] for row in cases})
+    if archive_path and len(archive_ids) != 1:
+        raise ValueError("Select cases from one archive when using --archive")
+    for archive_id in archive_ids:
+        url = manifest["archives"][archive_id]["url"]
+        remote = None if archive_path else RemoteArchive(url=url)
+        with ZipFile(archive_path or remote) as directory:
+            subset = [row for row in cases if row["archive"] == archive_id]
+            indices = {branch: clips(directory, branch=branch)
+                       for branch in {row["branch"] for row in subset}}
+            jobs = []
+            for row in subset:
+                case = row["case_id"]
+                if not re.fullmatch(r"case\d+", case):
+                    raise ValueError(f"Invalid case ID: {case}")
+                first, last = row["common_frames"]
+                for camera, view in row["cameras"].items():
+                    owner, camera_folder = view.split("/")
+                    entries = [(frame, info) for frame, info in
+                               indices[row["branch"]][row["scene"], owner, camera_folder]
+                               if first <= frame <= last]
+                    if sorted(frame for frame, _ in entries) != list(range(first, last + 1)):
+                        raise ValueError(f"{case}/{camera}: missing or duplicated archive frames")
+                    target = root / "data" / "input" / case / owner / camera_folder / "rgb"
+                    jobs.append((case, camera, entries, target))
+
+            def extract(job):
+                case, camera, entries, target = job
+                # The index was checked once. ZipFile.open accepts its ZipInfo
+                # objects with the same underlying archive bytes.
+                if archive_path:
+                    with ZipFile(archive_path) as source:
+                        extract_frames(source, entries, target)
+                else:
+                    with RemoteArchive(remote) as reader, ZipFile(reader) as source:
+                        extract_frames(source, entries, target)
+                print(case, camera, len(entries), flush=True)
+
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                list(pool.map(extract, jobs))
+
+
 def main():
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path)
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--select", action="append", default=[], help="Case from the manifest; repeatable")
     parser.add_argument("--scenario")
     parser.add_argument("--case")
     parser.add_argument("--view", action="append", help="owner/Camera_Front")
@@ -97,6 +168,12 @@ def main():
     parser.add_argument("--every", type=int, default=1, help="Preview only every Nth source frame")
     parser.add_argument("--index-cache", type=Path, help="Optional bytes from ZIP central directory to EOF")
     args = parser.parse_args()
+    if args.manifest:
+        with args.manifest.open(encoding="utf-8-sig") as source:
+            fetch_manifest(json.load(source), args.archive, args.select)
+        return
+    if args.select:
+        parser.error("--select requires --manifest")
     if args.every < 1:
         parser.error("--every must be positive")
     cached = args.index_cache.read_bytes() if args.index_cache else None
@@ -120,22 +197,9 @@ def main():
                 first, last = args.frame_range
                 entries = [(frame, info) for frame, info in entries if first <= frame <= last]
             entries = entries[::args.every]
-            entries.sort(key=lambda item: item[1].header_offset)
             target = Path(__file__).parent / "data" / "input" / args.case / owner / camera / "rgb"
-            target.mkdir(parents=True, exist_ok=True)
             with ZipFile(args.archive or RemoteArchive(remote)) as source:
-                for frame, info in entries:
-                    path = target / f"{frame:06}.jpg"
-                    if path.exists() and path.stat().st_size == info.file_size:
-                        if crc32(path.read_bytes()) == info.CRC:
-                            continue
-                    cached = target.parent / path.name
-                    if cached.is_file() and cached.stat().st_size == info.file_size:
-                        data = cached.read_bytes()
-                        if crc32(data) == info.CRC:
-                            path.write_bytes(data)
-                            continue
-                    path.write_bytes(source.read(info))
+                extract_frames(source, entries, target)
             print(view, len(entries))
         with ThreadPoolExecutor(max_workers=5) as pool:
             list(pool.map(extract, views))

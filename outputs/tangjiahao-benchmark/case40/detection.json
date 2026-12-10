@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "baseline_camera": "roadside",
+  "algorithm": "simpletad_consensus_v1",
+  "interval_s": [
+    0.0,
+    9.2
+  ],
+  "modes": {
+    "fixed": {
+      "status": "ok",
+      "detected": false,
+      "score": 0.7343031764030457,
+      "threshold": 0.8205817937850952,
+      "candidate": {
+        "camera": "roadside",
+        "start_s": 4.8,
+        "end_s": 6.3,
+        "source_start_frame_id": 49,
+        "source_end_frame_id": 64
+      },
+      "raw_score": 0.7343031764030457,
+      "corroboration": null
+    },
+    "multi": {
+      "status": "ok",
+      "detected": false,
+      "score": 0.6725100979460249,
+      "threshold": 0.8293398881685294,
+      "candidate": {
+        "camera": "roadside",
+        "start_s": 4.8,
+        "end_s": 6.3,
+        "source_start_frame_id": 49,
+        "source_end_frame_id": 64
+      },
+      "raw_score": 0.7343031764030457,
+      "corroboration": 0.4389866888523102
+    }
+  },
+  "case_id": "case40"
+}

@@ -1,0 +1,4950 @@
+{
+  "schema_version": 1,
+  "model": "simpletad-dota-vit-s",
+  "negative_quantile": 0.9,
+  "calibration": "MVP negatives excluding the evaluated scene; per-method quantile",
+  "model_scores": "See per-case score files in manifest",
+  "match_tolerance_s": 0.4,
+  "isolated_discount": 0.15,
+  "cases": [
+    {
+      "case_id": "case01",
+      "scene": "Town01_type001_subtype0001_scenario00003",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype1_accident/meta/Town01_type001_subtype0001_scenario00003.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.001382200003718026,
+      "camera_inference_s": {
+        "roadside": 3.115,
+        "dash_a": 2.95,
+        "dash_b": 2.971
+      },
+      "inference_s": {
+        "fixed": 3.115,
+        "multi": 9.036000000000001
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8812704682350159,
+          "threshold": 0.7429310381412506,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.8812704682350159,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8868582592242639,
+          "threshold": 0.810832810095476,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.9270154237747192,
+          "corroboration": 0.7112082242965698,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8812704682350159,
+          "threshold": 0.7429310381412506,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.8812704682350159,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9270154237747192,
+          "threshold": 0.8710767686367035,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case31",
+      "scene": "Town01_type001_subtype0001_scenario00003",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype1_normal/meta/Town01_type001_subtype0001_scenario00003.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0007120999944163486,
+      "camera_inference_s": {
+        "roadside": 3.36,
+        "dash_a": 3.386,
+        "dash_b": 3.216
+      },
+      "inference_s": {
+        "fixed": 3.36,
+        "multi": 9.962
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.649529755115509,
+          "threshold": 0.7429310381412506,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.649529755115509,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6822337827881595,
+          "threshold": 0.810832810095476,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.793767511844635,
+          "corroboration": 0.06325443834066391,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.649529755115509,
+          "threshold": 0.7429310381412506,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.649529755115509,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.793767511844635,
+          "threshold": 0.8710767686367035,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case02",
+      "scene": "Town05_type001_subtype0001_scenario00007",
+      "cohort": "mvp",
+      "reference": {
+        "collision": true,
+        "source": "type1_subtype1_accident/meta/Town05_type001_subtype0001_scenario00007.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 5.2
+        }
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        53
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0004853999998886138,
+      "camera_inference_s": {
+        "roadside": 2.661,
+        "dash_a": 2.845,
+        "dash_b": 2.359
+      },
+      "inference_s": {
+        "fixed": 2.661,
+        "multi": 7.865
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6407104730606079,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.7,
+            "end_s": 5.2,
+            "source_start_frame_id": 38,
+            "source_end_frame_id": 53
+          },
+          "raw_score": 0.6407104730606079,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6003452705671904,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.7,
+            "end_s": 5.2,
+            "source_start_frame_id": 38,
+            "source_end_frame_id": 53
+          },
+          "raw_score": 0.6407104730606079,
+          "corroboration": 0.5799953937530518,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6407104730606079,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.7,
+            "end_s": 5.2,
+            "source_start_frame_id": 38,
+            "source_end_frame_id": 53
+          },
+          "raw_score": 0.6407104730606079,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6407104730606079,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.7,
+            "end_s": 5.2,
+            "source_start_frame_id": 38,
+            "source_end_frame_id": 53
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case32",
+      "scene": "Town05_type001_subtype0001_scenario00007",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype1_normal/meta/Town05_type001_subtype0001_scenario00007.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        53
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0005755999882239848,
+      "camera_inference_s": {
+        "roadside": 2.271,
+        "dash_a": 2.364,
+        "dash_b": 3.0
+      },
+      "inference_s": {
+        "fixed": 2.271,
+        "multi": 7.635
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.019430600106716156,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.019430600106716156,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.3686501755955973,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.40750575065612793,
+          "corroboration": 0.36433494091033936,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.019430600106716156,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.019430600106716156,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.40750575065612793,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case03",
+      "scene": "Town10HD_type001_subtype0001_scenario00003",
+      "cohort": "mvp",
+      "reference": {
+        "collision": true,
+        "source": "type1_subtype1_accident/meta/Town10HD_type001_subtype0001_scenario00003.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 3.5
+        }
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        36
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0005597999988822266,
+      "camera_inference_s": {
+        "roadside": 1.626,
+        "dash_a": 1.734,
+        "dash_b": 2.359
+      },
+      "inference_s": {
+        "fixed": 1.626,
+        "multi": 5.718999999999999
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.11797795444726944,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.0,
+            "end_s": 3.5,
+            "source_start_frame_id": 21,
+            "source_end_frame_id": 36
+          },
+          "raw_score": 0.11797795444726944,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.2333958082559373,
+          "threshold": 0.808776468087359,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.26366621255874634,
+          "corroboration": 0.23462815582752228,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.11797795444726944,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.0,
+            "end_s": 3.5,
+            "source_start_frame_id": 21,
+            "source_end_frame_id": 36
+          },
+          "raw_score": 0.11797795444726944,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.26366621255874634,
+          "threshold": 0.8611249923706055,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case33",
+      "scene": "Town10HD_type001_subtype0001_scenario00003",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype1_normal/meta/Town10HD_type001_subtype0001_scenario00003.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        36
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.000521100009791553,
+      "camera_inference_s": {
+        "roadside": 1.421,
+        "dash_a": 1.944,
+        "dash_b": 2.005
+      },
+      "inference_s": {
+        "fixed": 1.421,
+        "multi": 5.37
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.05396250635385513,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.0,
+            "end_s": 3.5,
+            "source_start_frame_id": 21,
+            "source_end_frame_id": 36
+          },
+          "raw_score": 0.05396250635385513,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8293398881685294,
+          "threshold": 0.808776468087359,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.9606427550315857,
+          "corroboration": 0.08878462761640549,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.05396250635385513,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.0,
+            "end_s": 3.5,
+            "source_start_frame_id": 21,
+            "source_end_frame_id": 36
+          },
+          "raw_score": 0.05396250635385513,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9606427550315857,
+          "threshold": 0.8611249923706055,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case04",
+      "scene": "Town02_type001_subtype0001_scenario00013",
+      "cohort": "mvp",
+      "reference": {
+        "collision": true,
+        "source": "type1_subtype1_accident/meta/Town02_type001_subtype0001_scenario00013.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 4.4
+        }
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        45
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0005472999910125509,
+      "camera_inference_s": {
+        "roadside": 1.57,
+        "dash_a": 2.286,
+        "dash_b": 2.138
+      },
+      "inference_s": {
+        "fixed": 1.57,
+        "multi": 5.994
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.21554723381996155,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.21554723381996155,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.2766995285001865,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.32125169038772583,
+          "corroboration": 0.07544638216495514,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.21554723381996155,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.21554723381996155,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.32125169038772583,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case34",
+      "scene": "Town02_type001_subtype0001_scenario00013",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype1_normal/meta/Town02_type001_subtype0001_scenario00013.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        45
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.000564500005566515,
+      "camera_inference_s": {
+        "roadside": 1.586,
+        "dash_a": 2.191,
+        "dash_b": 1.598
+      },
+      "inference_s": {
+        "fixed": 1.586,
+        "multi": 5.375
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.13562747836112976,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.13562747836112976,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.1161349477359574,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.13562747836112976,
+          "corroboration": 0.04185932129621506,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.13562747836112976,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.13562747836112976,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.13562747836112976,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case05",
+      "scene": "Town03_type001_subtype0001_scenario00024",
+      "cohort": "mvp",
+      "reference": {
+        "collision": true,
+        "source": "type1_subtype1_accident/meta/Town03_type001_subtype0001_scenario00024.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 5.5
+        }
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        56
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0006318000087048858,
+      "camera_inference_s": {
+        "roadside": 2.019,
+        "dash_a": 1.902,
+        "dash_b": 1.884
+      },
+      "inference_s": {
+        "fixed": 2.019,
+        "multi": 5.805
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.928472101688385,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.928472101688385,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8741009590889077,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.928472101688385,
+          "corroboration": 0.6096013188362122,
+          "localization_error_s": 0.0
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.928472101688385,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.928472101688385,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.928472101688385,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "localization_error_s": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "case35",
+      "scene": "Town03_type001_subtype0001_scenario00024",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype1_normal/meta/Town03_type001_subtype0001_scenario00024.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        56
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0005759000050602481,
+      "camera_inference_s": {
+        "roadside": 1.698,
+        "dash_a": 1.713,
+        "dash_b": 2.003
+      },
+      "inference_s": {
+        "fixed": 1.698,
+        "multi": 5.414
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.3040446937084198,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.3040446937084198,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.39255099654161585,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.43830734491348267,
+          "corroboration": 0.3040446937084198,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.3040446937084198,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.3040446937084198,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.43830734491348267,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case06",
+      "scene": "Town07_type001_subtype0001_scenario00031",
+      "cohort": "mvp",
+      "reference": {
+        "collision": true,
+        "source": "type1_subtype1_accident/meta/Town07_type001_subtype0001_scenario00031.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 5.9
+        }
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        60
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0005851000023540109,
+      "camera_inference_s": {
+        "roadside": 2.958,
+        "dash_a": 2.441,
+        "dash_b": 2.584
+      },
+      "inference_s": {
+        "fixed": 2.958,
+        "multi": 7.9830000000000005
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8328035473823547,
+          "threshold": 0.7343031764030457,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8328035473823547,
+          "corroboration": null,
+          "localization_error_s": 1.2000000000000002
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7438873340869456,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8328035473823547,
+          "corroboration": 0.28821778297424316,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8328035473823547,
+          "threshold": 0.7343031764030457,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8328035473823547,
+          "corroboration": null,
+          "localization_error_s": 1.2000000000000002
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8328035473823547,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case36",
+      "scene": "Town07_type001_subtype0001_scenario00031",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype1_normal/meta/Town07_type001_subtype0001_scenario00031.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        60
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0005606000049738213,
+      "camera_inference_s": {
+        "roadside": 2.476,
+        "dash_a": 2.463,
+        "dash_b": 2.666
+      },
+      "inference_s": {
+        "fixed": 2.476,
+        "multi": 7.605
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8205817937850952,
+          "threshold": 0.7343031764030457,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.4,
+            "end_s": 5.9,
+            "source_start_frame_id": 45,
+            "source_end_frame_id": 60
+          },
+          "raw_score": 0.8205817937850952,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7328341253169954,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.4,
+            "end_s": 5.9,
+            "source_start_frame_id": 45,
+            "source_end_frame_id": 60
+          },
+          "raw_score": 0.8205817937850952,
+          "corroboration": 0.2871101200580597,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8205817937850952,
+          "threshold": 0.7343031764030457,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.4,
+            "end_s": 5.9,
+            "source_start_frame_id": 45,
+            "source_end_frame_id": 60
+          },
+          "raw_score": 0.8205817937850952,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8205817937850952,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.4,
+            "end_s": 5.9,
+            "source_start_frame_id": 45,
+            "source_end_frame_id": 60
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case07",
+      "scene": "Town10HD_type001_subtype0001_scenario00014",
+      "cohort": "mvp",
+      "reference": {
+        "collision": true,
+        "source": "type1_subtype1_accident/meta/Town10HD_type001_subtype0001_scenario00014.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 7.3
+        }
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        74
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0006389000045601279,
+      "camera_inference_s": {
+        "roadside": 2.775,
+        "dash_a": 2.546,
+        "dash_b": 2.346
+      },
+      "inference_s": {
+        "fixed": 2.775,
+        "multi": 7.667
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.14319801330566406,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.14319801330566406,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9759962485294451,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.9891833066940308,
+          "corroboration": 0.9111249446868896,
+          "localization_error_s": 0.20000000000000018
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.14319801330566406,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.14319801330566406,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9891833066940308,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "localization_error_s": 0.20000000000000018
+        }
+      }
+    },
+    {
+      "case_id": "case37",
+      "scene": "Town10HD_type001_subtype0001_scenario00014",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype1_normal/meta/Town10HD_type001_subtype0001_scenario00014.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        74
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0006447999912779778,
+      "camera_inference_s": {
+        "roadside": 2.284,
+        "dash_a": 2.267,
+        "dash_b": 2.235
+      },
+      "inference_s": {
+        "fixed": 2.284,
+        "multi": 6.786
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.19585992395877838,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.19585992395877838,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.808776468087359,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.8611249923706055,
+          "corroboration": 0.594727635383606,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.19585992395877838,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.19585992395877838,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8611249923706055,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case08",
+      "scene": "Town03_type001_subtype0002_scenario00024",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype2_accident/meta/Town03_type001_subtype0002_scenario00024.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        98
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0007723000016994774,
+      "camera_inference_s": {
+        "roadside": 4.492,
+        "dash_a": 4.61,
+        "dash_b": 4.773
+      },
+      "inference_s": {
+        "fixed": 4.492,
+        "multi": 13.875
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5772960186004639,
+          "threshold": 0.8266506612300872,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.5772960186004639,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6547630505948636,
+          "threshold": 0.8350917252741029,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.7354451417922974,
+          "corroboration": 0.26863259077072144,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5772960186004639,
+          "threshold": 0.8266506612300872,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.5772960186004639,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7354451417922974,
+          "threshold": 0.9303781569004058,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case38",
+      "scene": "Town03_type001_subtype0002_scenario00024",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype2_normal/meta/Town03_type001_subtype0002_scenario00024.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        98
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0008249999955296516,
+      "camera_inference_s": {
+        "roadside": 4.397,
+        "dash_a": 4.376,
+        "dash_b": 4.531
+      },
+      "inference_s": {
+        "fixed": 4.397,
+        "multi": 13.304
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.2520639896392822,
+          "threshold": 0.8266506612300872,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.2520639896392822,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.21523319571339272,
+          "threshold": 0.8350917252741029,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.2520639896392822,
+          "corroboration": 0.02588772587478161,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.2520639896392822,
+          "threshold": 0.8266506612300872,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "raw_score": 0.2520639896392822,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.2520639896392822,
+          "threshold": 0.9303781569004058,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.0,
+            "end_s": 1.5,
+            "source_start_frame_id": 1,
+            "source_end_frame_id": 16
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case09",
+      "scene": "Town04_type001_subtype0002_scenario00017",
+      "cohort": "mvp",
+      "reference": {
+        "collision": true,
+        "source": "type1_subtype2_accident/meta/Town04_type001_subtype0002_scenario00017.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 4.8
+        }
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        49
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.000632800001767464,
+      "camera_inference_s": {
+        "roadside": 2.507,
+        "dash_a": 2.353,
+        "dash_b": 2.13
+      },
+      "inference_s": {
+        "fixed": 2.507,
+        "multi": 6.99
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9433800578117371,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.9433800578117371,
+          "corroboration": null,
+          "localization_error_s": 0.09999999999999964
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9763392211022,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.9847022891044617,
+          "corroboration": 0.9433800578117371,
+          "localization_error_s": 0.09999999999999964
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9433800578117371,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.9433800578117371,
+          "corroboration": null,
+          "localization_error_s": 0.09999999999999964
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9847022891044617,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "localization_error_s": 0.09999999999999964
+        }
+      }
+    },
+    {
+      "case_id": "case39",
+      "scene": "Town04_type001_subtype0002_scenario00017",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype2_normal/meta/Town04_type001_subtype0002_scenario00017.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        49
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.000600800005486235,
+      "camera_inference_s": {
+        "roadside": 2.054,
+        "dash_a": 2.036,
+        "dash_b": 1.552
+      },
+      "inference_s": {
+        "fixed": 2.054,
+        "multi": 5.6419999999999995
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.25147971510887146,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.25147971510887146,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5004855024291435,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.5637863278388977,
+          "corroboration": 0.25147971510887146,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.25147971510887146,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.25147971510887146,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5637863278388977,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 0.7999999999999998,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case10",
+      "scene": "Town05_type001_subtype0002_scenario00036",
+      "cohort": "mvp",
+      "reference": {
+        "collision": true,
+        "source": "type1_subtype2_accident/meta/Town05_type001_subtype0002_scenario00036.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 9.2
+        }
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        93
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39"
+      ],
+      "scoring_and_input_read_s": 0.0005889000021852553,
+      "camera_inference_s": {
+        "roadside": 2.813,
+        "dash_a": 2.697,
+        "dash_b": 2.649
+      },
+      "inference_s": {
+        "fixed": 2.813,
+        "multi": 8.159
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6055100560188293,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 7.699999999999999,
+            "end_s": 9.2,
+            "source_start_frame_id": 78,
+            "source_end_frame_id": 93
+          },
+          "raw_score": 0.6055100560188293,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8904264582062018,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 7.699999999999999,
+            "end_s": 9.2,
+            "source_start_frame_id": 78,
+            "source_end_frame_id": 93
+          },
+          "raw_score": 0.9464300274848938,
+          "corroboration": 0.6055100560188293,
+          "localization_error_s": 0.0
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6055100560188293,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 7.699999999999999,
+            "end_s": 9.2,
+            "source_start_frame_id": 78,
+            "source_end_frame_id": 93
+          },
+          "raw_score": 0.6055100560188293,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9737250208854675,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 7.199999999999999,
+            "end_s": 8.7,
+            "source_start_frame_id": 73,
+            "source_end_frame_id": 88
+          },
+          "localization_error_s": 0.5
+        }
+      }
+    },
+    {
+      "case_id": "case40",
+      "scene": "Town05_type001_subtype0002_scenario00036",
+      "cohort": "mvp",
+      "reference": {
+        "collision": false,
+        "source": "type1_subtype2_normal/meta/Town05_type001_subtype0002_scenario00036.txt",
+        "localization": null
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        93
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39"
+      ],
+      "scoring_and_input_read_s": 0.0005792999872937799,
+      "camera_inference_s": {
+        "roadside": 2.664,
+        "dash_a": 2.682,
+        "dash_b": 2.635
+      },
+      "inference_s": {
+        "fixed": 2.664,
+        "multi": 7.981
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7343031764030457,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.7343031764030457,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6725100979460249,
+          "threshold": 0.8293398881685294,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.7343031764030457,
+          "corroboration": 0.4389866888523102,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7343031764030457,
+          "threshold": 0.8205817937850952,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.7343031764030457,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7343031764030457,
+          "threshold": 0.9270154237747192,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case101",
+      "scene": "Town01_type001_subtype0001_scenario00009",
+      "cohort": "test_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 6.4,
+          "camera": "dash_b",
+          "source_frame_id": 65,
+          "method": "manual_rgb_review",
+          "note": "前方两辆救护车接触，靠近相机的车辆出现明显偏转。"
+        },
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town01_type001_subtype0001_scenario00009"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        66
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.023395999989588745,
+      "camera_inference_s": {
+        "roadside": 7.251,
+        "dash_a": 7.036,
+        "dash_b": 4.342
+      },
+      "inference_s": {
+        "fixed": 7.251,
+        "multi": 18.628999999999998
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.41384562849998474,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.41384562849998474,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7128919573788247,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.7911165952682495,
+          "corroboration": 0.3408081829547882,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.41384562849998474,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.41384562849998474,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7911165952682495,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case102",
+      "scene": "Town01_type001_subtype0001_scenario00009",
+      "cohort": "test_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": null,
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town01_type001_subtype0001_scenario00009",
+        "negative_control": "normal_traffic",
+        "review_note": "车载 B 末段前车等候，横向车辆通过。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.025839599999017082,
+      "camera_inference_s": {
+        "roadside": 4.626,
+        "dash_a": 6.737,
+        "dash_b": 7.137
+      },
+      "inference_s": {
+        "fixed": 4.626,
+        "multi": 18.5
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.25304487347602844,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.25304487347602844,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7936229561599405,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.9220390319824219,
+          "corroboration": 0.07150658220052719,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.25304487347602844,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.25304487347602844,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9220390319824219,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case103",
+      "scene": "Town02_type001_subtype0001_scenario00001",
+      "cohort": "test_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 4.8
+        },
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town02_type001_subtype0001_scenario00001",
+        "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        49
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.02304639999056235,
+      "camera_inference_s": {
+        "roadside": 3.42,
+        "dash_a": 3.295,
+        "dash_b": 3.364
+      },
+      "inference_s": {
+        "fixed": 3.42,
+        "multi": 10.079
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.3907209634780884,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.3907209634780884,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6117399244399161,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.6985681056976318,
+          "corroboration": 0.17136992514133453,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.3907209634780884,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.3907209634780884,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6985681056976318,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case104",
+      "scene": "Town02_type001_subtype0001_scenario00001",
+      "cohort": "test_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": null,
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town02_type001_subtype0001_scenario00001",
+        "negative_control": "close_pass",
+        "review_note": "车载 B 第 92–100 帧有蓝色车横穿近前方。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.025766499995370395,
+      "camera_inference_s": {
+        "roadside": 6.731,
+        "dash_a": 6.713,
+        "dash_b": 6.729
+      },
+      "inference_s": {
+        "fixed": 6.731,
+        "multi": 20.173000000000002
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.483336478471756,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.483336478471756,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.673062652792555,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.7878319025039673,
+          "corroboration": 0.028817785903811455,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.483336478471756,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.483336478471756,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7878319025039673,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case105",
+      "scene": "Town03_type001_subtype0001_scenario00037",
+      "cohort": "test_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 7.1
+        },
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town03_type001_subtype0001_scenario00037",
+        "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        72
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.017857500002719462,
+      "camera_inference_s": {
+        "roadside": 4.788,
+        "dash_a": 4.709,
+        "dash_b": 4.782
+      },
+      "inference_s": {
+        "fixed": 4.788,
+        "multi": 14.279
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8336668610572815,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.8336668610572815,
+          "corroboration": null,
+          "localization_error_s": 4.8
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8928697150744647,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "raw_score": 0.9264072179794312,
+          "corroboration": 0.7586554288864136,
+          "localization_error_s": 3.1999999999999997
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8336668610572815,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.8336668610572815,
+          "corroboration": null,
+          "localization_error_s": 4.8
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9264072179794312,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "localization_error_s": 3.1999999999999997
+        }
+      }
+    },
+    {
+      "case_id": "case106",
+      "scene": "Town03_type001_subtype0001_scenario00037",
+      "cohort": "test_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": null,
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town03_type001_subtype0001_scenario00037",
+        "negative_control": "normal_variant"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        73
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.015253300007316284,
+      "camera_inference_s": {
+        "roadside": 4.643,
+        "dash_a": 4.93,
+        "dash_b": 4.947
+      },
+      "inference_s": {
+        "fixed": 4.643,
+        "multi": 14.52
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8239630460739136,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.8239630460739136,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7681931448691351,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.8239630460739136,
+          "corroboration": 0.5487669706344604,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8239630460739136,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "raw_score": 0.8239630460739136,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8239630460739136,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 1.6,
+            "end_s": 3.1,
+            "source_start_frame_id": 17,
+            "source_end_frame_id": 32
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case107",
+      "scene": "Town04_type001_subtype0001_scenario00003",
+      "cohort": "test_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 4.5
+        },
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town04_type001_subtype0001_scenario00003",
+        "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        46
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.017419600000721402,
+      "camera_inference_s": {
+        "roadside": 2.938,
+        "dash_a": 2.817,
+        "dash_b": 3.061
+      },
+      "inference_s": {
+        "fixed": 2.938,
+        "multi": 8.816
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9558348059654236,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.9558348059654236,
+          "corroboration": null,
+          "localization_error_s": 2.2
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9613483062251542,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.0,
+            "end_s": 4.5,
+            "source_start_frame_id": 31,
+            "source_end_frame_id": 46
+          },
+          "raw_score": 0.9692395925521851,
+          "corroboration": 0.9457218050956726,
+          "localization_error_s": 0.0
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9558348059654236,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 0.8,
+            "end_s": 2.3,
+            "source_start_frame_id": 9,
+            "source_end_frame_id": 24
+          },
+          "raw_score": 0.9558348059654236,
+          "corroboration": null,
+          "localization_error_s": 2.2
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.971569836139679,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 2.4,
+            "end_s": 3.9,
+            "source_start_frame_id": 25,
+            "source_end_frame_id": 40
+          },
+          "localization_error_s": 0.6000000000000001
+        }
+      }
+    },
+    {
+      "case_id": "case108",
+      "scene": "Town04_type001_subtype0001_scenario00003",
+      "cohort": "test_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": null,
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town04_type001_subtype0001_scenario00003",
+        "negative_control": "close_pass",
+        "review_note": "路侧末段救护车与深色车近距离停靠。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.01811190000444185,
+      "camera_inference_s": {
+        "roadside": 6.929,
+        "dash_a": 6.816,
+        "dash_b": 6.547
+      },
+      "inference_s": {
+        "fixed": 6.929,
+        "multi": 20.292
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.4002660810947418,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.4002660810947418,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.59583001382022,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.6556622982025146,
+          "corroboration": 0.39163514971733093,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.4002660810947418,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.4002660810947418,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6556622982025146,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case109",
+      "scene": "Town04_type001_subtype0001_scenario00020",
+      "cohort": "test_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 5.6,
+          "camera": "roadside",
+          "source_frame_id": 57,
+          "method": "manual_rgb_review",
+          "note": "前景两辆深色车贴合，一辆车头抬起，另一辆方向改变。"
+        },
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town04_type001_subtype0001_scenario00020"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        57
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.016229299988481216,
+      "camera_inference_s": {
+        "roadside": 3.919,
+        "dash_a": 4.009,
+        "dash_b": 3.834
+      },
+      "inference_s": {
+        "fixed": 3.919,
+        "multi": 11.762
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8595734238624573,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.1,
+            "end_s": 5.6,
+            "source_start_frame_id": 42,
+            "source_end_frame_id": 57
+          },
+          "raw_score": 0.8595734238624573,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9143938199169245,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.1,
+            "end_s": 5.6,
+            "source_start_frame_id": 42,
+            "source_end_frame_id": 57
+          },
+          "raw_score": 0.934069037437439,
+          "corroboration": 0.8595734238624573,
+          "localization_error_s": 0.0
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8595734238624573,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.1,
+            "end_s": 5.6,
+            "source_start_frame_id": 42,
+            "source_end_frame_id": 57
+          },
+          "raw_score": 0.8595734238624573,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.934069037437439,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.1,
+            "end_s": 5.6,
+            "source_start_frame_id": 42,
+            "source_end_frame_id": 57
+          },
+          "localization_error_s": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "case110",
+      "scene": "Town04_type001_subtype0001_scenario00020",
+      "cohort": "test_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": null,
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town04_type001_subtype0001_scenario00020",
+        "negative_control": "close_pass",
+        "review_note": "车载 A 第 80 帧近距离横穿，随后车辆驶离。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.02239460000419058,
+      "camera_inference_s": {
+        "roadside": 6.795,
+        "dash_a": 6.539,
+        "dash_b": 6.611
+      },
+      "inference_s": {
+        "fixed": 6.795,
+        "multi": 19.945
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6153034567832947,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.6153034567832947,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9144130891632839,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.9474315047264099,
+          "corroboration": 0.7676636576652527,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6153034567832947,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.6153034567832947,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9474315047264099,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case111",
+      "scene": "Town05_type001_subtype0001_scenario00037",
+      "cohort": "test_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 5.2
+        },
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town05_type001_subtype0001_scenario00037",
+        "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        53
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.0165662999934284,
+      "camera_inference_s": {
+        "roadside": 3.298,
+        "dash_a": 3.392,
+        "dash_b": 3.497
+      },
+      "inference_s": {
+        "fixed": 3.298,
+        "multi": 10.187
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8944564461708069,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8944564461708069,
+          "corroboration": null,
+          "localization_error_s": 0.5
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8431547860042566,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8944564461708069,
+          "corroboration": 0.6176325082778931,
+          "localization_error_s": 0.5
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8944564461708069,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8944564461708069,
+          "corroboration": null,
+          "localization_error_s": 0.5
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8944564461708069,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case112",
+      "scene": "Town05_type001_subtype0001_scenario00037",
+      "cohort": "test_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": null,
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town05_type001_subtype0001_scenario00037",
+        "negative_control": "normal_variant"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.043464400005177595,
+      "camera_inference_s": {
+        "roadside": 6.135,
+        "dash_a": 6.394,
+        "dash_b": 6.478
+      },
+      "inference_s": {
+        "fixed": 6.135,
+        "multi": 19.006999999999998
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8521813154220581,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8521813154220581,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8171426989595609,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8521813154220581,
+          "corroboration": 0.7258907556533813,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8521813154220581,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "raw_score": 0.8521813154220581,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8521813154220581,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.2,
+            "end_s": 4.7,
+            "source_start_frame_id": 33,
+            "source_end_frame_id": 48
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case113",
+      "scene": "Town05_type001_subtype0002_scenario00007",
+      "cohort": "test_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 5.3
+        },
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town05_type001_subtype0002_scenario00007",
+        "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        54
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.02297740000358317,
+      "camera_inference_s": {
+        "roadside": 3.503,
+        "dash_a": 3.64,
+        "dash_b": 3.398
+      },
+      "inference_s": {
+        "fixed": 3.503,
+        "multi": 10.541
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5996061563491821,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.8,
+            "end_s": 5.3,
+            "source_start_frame_id": 39,
+            "source_end_frame_id": 54
+          },
+          "raw_score": 0.5996061563491821,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8450772538293287,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 3.8,
+            "end_s": 5.3,
+            "source_start_frame_id": 39,
+            "source_end_frame_id": 54
+          },
+          "raw_score": 0.8751992583274841,
+          "corroboration": 0.7705512642860413,
+          "localization_error_s": 0.0
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5996061563491821,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.8,
+            "end_s": 5.3,
+            "source_start_frame_id": 39,
+            "source_end_frame_id": 54
+          },
+          "raw_score": 0.5996061563491821,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8751992583274841,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 3.8,
+            "end_s": 5.3,
+            "source_start_frame_id": 39,
+            "source_end_frame_id": 54
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case114",
+      "scene": "Town05_type001_subtype0002_scenario00007",
+      "cohort": "test_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": null,
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town05_type001_subtype0002_scenario00007",
+        "negative_control": "normal_variant"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.020566699997289106,
+      "camera_inference_s": {
+        "roadside": 6.802,
+        "dash_a": 6.871,
+        "dash_b": 6.957
+      },
+      "inference_s": {
+        "fixed": 6.802,
+        "multi": 20.63
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.400237113237381,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.400237113237381,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.5646912251262712,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.6306010484695435,
+          "corroboration": 0.30320632457733154,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.400237113237381,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.400237113237381,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.6306010484695435,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case115",
+      "scene": "Town07_type001_subtype0001_scenario00024",
+      "cohort": "test_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": null,
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town07_type001_subtype0001_scenario00024",
+        "review_note": "官方事故分支，三路末段可见车辆接近，片尾不能核实接触时点。本段只计分类。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.01739350000570994,
+      "camera_inference_s": {
+        "roadside": 6.91,
+        "dash_a": 6.597,
+        "dash_b": 6.45
+      },
+      "inference_s": {
+        "fixed": 6.91,
+        "multi": 19.957
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.50896155834198,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.50896155834198,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8189806881378636,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.8482058048248291,
+          "corroboration": 0.7702985405921936,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.50896155834198,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.50896155834198,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9366747736930847,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 7.2,
+            "end_s": 8.7,
+            "source_start_frame_id": 73,
+            "source_end_frame_id": 88
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case116",
+      "scene": "Town07_type001_subtype0001_scenario00024",
+      "cohort": "test_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": null,
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town07_type001_subtype0001_scenario00024",
+        "negative_control": "normal_variant"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.016524800012120977,
+      "camera_inference_s": {
+        "roadside": 6.393,
+        "dash_a": 9.765,
+        "dash_b": 10.579
+      },
+      "inference_s": {
+        "fixed": 6.393,
+        "multi": 26.737000000000002
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.17089517414569855,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.17089517414569855,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8120211258726812,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.8437750339508057,
+          "corroboration": 0.7491123676300049,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.17089517414569855,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 8.4,
+            "end_s": 9.9,
+            "source_start_frame_id": 85,
+            "source_end_frame_id": 100
+          },
+          "raw_score": 0.17089517414569855,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8437750339508057,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case117",
+      "scene": "Town07_type001_subtype0002_scenario00004",
+      "cohort": "test_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 4.0
+        },
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_accident Town07_type001_subtype0002_scenario00004",
+        "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        41
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.015617999990354292,
+      "camera_inference_s": {
+        "roadside": 2.819,
+        "dash_a": 2.828,
+        "dash_b": 2.862
+      },
+      "inference_s": {
+        "fixed": 2.819,
+        "multi": 8.509
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9772025942802429,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.5,
+            "end_s": 4.0,
+            "source_start_frame_id": 26,
+            "source_end_frame_id": 41
+          },
+          "raw_score": 0.9772025942802429,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9543929629024525,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.5,
+            "end_s": 4.0,
+            "source_start_frame_id": 26,
+            "source_end_frame_id": 41
+          },
+          "raw_score": 0.9772025942802429,
+          "corroboration": 0.8443882465362549,
+          "localization_error_s": 0.0
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9772025942802429,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.5,
+            "end_s": 4.0,
+            "source_start_frame_id": 26,
+            "source_end_frame_id": 41
+          },
+          "raw_score": 0.9772025942802429,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9772025942802429,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 2.5,
+            "end_s": 4.0,
+            "source_start_frame_id": 26,
+            "source_end_frame_id": 41
+          },
+          "localization_error_s": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "case118",
+      "scene": "Town07_type001_subtype0002_scenario00004",
+      "cohort": "test_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": null,
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype2_normal Town07_type001_subtype0002_scenario00004",
+        "negative_control": "normal_variant"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        100
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.01576779999595601,
+      "camera_inference_s": {
+        "roadside": 10.595,
+        "dash_a": 7.08,
+        "dash_b": 4.829
+      },
+      "inference_s": {
+        "fixed": 10.595,
+        "multi": 22.504
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.27941974997520447,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.27941974997520447,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.8953169641238744,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.9203686714172363,
+          "corroboration": 0.8185386061668396,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.27941974997520447,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "raw_score": 0.27941974997520447,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.9203686714172363,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 4.8,
+            "end_s": 6.3,
+            "source_start_frame_id": 49,
+            "source_end_frame_id": 64
+          },
+          "localization_error_s": null
+        }
+      }
+    },
+    {
+      "case_id": "case119",
+      "scene": "Town10HD_type001_subtype0001_scenario00009",
+      "cohort": "test_01",
+      "reference": {
+        "collision": true,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": {
+          "kind": "clip_end_proxy",
+          "time_s": 4.8
+        },
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_accident Town10HD_type001_subtype0001_scenario00009",
+        "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        49
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.01843630000075791,
+      "camera_inference_s": {
+        "roadside": 3.536,
+        "dash_a": 3.611,
+        "dash_b": 3.484
+      },
+      "inference_s": {
+        "fixed": 3.536,
+        "multi": 10.631
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.87939453125,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.87939453125,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9614058198218117,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.9791188836097717,
+          "corroboration": 0.87939453125,
+          "localization_error_s": 0.0
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.87939453125,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "raw_score": 0.87939453125,
+          "corroboration": null,
+          "localization_error_s": 0.0
+        },
+        "multi": {
+          "status": "ok",
+          "detected": true,
+          "score": 0.9791188836097717,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_a",
+            "start_s": 3.3,
+            "end_s": 4.8,
+            "source_start_frame_id": 34,
+            "source_end_frame_id": 49
+          },
+          "localization_error_s": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "case120",
+      "scene": "Town10HD_type001_subtype0001_scenario00009",
+      "cohort": "test_01",
+      "reference": {
+        "collision": false,
+        "source": "DeepAccident official split index: test.txt",
+        "localization": null,
+        "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+        "official_split_row": "type1_subtype1_normal Town10HD_type001_subtype0001_scenario00009",
+        "negative_control": "normal_variant"
+      },
+      "stride_frames": 8,
+      "window_frames": 16,
+      "fps": 10,
+      "common_frames": [
+        1,
+        88
+      ],
+      "cameras": {
+        "roadside": "infrastructure/Camera_Front",
+        "dash_a": "ego_vehicle_behind/Camera_Front",
+        "dash_b": "other_vehicle_behind/Camera_Front"
+      },
+      "calibration_cases": [
+        "case01",
+        "case31",
+        "case32",
+        "case33",
+        "case34",
+        "case35",
+        "case36",
+        "case37",
+        "case08",
+        "case38",
+        "case39",
+        "case40"
+      ],
+      "scoring_and_input_read_s": 0.02390630000445526,
+      "camera_inference_s": {
+        "roadside": 6.034,
+        "dash_a": 6.009,
+        "dash_b": 6.052
+      },
+      "inference_s": {
+        "fixed": 6.034,
+        "multi": 18.095
+      },
+      "consensus": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.30078232288360596,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.30078232288360596,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.7897331895346041,
+          "threshold": 0.8272835461604124,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "raw_score": 0.8569999933242798,
+          "corroboration": 0.4767265319824219,
+          "localization_error_s": null
+        }
+      },
+      "mv_max": {
+        "fixed": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.30078232288360596,
+          "threshold": 0.8119539320468903,
+          "candidate": {
+            "camera": "roadside",
+            "start_s": 5.6,
+            "end_s": 7.1,
+            "source_start_frame_id": 57,
+            "source_end_frame_id": 72
+          },
+          "raw_score": 0.30078232288360596,
+          "corroboration": null,
+          "localization_error_s": null
+        },
+        "multi": {
+          "status": "ok",
+          "detected": false,
+          "score": 0.8569999933242798,
+          "threshold": 0.9204263806343079,
+          "candidate": {
+            "camera": "dash_b",
+            "start_s": 4.0,
+            "end_s": 5.5,
+            "source_start_frame_id": 41,
+            "source_end_frame_id": 56
+          },
+          "localization_error_s": null
+        }
+      }
+    }
+  ],
+  "summaries": {
+    "all": {
+      "consensus": {
+        "fixed": {
+          "TP": 9,
+          "TN": 18,
+          "FP": 4,
+          "FN": 9,
+          "n": 40,
+          "accuracy": 0.675,
+          "recall": 0.5,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 1,
+              "eligible": 2,
+              "hit_rate": 0.5,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 5,
+              "eligible": 15,
+              "hit_rate": 0.3333333333333333,
+              "median_error_s": 0.2999999999999998
+            }
+          }
+        },
+        "multi": {
+          "TP": 11,
+          "TN": 18,
+          "FP": 4,
+          "FN": 7,
+          "n": 40,
+          "accuracy": 0.725,
+          "recall": 0.6111111111111112,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 1,
+              "eligible": 2,
+              "hit_rate": 0.5,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 9,
+              "eligible": 15,
+              "hit_rate": 0.6,
+              "median_error_s": 0.0
+            }
+          }
+        },
+        "correctness_gains": [
+          "case36",
+          "case07",
+          "case10",
+          "case106",
+          "case112",
+          "case113"
+        ],
+        "correctness_losses": [
+          "case33",
+          "case06",
+          "case110",
+          "case118"
+        ]
+      },
+      "mv_max": {
+        "fixed": {
+          "TP": 9,
+          "TN": 18,
+          "FP": 4,
+          "FN": 9,
+          "n": 40,
+          "accuracy": 0.675,
+          "recall": 0.5,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 1,
+              "eligible": 2,
+              "hit_rate": 0.5,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 5,
+              "eligible": 15,
+              "hit_rate": 0.3333333333333333,
+              "median_error_s": 0.2999999999999998
+            }
+          }
+        },
+        "multi": {
+          "TP": 10,
+          "TN": 18,
+          "FP": 4,
+          "FN": 8,
+          "n": 40,
+          "accuracy": 0.7,
+          "recall": 0.5555555555555556,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 1,
+              "eligible": 2,
+              "hit_rate": 0.5,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 6,
+              "eligible": 15,
+              "hit_rate": 0.4,
+              "median_error_s": 0.1499999999999999
+            }
+          }
+        },
+        "correctness_gains": [
+          "case36",
+          "case07",
+          "case10",
+          "case106",
+          "case112",
+          "case115"
+        ],
+        "correctness_losses": [
+          "case33",
+          "case06",
+          "case102",
+          "case110",
+          "case111"
+        ]
+      }
+    },
+    "mvp": {
+      "consensus": {
+        "fixed": {
+          "TP": 3,
+          "TN": 10,
+          "FP": 2,
+          "FN": 5,
+          "n": 20,
+          "accuracy": 0.65,
+          "recall": 0.375,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 2,
+              "eligible": 8,
+              "hit_rate": 0.25,
+              "median_error_s": 0.09999999999999964
+            }
+          }
+        },
+        "multi": {
+          "TP": 4,
+          "TN": 10,
+          "FP": 2,
+          "FN": 4,
+          "n": 20,
+          "accuracy": 0.7,
+          "recall": 0.5,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 4,
+              "eligible": 8,
+              "hit_rate": 0.5,
+              "median_error_s": 0.04999999999999982
+            }
+          }
+        },
+        "correctness_gains": [
+          "case36",
+          "case07",
+          "case10"
+        ],
+        "correctness_losses": [
+          "case33",
+          "case06"
+        ]
+      },
+      "mv_max": {
+        "fixed": {
+          "TP": 3,
+          "TN": 10,
+          "FP": 2,
+          "FN": 5,
+          "n": 20,
+          "accuracy": 0.65,
+          "recall": 0.375,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 2,
+              "eligible": 8,
+              "hit_rate": 0.25,
+              "median_error_s": 0.09999999999999964
+            }
+          }
+        },
+        "multi": {
+          "TP": 4,
+          "TN": 10,
+          "FP": 2,
+          "FN": 4,
+          "n": 20,
+          "accuracy": 0.7,
+          "recall": 0.5,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 0,
+              "eligible": 0,
+              "hit_rate": null,
+              "median_error_s": null
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 4,
+              "eligible": 8,
+              "hit_rate": 0.5,
+              "median_error_s": 0.1499999999999999
+            }
+          }
+        },
+        "correctness_gains": [
+          "case36",
+          "case07",
+          "case10"
+        ],
+        "correctness_losses": [
+          "case33",
+          "case06"
+        ]
+      }
+    },
+    "test_01": {
+      "consensus": {
+        "fixed": {
+          "TP": 6,
+          "TN": 8,
+          "FP": 2,
+          "FN": 4,
+          "n": 20,
+          "accuracy": 0.7,
+          "recall": 0.6,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 1,
+              "eligible": 2,
+              "hit_rate": 0.5,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 3,
+              "eligible": 7,
+              "hit_rate": 0.42857142857142855,
+              "median_error_s": 0.5
+            }
+          }
+        },
+        "multi": {
+          "TP": 7,
+          "TN": 8,
+          "FP": 2,
+          "FN": 3,
+          "n": 20,
+          "accuracy": 0.75,
+          "recall": 0.7,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 1,
+              "eligible": 2,
+              "hit_rate": 0.5,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 5,
+              "eligible": 7,
+              "hit_rate": 0.7142857142857143,
+              "median_error_s": 0.0
+            }
+          }
+        },
+        "correctness_gains": [
+          "case106",
+          "case112",
+          "case113"
+        ],
+        "correctness_losses": [
+          "case110",
+          "case118"
+        ]
+      },
+      "mv_max": {
+        "fixed": {
+          "TP": 6,
+          "TN": 8,
+          "FP": 2,
+          "FN": 4,
+          "n": 20,
+          "accuracy": 0.7,
+          "recall": 0.6,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 1,
+              "eligible": 2,
+              "hit_rate": 0.5,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 3,
+              "eligible": 7,
+              "hit_rate": 0.42857142857142855,
+              "median_error_s": 0.5
+            }
+          }
+        },
+        "multi": {
+          "TP": 6,
+          "TN": 8,
+          "FP": 2,
+          "FN": 4,
+          "n": 20,
+          "accuracy": 0.7,
+          "recall": 0.6,
+          "localization": {
+            "visible_event": {
+              "hits_0_5s": 1,
+              "eligible": 2,
+              "hit_rate": 0.5,
+              "median_error_s": 0.0
+            },
+            "clip_end_proxy": {
+              "hits_0_5s": 2,
+              "eligible": 7,
+              "hit_rate": 0.2857142857142857,
+              "median_error_s": 0.30000000000000004
+            }
+          }
+        },
+        "correctness_gains": [
+          "case106",
+          "case112",
+          "case115"
+        ],
+        "correctness_losses": [
+          "case102",
+          "case110",
+          "case111"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "case01": {
+    "collision": false,
+    "source": "type1_subtype1_accident/meta/Town01_type001_subtype0001_scenario00003.txt",
+    "localization": null
+  },
+  "case31": {
+    "collision": false,
+    "source": "type1_subtype1_normal/meta/Town01_type001_subtype0001_scenario00003.txt",
+    "localization": null
+  },
+  "case02": {
+    "collision": true,
+    "source": "type1_subtype1_accident/meta/Town05_type001_subtype0001_scenario00007.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 5.2
+    }
+  },
+  "case32": {
+    "collision": false,
+    "source": "type1_subtype1_normal/meta/Town05_type001_subtype0001_scenario00007.txt",
+    "localization": null
+  },
+  "case03": {
+    "collision": true,
+    "source": "type1_subtype1_accident/meta/Town10HD_type001_subtype0001_scenario00003.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 3.5
+    }
+  },
+  "case33": {
+    "collision": false,
+    "source": "type1_subtype1_normal/meta/Town10HD_type001_subtype0001_scenario00003.txt",
+    "localization": null
+  },
+  "case04": {
+    "collision": true,
+    "source": "type1_subtype1_accident/meta/Town02_type001_subtype0001_scenario00013.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 4.4
+    }
+  },
+  "case34": {
+    "collision": false,
+    "source": "type1_subtype1_normal/meta/Town02_type001_subtype0001_scenario00013.txt",
+    "localization": null
+  },
+  "case05": {
+    "collision": true,
+    "source": "type1_subtype1_accident/meta/Town03_type001_subtype0001_scenario00024.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 5.5
+    }
+  },
+  "case35": {
+    "collision": false,
+    "source": "type1_subtype1_normal/meta/Town03_type001_subtype0001_scenario00024.txt",
+    "localization": null
+  },
+  "case06": {
+    "collision": true,
+    "source": "type1_subtype1_accident/meta/Town07_type001_subtype0001_scenario00031.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 5.9
+    }
+  },
+  "case36": {
+    "collision": false,
+    "source": "type1_subtype1_normal/meta/Town07_type001_subtype0001_scenario00031.txt",
+    "localization": null
+  },
+  "case07": {
+    "collision": true,
+    "source": "type1_subtype1_accident/meta/Town10HD_type001_subtype0001_scenario00014.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 7.3
+    }
+  },
+  "case37": {
+    "collision": false,
+    "source": "type1_subtype1_normal/meta/Town10HD_type001_subtype0001_scenario00014.txt",
+    "localization": null
+  },
+  "case08": {
+    "collision": false,
+    "source": "type1_subtype2_accident/meta/Town03_type001_subtype0002_scenario00024.txt",
+    "localization": null
+  },
+  "case38": {
+    "collision": false,
+    "source": "type1_subtype2_normal/meta/Town03_type001_subtype0002_scenario00024.txt",
+    "localization": null
+  },
+  "case09": {
+    "collision": true,
+    "source": "type1_subtype2_accident/meta/Town04_type001_subtype0002_scenario00017.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 4.8
+    }
+  },
+  "case39": {
+    "collision": false,
+    "source": "type1_subtype2_normal/meta/Town04_type001_subtype0002_scenario00017.txt",
+    "localization": null
+  },
+  "case10": {
+    "collision": true,
+    "source": "type1_subtype2_accident/meta/Town05_type001_subtype0002_scenario00036.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 9.2
+    }
+  },
+  "case40": {
+    "collision": false,
+    "source": "type1_subtype2_normal/meta/Town05_type001_subtype0002_scenario00036.txt",
+    "localization": null
+  },
+  "case101": {
+    "collision": true,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": {
+      "kind": "visible_event",
+      "time_s": 6.4,
+      "camera": "dash_b",
+      "source_frame_id": 65,
+      "method": "manual_rgb_review",
+      "note": "前方两辆救护车接触，靠近相机的车辆出现明显偏转。"
+    },
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_accident Town01_type001_subtype0001_scenario00009"
+  },
+  "case102": {
+    "collision": false,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": null,
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_normal Town01_type001_subtype0001_scenario00009",
+    "negative_control": "normal_traffic",
+    "review_note": "车载 B 末段前车等候，横向车辆通过。"
+  },
+  "case103": {
+    "collision": true,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 4.8
+    },
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_accident Town02_type001_subtype0001_scenario00001",
+    "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+  },
+  "case104": {
+    "collision": false,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": null,
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_normal Town02_type001_subtype0001_scenario00001",
+    "negative_control": "close_pass",
+    "review_note": "车载 B 第 92–100 帧有蓝色车横穿近前方。"
+  },
+  "case105": {
+    "collision": true,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 7.1
+    },
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_accident Town03_type001_subtype0001_scenario00037",
+    "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+  },
+  "case106": {
+    "collision": false,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": null,
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_normal Town03_type001_subtype0001_scenario00037",
+    "negative_control": "normal_variant"
+  },
+  "case107": {
+    "collision": true,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 4.5
+    },
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_accident Town04_type001_subtype0001_scenario00003",
+    "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+  },
+  "case108": {
+    "collision": false,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": null,
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_normal Town04_type001_subtype0001_scenario00003",
+    "negative_control": "close_pass",
+    "review_note": "路侧末段救护车与深色车近距离停靠。"
+  },
+  "case109": {
+    "collision": true,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": {
+      "kind": "visible_event",
+      "time_s": 5.6,
+      "camera": "roadside",
+      "source_frame_id": 57,
+      "method": "manual_rgb_review",
+      "note": "前景两辆深色车贴合，一辆车头抬起，另一辆方向改变。"
+    },
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_accident Town04_type001_subtype0001_scenario00020"
+  },
+  "case110": {
+    "collision": false,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": null,
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_normal Town04_type001_subtype0001_scenario00020",
+    "negative_control": "close_pass",
+    "review_note": "车载 A 第 80 帧近距离横穿，随后车辆驶离。"
+  },
+  "case111": {
+    "collision": true,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 5.2
+    },
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_accident Town05_type001_subtype0001_scenario00037",
+    "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+  },
+  "case112": {
+    "collision": false,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": null,
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_normal Town05_type001_subtype0001_scenario00037",
+    "negative_control": "normal_variant"
+  },
+  "case113": {
+    "collision": true,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 5.3
+    },
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype2_accident Town05_type001_subtype0002_scenario00007",
+    "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+  },
+  "case114": {
+    "collision": false,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": null,
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype2_normal Town05_type001_subtype0002_scenario00007",
+    "negative_control": "normal_variant"
+  },
+  "case115": {
+    "collision": true,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": null,
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_accident Town07_type001_subtype0001_scenario00024",
+    "review_note": "官方事故分支，三路末段可见车辆接近，片尾不能核实接触时点。本段只计分类。"
+  },
+  "case116": {
+    "collision": false,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": null,
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_normal Town07_type001_subtype0001_scenario00024",
+    "negative_control": "normal_variant"
+  },
+  "case117": {
+    "collision": true,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 4.0
+    },
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype2_accident Town07_type001_subtype0002_scenario00004",
+    "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+  },
+  "case118": {
+    "collision": false,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": null,
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype2_normal Town07_type001_subtype0002_scenario00004",
+    "negative_control": "normal_variant"
+  },
+  "case119": {
+    "collision": true,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 4.8
+    },
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_accident Town10HD_type001_subtype0001_scenario00009",
+    "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+  },
+  "case120": {
+    "collision": false,
+    "source": "DeepAccident official split index: test.txt",
+    "localization": null,
+    "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
+    "official_split_row": "type1_subtype1_normal Town10HD_type001_subtype0001_scenario00009",
+    "negative_control": "normal_variant"
+  }
+}

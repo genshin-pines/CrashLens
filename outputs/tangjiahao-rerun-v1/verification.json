@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "case_id": "case07",
+  "weights_sha256": "1a80add75ba7341f519c7bff1b86cec1e405bcb0c364cf32e77f6668467f1619",
+  "python": "3.12.16",
+  "torch": "2.8.0+cpu",
+  "opencv": "4.12.0",
+  "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+  "benchmark_case_count": 40,
+  "fresh_score_max_abs_delta": {
+    "roadside": 0.0,
+    "dash_a": 0.0,
+    "dash_b": 0.0
+  },
+  "fresh_seconds": {
+    "roadside": 4.767,
+    "dash_a": 4.595,
+    "dash_b": 5.575
+  },
+  "event_seconds": 31.118,
+  "legacy_event": {
+    "camera": "dash_b",
+    "frame_id": 40,
+    "score": 0.7143983822806762
+  },
+  "merged_fusion": {
+    "case_id": "case07",
+    "schema_version": 1,
+    "baseline_camera": "roadside",
+    "algorithm": "simpletad_consensus_v1",
+    "interval_s": [
+      0.0,
+      7.3
+    ],
+    "modes": {
+      "fixed": {
+        "status": "ok",
+        "detected": false,
+        "score": 0.14319801330566406,
+        "threshold": 0.8205817937850952,
+        "candidate": {
+          "camera": "roadside",
+          "start_s": 1.6,
+          "end_s": 3.1,
+          "source_start_frame_id": 17,
+          "source_end_frame_id": 32
+        },
+        "raw_score": 0.14319801330566406,
+        "corroboration": null
+      },
+      "multi": {
+        "status": "ok",
+        "detected": true,
+        "score": 0.9759962485294451,
+        "threshold": 0.8293398881685294,
+        "candidate": {
+          "camera": "dash_a",
+          "start_s": 5.6,
+          "end_s": 7.1,
+          "source_start_frame_id": 57,
+          "source_end_frame_id": 72
+        },
+        "raw_score": 0.9891833066940308,
+        "corroboration": 0.9111249446868896
+      }
+    }
+  },
+  "validation": {
+    "historical_metrics_reproduced": true,
+    "fusion_matches_cached_case07": true,
+    "decoded_replay_count": 6,
+    "rgb_coverage": true,
+    "csv_rows": 160
+  }
+}
