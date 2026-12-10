@@ -4,6 +4,19 @@
 
 CrashLens 将固定路侧录像与车载录像放在同一时间轴上，用 Simple-TAD 提取事故候选片段。看板可以对比单视角和多视角结果、查看异常分数、跳到证据帧、生成同步回放并导出 JSON。
 
+## 团队协作
+
+各实现分支以 MVP 提交 `3935c3c` 为共同起点，独立开发和验收。收齐四条分支后，由组长统一合并并适配入口。开工与提交步骤、输出字段和验收约定见 [团队接口与分支规范](docs/team/00-团队接口与分支规范.md)。
+
+| 组员 | Git 分支 | 任务与验收 |
+|---|---|---|
+| 邹昊田 | `feat/zouhaotian-sync-reid` | [自动时间对齐与跨视角车辆匹配](docs/team/01-邹昊田-时间对齐与车辆匹配.md) |
+| 唐嘉豪 | `feat/tangjiahao-detection-benchmark` | [事故检测、视频扩充和单／多视角评测](docs/team/02-唐嘉豪-事故检测与视频评测.md) |
+| 覃竟峰 | `feat/qinjingfeng-evidence-report` | [双方初步责任分析与 Qwen／DeepSeek 对比](docs/team/03-覃竟峰-双方初步责任分析与模型对比.md) |
+| 曲懿涵 | `feat/quyihan-dashboard-review` | [看板 UI 与人工复核效率实验](docs/team/04-曲懿涵-看板与复核效率实验.md) |
+
+各分支交付时附运行命令、实际案例输出、验收记录和已知问题。个人文档中的新增功能和命令是实施目标，当前 MVP 的启动与复现方式见下文。
+
 ## 安装环境
 
 已在 Windows、Python 3.13.5、PyTorch 2.8.0 和 OpenVINO CPU 上验证。GPU 和在线 API 都不是启动看板的必要条件。
@@ -44,7 +57,9 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 | `DASHSCOPE_API_KEY` | 使用云端 Qwen 做视觉复核时填写 |
 | `VLM_BASE_URL`、`VLM_MODEL` | 模板默认连接本机 `127.0.0.1:8189/v1` 的 `qwen3-vl-local`。使用 DashScope 时，手动填写同地区的兼容接口和模型名 |
 
-云端 Qwen 会接收供复核的图像，DeepSeek 报告接口接收结构化事实和证据索引。只做本地跟踪、匹配与规则核查时，运行 `.\.venv\Scripts\python.exe run.py --case case01 --mode multi --no-vlm`。
+只用 DeepSeek 根据结构化事实生成文字报告时，配置 `DEEPSEEK_API_KEY`，运行 `.\.venv\Scripts\python.exe run.py --case case01 --mode multi --text-only`。Qwen 用于可选的图像复核，本地版可以按下文启动。DeepSeek 直接看图的路线将按团队任务进行对照实测。
+
+只做本地跟踪、匹配与规则核查时，运行 `.\.venv\Scripts\python.exe run.py --case case01 --mode multi --no-vlm`。
 
 ### 启用本地 Qwen 视觉复核（可选）
 
@@ -61,7 +76,7 @@ Expand-Archive -Path $zip -DestinationPath weights/llama -Force
 
 ## 复现仿真案例
 
-仓库共享 [20 段逐案例对照 CSV](benchmarks/comparison_pretrained3_q90.csv)、[结构化实验输出](outputs/)、[完整验证记录](validation.md)和 [3 份项目文档](docs/)。DeepAccident 原始帧从官方 Mini 获取，[案例清单](benchmarks/deepaccident_cases.json)列出了 20 段片段的原目录和分支。刚克隆时看板进入导入模式，完成以下下载后可直接选择 case07，查看由单监控漏报变为多视角检出的对照，并在看板导出同步回放。
+仓库共享 [20 段逐案例对照 CSV](benchmarks/comparison_pretrained3_q90.csv)、[结构化实验输出](outputs/)、[完整验证记录](validation.md)和 [项目文档](docs/)。DeepAccident 原始帧从官方 Mini 获取，[案例清单](benchmarks/deepaccident_cases.json)列出了 20 段片段的原目录和分支。刚克隆时看板进入导入模式，完成以下下载后可直接选择 case07，查看由单监控漏报变为多视角检出的对照，并在看板导出同步回放。
 
 ```powershell
 .\.venv\Scripts\python.exe dataset.py --scenario Town10HD_type001_subtype0001_scenario00014 --case case07 --view infrastructure/Camera_Front --view ego_vehicle_behind/Camera_Front --view other_vehicle_behind/Camera_Front
