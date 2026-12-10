@@ -1,0 +1,66 @@
+[
+  {
+    "case_id": "case01",
+    "mode": "fixed",
+    "route": "qwen_then_deepseek",
+    "status": "model_validated",
+    "error": null,
+    "wall_s": 14.486
+  },
+  {
+    "case_id": "case01",
+    "mode": "fixed",
+    "route": "deepseek_vision",
+    "status": "model_validated",
+    "error": null,
+    "wall_s": 4.667
+  },
+  {
+    "case_id": "case01",
+    "mode": "multi",
+    "route": "qwen_then_deepseek",
+    "status": "model_validated",
+    "error": null,
+    "wall_s": 28.889
+  },
+  {
+    "case_id": "case01",
+    "mode": "multi",
+    "route": "deepseek_vision",
+    "status": "model_validated",
+    "error": null,
+    "wall_s": 4.023
+  },
+  {
+    "case_id": "case05",
+    "mode": "fixed",
+    "route": "qwen_then_deepseek",
+    "status": "failed",
+    "error": "invalid_model_schema: contact",
+    "wall_s": 12.01
+  },
+  {
+    "case_id": "case05",
+    "mode": "fixed",
+    "route": "deepseek_vision",
+    "status": "model_validated",
+    "error": null,
+    "wall_s": 3.788
+  },
+  {
+    "case_id": "case05",
+    "mode": "multi",
+    "route": "qwen_then_deepseek",
+    "status": "failed",
+    "error": "invalid_model_json",
+    "wall_s": 77.771
+  },
+  {
+    "case_id": "case05",
+    "mode": "multi",
+    "route": "deepseek_vision",
+    "status": "model_validated",
+    "error": null,
+    "wall_s": 5.439
+  }
+]

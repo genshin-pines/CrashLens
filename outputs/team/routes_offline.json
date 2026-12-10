@@ -1,0 +1,38 @@
+[
+  {
+    "schema_version": 1,
+    "case_id": "case01",
+    "mode": "fixed",
+    "route": "offline",
+    "calls": [],
+    "status": "offline_replay",
+    "wall_s": 0.04
+  },
+  {
+    "schema_version": 1,
+    "case_id": "case01",
+    "mode": "multi",
+    "route": "offline",
+    "calls": [],
+    "status": "offline_replay",
+    "wall_s": 0.184
+  },
+  {
+    "schema_version": 1,
+    "case_id": "case05",
+    "mode": "fixed",
+    "route": "offline",
+    "calls": [],
+    "status": "offline_replay",
+    "wall_s": 0.121
+  },
+  {
+    "schema_version": 1,
+    "case_id": "case05",
+    "mode": "multi",
+    "route": "offline",
+    "calls": [],
+    "status": "offline_replay",
+    "wall_s": 0.156
+  }
+]

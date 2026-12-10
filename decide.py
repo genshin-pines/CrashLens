@@ -1,6 +1,8 @@
 import base64
 import json
+import math
 import os
+from time import perf_counter, sleep
 
 import cv2
 import requests
@@ -54,31 +56,76 @@ def make_vlm(errors):
     return ask
 
 
-def make_report_model(vlm, errors):
+DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
+
+
+def json_completion(url, model, prompt, payload, images, *, key=None, calls=None, attempts=2, schema=None):
+    """Send prepared images unchanged. Retain timings and numeric usage even for invalid JSON."""
+    text = prompt + "\n" + json.dumps(payload, ensure_ascii=False)
+    content = [{"type": "text", "text": text}]
+    for path in images:
+        raw = path.read_bytes()
+        mime = "image/png" if raw.startswith(b"\x89PNG\r\n\x1a\n") else "image/jpeg"
+        if mime == "image/jpeg" and not raw.startswith(b"\xff\xd8\xff"):
+            raise ValueError("invalid_image")
+        content.append({"type": "image_url", "image_url": {
+            "url": f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")}})
+    body = dict(model=model, messages=[dict(role="user", content=content if images else text)],
+                response_format={"type": "json_object"}, temperature=0, max_tokens=1800)
+    if url == DEEPSEEK_URL:
+        if not key:
+            raise ValueError("missing_deepseek_key")
+        body["thinking"] = {"type": "disabled"}
+    elif key:
+        raise ValueError("unexpected_key_destination")
+    elif schema:
+        body["response_format"] = {"type": "json_schema", "json_schema": {"name": "observations", "schema": schema}}
+    for attempt in range(attempts):
+        start = perf_counter()
+        record = {"model": model, "images": len(images), "usage": {}}
+        try:
+            response = requests.post(url, json=body, headers={"Authorization": f"Bearer {key}"} if key else {},
+                                     timeout=(10, 240), allow_redirects=False)
+            record["http_status"] = response.status_code
+            if response.status_code != 200:
+                if response.status_code in (408, 429, 500, 502, 503, 504) and attempt + 1 < attempts:
+                    sleep(1)
+                    continue
+                raise ValueError(f"api_http_{response.status_code}")
+            result = response.json()
+            record["model"] = result.get("model", model)
+            record["usage"] = {k: v for k, v in (result.get("usage") or {}).items() if type(v) is int}
+            obj = json.loads(result["choices"][0]["message"]["content"])
+            if not isinstance(obj, dict):
+                raise ValueError("invalid_model_json")
+            return obj
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            if attempt + 1 == attempts:
+                raise ValueError("api_" + type(exc).__name__) from exc
+        except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
+            raise ValueError("invalid_model_json") from exc
+        finally:
+            record["wall_s"] = round(perf_counter() - start, 3)
+            if calls is not None:
+                calls.append(record)
+
+
+def make_report_model(vlm, errors, *, vision=False, calls=None):
     load_dotenv(ROOT / ".env")
     key = os.getenv("DEEPSEEK_API_KEY")
     if not key:
+        if vision:
+            errors.append("missing_deepseek_key")
+            return None, None
         return vlm, os.getenv("VLM_MODEL", "qwen3-vl-plus")
     model = os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
 
     def ask(prompt, payload, images, attempts=1):
-        # DeepSeek receives the extracted facts and evidence references only.
         try:
-            response = requests.post("https://api.deepseek.com/chat/completions",
-                headers={"Authorization": f"Bearer {key}"},
-                json={"model": model, "messages": [{"role":"user", "content":
-                      prompt + "\n" + json.dumps(payload, ensure_ascii=False)}],
-                      "thinking":{"type":"disabled"}, "response_format":{"type":"json_object"},
-                      "temperature":0, "max_tokens":1600}, timeout=90)
-            response.raise_for_status()
-            result = json.loads(response.json()["choices"][0]["message"]["content"])
-            if isinstance(result, dict):
-                return result
-            errors.append("DeepSeek response is not a JSON object")
-        except requests.HTTPError as exc:
-            errors.append(f"DeepSeek HTTP {exc.response.status_code}")
-        except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
-            errors.append(f"DeepSeek error: {type(exc).__name__}")
+            return json_completion(DEEPSEEK_URL, model, prompt, payload, images if vision else [],
+                                   key=key, calls=calls, attempts=attempts)
+        except (OSError, ValueError, requests.RequestException) as exc:
+            errors.append(str(exc) if isinstance(exc, ValueError) else type(exc).__name__)
         return {}
 
     return ask, model
@@ -87,12 +134,19 @@ def make_report_model(vlm, errors):
 def candidates(facts):
     result = []
     for signal in facts:
+        interval = signal.get("time_interval_s")
+        if not (signal.get("vehicle_id") and signal.get("lane") and signal.get("signal_id")
+                and isinstance(interval, list) and len(interval) == 2 and
+                all(type(t) in (int, float) and math.isfinite(t) for t in interval)
+                and interval[0] <= interval[1]):
+            continue
         if (signal["predicate"], signal["status"], signal["value"], signal.get("direction"),
                 signal.get("exceptions_excluded")) != ("signal_state_at_entry", "supported", "red",
                                                        "straight", True):
             continue
         for entry in facts:
             if (entry["predicate"] == "stop_line_crossing" and entry["status"] == "supported"
+                    and entry["value"] == "entered"
                     and all(entry.get(k) == signal.get(k) for k in
                             ("vehicle_id", "time_interval_s", "lane", "signal_id"))):
                 result.append(dict(kind="suspected_red_light_entry", vehicle_id=signal["vehicle_id"],
@@ -100,7 +154,92 @@ def candidates(facts):
     return result
 
 
+def sequence_covers_event(refs, evidence, crossing_time, impact):
+    if (not isinstance(refs, list) or len(refs) < 3 or
+            not all(isinstance(e, str) and e in evidence for e in refs)):
+        return False
+    times = [evidence[e].get("time_s") for e in refs]
+    cameras = {evidence[e].get("camera") for e in refs}
+    return (all(type(t) in (int, float) and math.isfinite(t) for t in times)
+            and type(crossing_time) in (int, float)
+            and len(cameras) == 1 and None not in cameras
+            and times == sorted(set(times)) and times[0] <= crossing_time < times[-1]
+            and times[-1] == impact.get("time_s") and refs[-1] in impact["evidence"])
+
+
+def assess_parties(facts, evidence, rules):
+    supported = [f for f in facts if f["status"] == "supported" and f["evidence"]
+                 and all(ref in evidence for ref in f["evidence"])]
+    contacts = [f for f in supported if f["predicate"] == "collision_contact"
+                and f["value"] == "visible" and len(f.get("candidate_vehicle_ids", [])) == 2
+                and all(isinstance(v, str) and v for v in f["candidate_vehicle_ids"])
+                and len(set(f["candidate_vehicle_ids"])) == 2]
+    pairs = {tuple(sorted(f["candidate_vehicle_ids"])) for f in contacts}
+    entrants = {f["vehicle_id"] for f in supported if f["vehicle_id"] and f["predicate"] in
+                ("intersection_entry", "stop_line_crossing", "cross_view_identity", "signal_state_at_entry")}
+    # With no confirmed pair, A can identify one observed vehicle under review.
+    if len(pairs) == 1:
+        vehicles = list(next(iter(pairs)))
+        if len(entrants.intersection(vehicles)) == 1:
+            vehicles.sort(key=lambda v: v not in entrants)
+    else:
+        vehicles = [next(iter(entrants)) if len(entrants) == 1 else None, None]
+    checked = candidates(supported)
+    index = {f["fact_id"]: f for f in supported}
+    rows = []
+    for party, vehicle in zip(("A", "B"), vehicles):
+        own = [f for f in supported if vehicle and f["vehicle_id"] == vehicle
+               and f["predicate"] not in ("collision_contribution", "collision_contact")]
+        impacts = [f for f in contacts if set(f["candidate_vehicle_ids"]) == set(vehicles)]
+        cited = own + impacts
+        decisions = set()
+        laws = set()
+        for c in checked:
+            if c["vehicle_id"] != vehicle or not set(c["rule_ids"]) <= rules.keys():
+                continue
+            laws.update(c["rule_ids"])
+            for impact in impacts:
+                required = {*c["fact_ids"], impact["fact_id"]}
+                for f in supported:
+                    if (f["predicate"] == "collision_contribution" and f["vehicle_id"] == vehicle
+                            and f["method"] == "reviewed_sequence"
+                            and f["value"] in ("initiated_conflict", "aggravated_conflict")
+                            and set(f.get("candidate_vehicle_ids", [])) == set(vehicles)
+                            and set(f.get("basis_fact_ids", [])) == required
+                            and f["time_s"] == impact["time_s"]
+                            and all(sequence_covers_event(f["evidence"], evidence, index[k]["time_s"], impact)
+                                    for k in c["fact_ids"])):
+                        decisions.add("primary_candidate" if f["value"] == "initiated_conflict"
+                                      else "secondary_candidate")
+                        cited.append(f)
+        decision = next(iter(decisions)) if len(decisions) == 1 else "undetermined"
+        missing = []
+        if not vehicle:
+            missing.append("该方车辆身份未确认")
+        if not impacts:
+            missing.append("缺少能识别双方的接触帧")
+        if decision == "undetermined":
+            missing.append("缺少一致的行为与碰撞因果证据")
+        rows.append(dict(party=party, vehicle_id=vehicle, assessment=decision,
+                         observable_behavior=[f"{f['predicate']}={f['value']}" for f in own + impacts],
+                         causal_assessment="已核查行为至碰撞的连续证据" if decisions and len(decisions) == 1
+                         else "因果关系待定",
+                         fact_ids=list(dict.fromkeys(f["fact_id"] for f in cited)),
+                         evidence_ids=list(dict.fromkeys(e for f in cited for e in f["evidence"])),
+                         rule_ids=sorted(laws), missing_information=missing))
+    return rows
+
+
 def valid(report, facts, evidence, rules, possible, permitted):
+    if not isinstance(report, dict):
+        return False
+    if report.get("schema_version") == 1 or "party_assessments" in report:
+        checked = assess_parties(facts, evidence, rules)
+        if (report.get("party_assessments") != checked or report.get("route") not in
+                ("qwen_then_deepseek", "deepseek_vision", "offline") or report.get("apparent_fault") not in
+                ["unknown", *(p["vehicle_id"] for p in checked if p["assessment"] in
+                              ("primary_candidate", "secondary_candidate"))]):
+            return False
     fact_index = {f["fact_id"]: f for f in facts}
     if not all(isinstance(report.get(k), list) for k in
                ("participants", "timeline", "findings", "missing_information")):
@@ -130,21 +269,28 @@ def valid(report, facts, evidence, rules, possible, permitted):
             allowed = {img for ref in refs for img in fact_index[ref]["evidence"]} & evidence.keys()
             if not all(isinstance(img, str) and img in allowed for img in images):
                 return False
+            if vehicle and any(fact_index[ref]["vehicle_id"] not in (None, vehicle) for ref in refs):
+                return False
             if k == "timeline":
                 timeline_refs.update(refs)
                 if allowed and not images:
                     return False
             if k == "findings" and not any(
-                    set(candidate["fact_ids"]) <= set(refs) and set(candidate["rule_ids"]) <= set(laws)
+                    set(candidate["fact_ids"]) <= set(refs) and set(candidate["rule_ids"]) == set(laws)
+                    and all(set(fact_index[fid]["evidence"]).intersection(images) for fid in candidate["fact_ids"])
                     and item.get("vehicle_id") == candidate["vehicle_id"] for candidate in permitted):
                 return False
     supported = {fact["fact_id"] for fact in facts if fact["status"] == "supported"}
     return supported <= timeline_refs and all(isinstance(item, str) for item in report["missing_information"])
 
 
-def decide(bundle, rules, output, vlm, errors, model_name=None):
+def decide(bundle, rules, output, vlm, errors, model_name=None, *, route=None):
     facts, evidence = bundle["facts"], bundle["evidence"]
     checks = candidates(facts)
+    parties = assess_parties(facts, evidence, rules)
+    eligible = {row["vehicle_id"] for row in parties if row["assessment"] in
+                ("primary_candidate", "secondary_candidate")}
+    extra = dict(schema_version=1, party_assessments=parties, model=model_name)
     possible = {f["vehicle_id"] for f in facts if f["vehicle_id"]} | {
         v for f in facts for v in f.get("candidate_vehicle_ids", [])}
     if vlm:
@@ -160,20 +306,32 @@ def decide(bundle, rules, output, vlm, errors, model_name=None):
                   '缺少证据时的结构示例：{"collision":"unknown","participants":[],"timeline":[],'
                   '"findings":[],"apparent_fault":"unknown","missing_information":[],'
                   '"human_review_required":true}。')
-        payload = dict(facts=facts, evidence={k: {n:v for n,v in e.items() if n != "source"}
+        prompt += " apparent_fault 只能从 eligible_fault 选，否则填 unknown。双方判断由后端写入。"
+        payload = dict(facts=facts, eligible_fault=sorted(eligible), evidence={k: {n:v for n,v in e.items() if n != "source"}
                                              for k,e in evidence.items()}, rules=rules, candidates=checks)
+        if route in ("qwen_then_deepseek", "deepseek_vision"):
+            prompt += (' 增加 proposed_assessments 对象，分别给 A 和 B 选择 primary_candidate、'
+                       'secondary_candidate、no_supported_contributing_fault 或 undetermined。'
+                       '未确认因果关系及完整观察范围时填 undetermined。')
+            payload["review_targets"] = {p["party"]: p["vehicle_id"] for p in parties}
         images = [output / e["image_path"] for e in list(evidence.values())[:6]]
         responses = []
         for _ in range(2):
             report = vlm(prompt, payload, images, attempts=1)
             responses.append(report)
             save(output / "report_model_responses.json", {"model": model_name, "responses": responses})
-            if valid(report, facts, evidence, rules, possible, checks):
-                return dict(report, status="model_validated", rule_candidates=checks, errors=errors,
-                            model=model_name or os.getenv("VLM_MODEL", "qwen3-vl-plus"))
+            if route and (not isinstance(report, dict) or report.get("proposed_assessments") !=
+                          {p["party"]: p["assessment"] for p in parties}):
+                errors.append("party_assessment_mismatch")
+                prompt += " 重新核对 A、B 的初步判断与因果证据。"
+                continue
+            if valid(report, facts, evidence, rules, possible, checks) and (
+                    report["apparent_fault"] == "unknown" or report["apparent_fault"] in eligible):
+                return {**report, **extra, "status": "model_validated", "rule_candidates": checks,
+                        "errors": errors, "route": route or "qwen_then_deepseek"}
             errors.append("Report failed schema or evidence validation")
             prompt += " 上次输出未通过校验。仅使用给出的车辆和证据 ID，严格按示例字段类型输出。"
     return dict(collision="unknown", participants=[], timeline=[], findings=[], apparent_fault="unknown",
                 missing_information=["大模型分析待完成；人工核查原始帧及规则候选。"],
                 human_review_required=True, status="api_unavailable" if not vlm else "model_failed",
-                rule_candidates=checks, errors=errors)
+                route="offline", rule_candidates=checks, errors=errors, **extra)

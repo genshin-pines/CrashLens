@@ -1,0 +1,79 @@
+{
+  "collision": "unknown",
+  "participants": [
+    "roadside:L2"
+  ],
+  "timeline": [
+    {
+      "text": "roadside:L2 在 2.2–2.3 秒处于 approach_1 进口道，信号灯显示为绿灯。",
+      "vehicle_id": "roadside:L2",
+      "fact_ids": [
+        "F002"
+      ],
+      "evidence_ids": [
+        "E03",
+        "E06"
+      ],
+      "rule_ids": []
+    }
+  ],
+  "findings": [],
+  "apparent_fault": "unknown",
+  "missing_information": [
+    "碰撞接触事实未确认",
+    "车辆行驶方向未知",
+    "跨视角身份未确认",
+    "路口进入状态未知",
+    "遮挡情况未知",
+    "无已核查的违规候选"
+  ],
+  "human_review_required": true,
+  "proposed_assessments": {
+    "A": "undetermined",
+    "B": "undetermined"
+  },
+  "schema_version": 1,
+  "party_assessments": [
+    {
+      "party": "A",
+      "vehicle_id": "roadside:L2",
+      "assessment": "undetermined",
+      "observable_behavior": [
+        "signal_state_at_entry=green"
+      ],
+      "causal_assessment": "因果关系待定",
+      "fact_ids": [
+        "F002"
+      ],
+      "evidence_ids": [
+        "E03",
+        "E06"
+      ],
+      "rule_ids": [],
+      "missing_information": [
+        "缺少能识别双方的接触帧",
+        "缺少一致的行为与碰撞因果证据"
+      ]
+    },
+    {
+      "party": "B",
+      "vehicle_id": null,
+      "assessment": "undetermined",
+      "observable_behavior": [],
+      "causal_assessment": "因果关系待定",
+      "fact_ids": [],
+      "evidence_ids": [],
+      "rule_ids": [],
+      "missing_information": [
+        "该方车辆身份未确认",
+        "缺少能识别双方的接触帧",
+        "缺少一致的行为与碰撞因果证据"
+      ]
+    }
+  ],
+  "model": "deepseek-flash",
+  "status": "model_validated",
+  "rule_candidates": [],
+  "errors": [],
+  "route": "deepseek_vision"
+}

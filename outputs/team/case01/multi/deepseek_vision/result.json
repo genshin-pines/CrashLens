@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "case_id": "case01",
+  "mode": "multi",
+  "route": "deepseek_vision",
+  "calls": [
+    {
+      "model": "deepseek-flash",
+      "images": 1,
+      "usage": {
+        "prompt_tokens": 1102,
+        "completion_tokens": 103,
+        "total_tokens": 1205,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 206
+      },
+      "http_status": 200,
+      "wall_s": 1.559
+    },
+    {
+      "model": "deepseek-flash",
+      "images": 1,
+      "usage": {
+        "prompt_tokens": 2710,
+        "completion_tokens": 184,
+        "total_tokens": 2894,
+        "prompt_cache_hit_tokens": 2560,
+        "prompt_cache_miss_tokens": 150
+      },
+      "http_status": 200,
+      "wall_s": 3.003
+    }
+  ],
+  "input_sha256": "107294d02078455b011ce9a7f0e266a3683df171d12d6ce363d45fce82811b31",
+  "observations": {
+    "entry": {
+      "value": "unknown",
+      "refs": []
+    },
+    "signal": {
+      "value": "green",
+      "refs": [
+        "E03",
+        "E06"
+      ]
+    },
+    "identity": {
+      "value": "unknown",
+      "refs": []
+    },
+    "contact": {
+      "value": "unknown",
+      "refs": [],
+      "cue": "unknown"
+    },
+    "direction": {
+      "value": "unknown",
+      "refs": []
+    },
+    "occlusion": {
+      "value": "unknown",
+      "refs": []
+    }
+  },
+  "issues": [],
+  "inference_s": 4.567,
+  "scores": [
+    {
+      "item": "entry",
+      "expected": "proxy",
+      "raw": "unknown",
+      "accepted": "unknown",
+      "outcome": "unknown",
+      "overclaim": false,
+      "reference_hits": 0,
+      "reference_total": 0,
+      "rejected": false
+    },
+    {
+      "item": "signal",
+      "expected": "green",
+      "raw": "green",
+      "accepted": "green",
+      "outcome": "correct",
+      "overclaim": false,
+      "reference_hits": 2,
+      "reference_total": 2,
+      "rejected": false
+    },
+    {
+      "item": "identity",
+      "expected": "unknown",
+      "raw": "unknown",
+      "accepted": "unknown",
+      "outcome": "unknown",
+      "overclaim": false,
+      "reference_hits": 0,
+      "reference_total": 0,
+      "rejected": false
+    },
+    {
+      "item": "contact",
+      "expected": "unknown",
+      "raw": "unknown",
+      "accepted": "unknown",
+      "outcome": "unknown",
+      "overclaim": false,
+      "reference_hits": 0,
+      "reference_total": 0,
+      "rejected": false
+    },
+    {
+      "item": "direction",
+      "expected": "unknown",
+      "raw": "unknown",
+      "accepted": "unknown",
+      "outcome": "unknown",
+      "overclaim": false,
+      "reference_hits": 0,
+      "reference_total": 0,
+      "rejected": false
+    },
+    {
+      "item": "occlusion",
+      "expected": "unknown",
+      "raw": "unknown",
+      "accepted": "unknown",
+      "outcome": "unknown",
+      "overclaim": false,
+      "reference_hits": 0,
+      "reference_total": 0,
+      "rejected": false
+    },
+    {
+      "item": "A",
+      "expected": "undetermined",
+      "raw": "undetermined",
+      "accepted": "undetermined",
+      "outcome": "correct"
+    },
+    {
+      "item": "B",
+      "expected": "undetermined",
+      "raw": "undetermined",
+      "accepted": "undetermined",
+      "outcome": "correct"
+    }
+  ],
+  "status": "model_validated",
+  "wall_s": 4.568
+}

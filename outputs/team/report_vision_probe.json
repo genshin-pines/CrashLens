@@ -1,0 +1,1 @@
+{"source": "data/input/case05/infrastructure/Camera_Front/rgb/000037.jpg", "model": "deepseek-flash", "http_status": 200, "wall_s": 2.548, "observation": {"object": "purple car"}, "usage": {"prompt_tokens": 926, "completion_tokens": 8, "total_tokens": 934, "prompt_tokens_details": {"cached_tokens": 0}, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 926}}

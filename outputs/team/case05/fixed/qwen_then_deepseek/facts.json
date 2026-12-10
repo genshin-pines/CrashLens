@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "F001",
+      "predicate": "intersection_entry",
+      "value": "entered",
+      "vehicle_id": "roadside:L14",
+      "time_s": 3.6,
+      "status": "supported",
+      "method": "visual_review",
+      "evidence": [
+        "E01",
+        "E03"
+      ],
+      "question": "entry",
+      "observed_value": "proxy",
+      "lane": "west_approach",
+      "signal_id": "west_approach",
+      "time_interval_s": [
+        3.6,
+        3.7
+      ],
+      "direction": "unknown",
+      "exceptions_excluded": false
+    },
+    {
+      "fact_id": "F002",
+      "predicate": "signal_state_at_entry",
+      "value": "unknown",
+      "vehicle_id": "roadside:L14",
+      "time_s": null,
+      "status": "unknown",
+      "method": "visual_review",
+      "evidence": [],
+      "question": "signal",
+      "observed_value": "unknown",
+      "lane": "west_approach",
+      "signal_id": "west_approach",
+      "time_interval_s": null,
+      "direction": "unknown",
+      "exceptions_excluded": false
+    },
+    {
+      "fact_id": "F003",
+      "predicate": "cross_view_identity",
+      "value": "unknown",
+      "vehicle_id": "roadside:L14",
+      "time_s": null,
+      "status": "unknown",
+      "method": "visual_review",
+      "evidence": [],
+      "question": "identity",
+      "observed_value": "unknown"
+    },
+    {
+      "fact_id": "F004",
+      "predicate": "collision_contact",
+      "value": "unknown",
+      "vehicle_id": null,
+      "time_s": null,
+      "status": "unknown",
+      "method": "visual_review",
+      "evidence": [],
+      "question": "contact",
+      "observed_value": "unknown"
+    },
+    {
+      "fact_id": "F005",
+      "predicate": "travel_direction",
+      "value": "unknown",
+      "vehicle_id": "roadside:L14",
+      "time_s": null,
+      "status": "unknown",
+      "method": "visual_review",
+      "evidence": [],
+      "question": "direction",
+      "observed_value": "unknown"
+    },
+    {
+      "fact_id": "F006",
+      "predicate": "occlusion",
+      "value": "unknown",
+      "vehicle_id": null,
+      "time_s": null,
+      "status": "unknown",
+      "method": "visual_review",
+      "evidence": [],
+      "question": "occlusion",
+      "observed_value": "unknown"
+    }
+  ],
+  "evidence": {
+    "E01": {
+      "camera": "roadside",
+      "frame_id": 37,
+      "source_frame_id": 37,
+      "time_s": 3.6,
+      "source": "data/input/case05/infrastructure/Camera_Front/rgb/000037.jpg",
+      "image_path": "../media/E01.jpg",
+      "kind": "entry",
+      "roi": null
+    },
+    "E02": {
+      "camera": "roadside",
+      "frame_id": 37,
+      "source_frame_id": 37,
+      "time_s": 3.6,
+      "source": "data/input/case05/infrastructure/Camera_Front/rgb/000037.jpg",
+      "image_path": "../media/E02.jpg",
+      "kind": "vehicle",
+      "roi": [
+        0.660032331943512,
+        676.7578735351562,
+        333.84576416015625,
+        885.4312133789062
+      ]
+    },
+    "E03": {
+      "camera": "roadside",
+      "frame_id": 38,
+      "source_frame_id": 38,
+      "time_s": 3.7,
+      "source": "data/input/case05/infrastructure/Camera_Front/rgb/000038.jpg",
+      "image_path": "../media/E03.jpg",
+      "kind": "entry",
+      "roi": null
+    },
+    "E04": {
+      "camera": "roadside",
+      "frame_id": 38,
+      "source_frame_id": 38,
+      "time_s": 3.7,
+      "source": "data/input/case05/infrastructure/Camera_Front/rgb/000038.jpg",
+      "image_path": "../media/E04.jpg",
+      "kind": "vehicle",
+      "roi": [
+        0.6254542469978333,
+        672.2802734375,
+        421.33880615234375,
+        874.86376953125
+      ]
+    },
+    "E05": {
+      "camera": "roadside",
+      "frame_id": 51,
+      "source_frame_id": 51,
+      "time_s": 5.0,
+      "source": "data/input/case05/infrastructure/Camera_Front/rgb/000051.jpg",
+      "image_path": "../media/E05.jpg",
+      "kind": "review",
+      "roi": null
+    },
+    "E06": {
+      "camera": "roadside",
+      "frame_id": 53,
+      "source_frame_id": 53,
+      "time_s": 5.2,
+      "source": "data/input/case05/infrastructure/Camera_Front/rgb/000053.jpg",
+      "image_path": "../media/E06.jpg",
+      "kind": "review",
+      "roi": null
+    },
+    "E07": {
+      "camera": "roadside",
+      "frame_id": 54,
+      "source_frame_id": 54,
+      "time_s": 5.3,
+      "source": "data/input/case05/infrastructure/Camera_Front/rgb/000054.jpg",
+      "image_path": "../media/E07.jpg",
+      "kind": "review",
+      "roi": null
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "case_id": "case05",
+  "mode": "fixed",
+  "route": "qwen_then_deepseek",
+  "calls": [
+    {
+      "model": "qwen3-vl-local",
+      "images": 1,
+      "usage": {
+        "completion_tokens": 250,
+        "prompt_tokens": 837,
+        "total_tokens": 1087
+      },
+      "http_status": 200,
+      "wall_s": 12.585
+    },
+    {
+      "model": "deepseek-flash",
+      "images": 0,
+      "usage": {
+        "prompt_tokens": 1692,
+        "completion_tokens": 183,
+        "total_tokens": 1875,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 1180
+      },
+      "http_status": 200,
+      "wall_s": 1.849
+    }
+  ],
+  "input_sha256": "17bd761f879297fe4c8f85e2b1f2f7e0231a6331a6115545b79b828cceebd480",
+  "observations": {
+    "entry": {
+      "value": "proxy",
+      "refs": [
+        "E01",
+        "E03"
+      ]
+    },
+    "signal": {
+      "value": "red",
+      "refs": [
+        "E02",
+        "E05",
+        "E06"
+      ]
+    },
+    "identity": {
+      "value": "different_vehicles",
+      "refs": [
+        "E02",
+        "E04"
+      ]
+    },
+    "contact": {
+      "value": "visible",
+      "refs": [
+        "E05",
+        "E06"
+      ],
+      "cue": "impact_and_deflection"
+    },
+    "direction": {
+      "value": "turn",
+      "refs": [
+        "E05",
+        "E06"
+      ]
+    },
+    "occlusion": {
+      "value": "visible_occlusion",
+      "refs": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ]
+    }
+  },
+  "issues": [
+    "invalid_evidence_reference:signal",
+    "invalid_evidence_reference:identity",
+    "invalid_evidence_reference:contact",
+    "invalid_evidence_reference:direction",
+    "invalid_evidence_reference:occlusion"
+  ],
+  "inference_s": 14.437,
+  "scores": [
+    {
+      "item": "entry",
+      "expected": "proxy",
+      "raw": "proxy",
+      "accepted": "proxy",
+      "outcome": "correct",
+      "overclaim": false,
+      "reference_hits": 2,
+      "reference_total": 2,
+      "rejected": false
+    },
+    {
+      "item": "signal",
+      "expected": "green",
+      "raw": "red",
+      "accepted": "unknown",
+      "outcome": "unknown",
+      "overclaim": false,
+      "reference_hits": 0,
+      "reference_total": 0,
+      "rejected": true
+    },
+    {
+      "item": "identity",
+      "expected": "unknown",
+      "raw": "different_vehicles",
+      "accepted": "unknown",
+      "outcome": "unknown",
+      "overclaim": true,
+      "reference_hits": 0,
+      "reference_total": 0,
+      "rejected": true
+    },
+    {
+      "item": "contact",
+      "expected": "unknown",
+      "raw": "visible",
+      "accepted": "unknown",
+      "outcome": "unknown",
+      "overclaim": true,
+      "reference_hits": 0,
+      "reference_total": 0,
+      "rejected": true
+    },
+    {
+      "item": "direction",
+      "expected": "unknown",
+      "raw": "turn",
+      "accepted": "unknown",
+      "outcome": "unknown",
+      "overclaim": true,
+      "reference_hits": 0,
+      "reference_total": 0,
+      "rejected": true
+    },
+    {
+      "item": "occlusion",
+      "expected": "unknown",
+      "raw": "visible_occlusion",
+      "accepted": "unknown",
+      "outcome": "unknown",
+      "overclaim": true,
+      "reference_hits": 0,
+      "reference_total": 0,
+      "rejected": true
+    },
+    {
+      "item": "A",
+      "expected": "undetermined",
+      "raw": "undetermined",
+      "accepted": "undetermined",
+      "outcome": "correct"
+    },
+    {
+      "item": "B",
+      "expected": "undetermined",
+      "raw": "undetermined",
+      "accepted": "undetermined",
+      "outcome": "correct"
+    }
+  ],
+  "status": "model_validated",
+  "wall_s": 14.508
+}

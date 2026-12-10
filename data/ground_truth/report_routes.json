@@ -1,0 +1,139 @@
+{
+  "case01": {
+    "fixed": {
+      "facts": {
+        "entry": "proxy",
+        "signal": "green",
+        "identity": "unknown",
+        "contact": "unknown",
+        "direction": "unknown",
+        "occlusion": "unknown"
+      },
+      "parties": {
+        "A": "undetermined",
+        "B": "undetermined"
+      },
+      "frames": {
+        "entry": {
+          "roadside": [
+            23,
+            24
+          ]
+        },
+        "signal": {
+          "roadside": [
+            23,
+            24
+          ]
+        },
+        "identity": {}
+      },
+      "source": "data/ground_truth/case01.json",
+      "scope": "仅评分选定窗口。灯色按实际适用灯组评分；车辆身份指同一时刻给出的跨视角目标裁剪。"
+    },
+    "multi": {
+      "facts": {
+        "entry": "proxy",
+        "signal": "green",
+        "identity": "unknown",
+        "contact": "unknown",
+        "direction": "unknown",
+        "occlusion": "unknown"
+      },
+      "parties": {
+        "A": "undetermined",
+        "B": "undetermined"
+      },
+      "frames": {
+        "entry": {
+          "roadside": [
+            23,
+            24
+          ]
+        },
+        "signal": {
+          "roadside": [
+            23,
+            24
+          ]
+        },
+        "identity": {}
+      },
+      "source": "data/ground_truth/case01.json",
+      "scope": "仅评分选定窗口。灯色按实际适用灯组评分；车辆身份指同一时刻给出的跨视角目标裁剪。"
+    }
+  },
+  "case05": {
+    "fixed": {
+      "facts": {
+        "entry": "proxy",
+        "signal": "green",
+        "identity": "unknown",
+        "contact": "unknown",
+        "direction": "unknown",
+        "occlusion": "unknown"
+      },
+      "parties": {
+        "A": "undetermined",
+        "B": "undetermined"
+      },
+      "frames": {
+        "entry": {
+          "roadside": [
+            37,
+            38
+          ]
+        },
+        "signal": {
+          "dash_b": [
+            37,
+            38
+          ]
+        },
+        "identity": {}
+      },
+      "source": "data/ground_truth/case05.json",
+      "scope": "仅评分选定窗口。灯色按实际适用灯组评分；车辆身份指同一时刻给出的跨视角目标裁剪。"
+    },
+    "multi": {
+      "facts": {
+        "entry": "proxy",
+        "signal": "green",
+        "identity": "same_vehicle",
+        "contact": "unknown",
+        "direction": "unknown",
+        "occlusion": "unknown"
+      },
+      "parties": {
+        "A": "undetermined",
+        "B": "undetermined"
+      },
+      "frames": {
+        "entry": {
+          "roadside": [
+            37,
+            38
+          ]
+        },
+        "signal": {
+          "dash_b": [
+            37,
+            38
+          ]
+        },
+        "identity": {
+          "roadside": [
+            37,
+            38
+          ],
+          "dash_b": [
+            37,
+            38
+          ]
+        }
+      },
+      "source": "data/ground_truth/case05.json",
+      "scope": "仅评分选定窗口。灯色按实际适用灯组评分；车辆身份指同一时刻给出的跨视角目标裁剪。"
+    }
+  }
+}

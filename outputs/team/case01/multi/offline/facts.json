@@ -1,0 +1,400 @@
+{
+  "facts": [
+    {
+      "fact_id": "F001",
+      "predicate": "intersection_entry",
+      "value": "entered",
+      "vehicle_id": "V01",
+      "time_s": 2.200362732669788,
+      "status": "supported",
+      "method": "directed_segment",
+      "evidence": [
+        "E001",
+        "E002"
+      ],
+      "lane": "approach_1",
+      "signal_id": "approach_1",
+      "time_interval_s": [
+        2.2,
+        2.3
+      ]
+    },
+    {
+      "fact_id": "F002",
+      "predicate": "signal_state_at_entry",
+      "value": "green",
+      "vehicle_id": "V01",
+      "time_s": 2.200362732669788,
+      "status": "supported",
+      "method": "hsv",
+      "evidence": [
+        "E003",
+        "E004"
+      ],
+      "lane": "approach_1",
+      "signal_id": "approach_1",
+      "time_interval_s": [
+        2.2,
+        2.3
+      ],
+      "direction": "unknown",
+      "exceptions_excluded": false
+    },
+    {
+      "fact_id": "F003",
+      "predicate": "visible_signal_head",
+      "value": "red",
+      "vehicle_id": null,
+      "time_s": 3.2,
+      "status": "supported",
+      "method": "hsv_unbound_signal",
+      "evidence": [
+        "E005",
+        "E006"
+      ],
+      "signal_id": "cross_approach_head",
+      "time_interval_s": [
+        3.2,
+        3.3
+      ]
+    },
+    {
+      "fact_id": "F004",
+      "predicate": "collision_contact",
+      "value": "unknown",
+      "vehicle_id": null,
+      "time_s": 4.7,
+      "status": "unknown",
+      "method": "overlap_candidate_and_vlm",
+      "evidence": [
+        "E007",
+        "E008",
+        "E009",
+        "E010",
+        "E011"
+      ],
+      "candidate_vehicle_ids": [
+        "V01",
+        "dash_b:L1"
+      ],
+      "overlap_score": 0.794
+    },
+    {
+      "fact_id": "F005",
+      "predicate": "collision_contact",
+      "value": "unknown",
+      "vehicle_id": null,
+      "time_s": 3.4,
+      "status": "unknown",
+      "method": "overlap_candidate_and_vlm",
+      "evidence": [
+        "E012",
+        "E013",
+        "E014",
+        "E015",
+        "E016"
+      ],
+      "candidate_vehicle_ids": [
+        "dash_a:L1",
+        "dash_a:L12"
+      ],
+      "overlap_score": 0.673
+    },
+    {
+      "fact_id": "F006",
+      "predicate": "collision_contact",
+      "value": "unknown",
+      "vehicle_id": null,
+      "time_s": 3.6,
+      "status": "unknown",
+      "method": "overlap_candidate_and_vlm",
+      "evidence": [
+        "E017",
+        "E018",
+        "E019",
+        "E020",
+        "E021"
+      ],
+      "candidate_vehicle_ids": [
+        "dash_a:L1",
+        "dash_a:L14"
+      ],
+      "overlap_score": 0.347
+    }
+  ],
+  "evidence": {
+    "E001": {
+      "camera": "roadside",
+      "frame_id": 23,
+      "time_s": 2.2,
+      "image_path": "evidence/E001.jpg",
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000023.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 23,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E002": {
+      "camera": "roadside",
+      "frame_id": 24,
+      "time_s": 2.3,
+      "image_path": "evidence/E002.jpg",
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000024.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 24,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E003": {
+      "camera": "roadside",
+      "frame_id": 23,
+      "time_s": 2.2,
+      "image_path": "evidence/E003.jpg",
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000023.jpg",
+      "roi": [
+        940,
+        468,
+        957,
+        508
+      ],
+      "annotated": false,
+      "source_frame_id": 23,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E004": {
+      "camera": "roadside",
+      "frame_id": 24,
+      "time_s": 2.3,
+      "image_path": "evidence/E004.jpg",
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000024.jpg",
+      "roi": [
+        940,
+        468,
+        957,
+        508
+      ],
+      "annotated": false,
+      "source_frame_id": 24,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E005": {
+      "camera": "dash_b",
+      "frame_id": 33,
+      "time_s": 3.2,
+      "image_path": "evidence/E005.jpg",
+      "source": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000033.jpg",
+      "roi": [
+        1073,
+        330,
+        1122,
+        441
+      ],
+      "annotated": false,
+      "source_frame_id": 33,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E006": {
+      "camera": "dash_b",
+      "frame_id": 34,
+      "time_s": 3.3,
+      "image_path": "evidence/E006.jpg",
+      "source": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000034.jpg",
+      "roi": [
+        1073,
+        330,
+        1122,
+        441
+      ],
+      "annotated": false,
+      "source_frame_id": 34,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E007": {
+      "camera": "dash_b",
+      "frame_id": 46,
+      "time_s": 4.5,
+      "image_path": "evidence/E007.jpg",
+      "source": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000046.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 46,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E008": {
+      "camera": "dash_b",
+      "frame_id": 47,
+      "time_s": 4.6,
+      "image_path": "evidence/E008.jpg",
+      "source": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000047.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 47,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E009": {
+      "camera": "dash_b",
+      "frame_id": 48,
+      "time_s": 4.7,
+      "image_path": "evidence/E009.jpg",
+      "source": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000048.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 48,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E010": {
+      "camera": "dash_b",
+      "frame_id": 49,
+      "time_s": 4.8,
+      "image_path": "evidence/E010.jpg",
+      "source": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000049.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 49,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E011": {
+      "camera": "dash_b",
+      "frame_id": 50,
+      "time_s": 4.9,
+      "image_path": "evidence/E011.jpg",
+      "source": "data/input/case01/other_vehicle_behind/Camera_Front/rgb/000050.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 50,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E012": {
+      "camera": "dash_a",
+      "frame_id": 33,
+      "time_s": 3.2,
+      "image_path": "evidence/E012.jpg",
+      "source": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000033.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 33,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E013": {
+      "camera": "dash_a",
+      "frame_id": 34,
+      "time_s": 3.3,
+      "image_path": "evidence/E013.jpg",
+      "source": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000034.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 34,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E014": {
+      "camera": "dash_a",
+      "frame_id": 35,
+      "time_s": 3.4,
+      "image_path": "evidence/E014.jpg",
+      "source": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000035.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 35,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E015": {
+      "camera": "dash_a",
+      "frame_id": 36,
+      "time_s": 3.5,
+      "image_path": "evidence/E015.jpg",
+      "source": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000036.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 36,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E016": {
+      "camera": "dash_a",
+      "frame_id": 37,
+      "time_s": 3.6,
+      "image_path": "evidence/E016.jpg",
+      "source": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000037.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 37,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E017": {
+      "camera": "dash_a",
+      "frame_id": 35,
+      "time_s": 3.4,
+      "image_path": "evidence/E017.jpg",
+      "source": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000035.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 35,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E018": {
+      "camera": "dash_a",
+      "frame_id": 36,
+      "time_s": 3.5,
+      "image_path": "evidence/E018.jpg",
+      "source": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000036.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 36,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E019": {
+      "camera": "dash_a",
+      "frame_id": 37,
+      "time_s": 3.6,
+      "image_path": "evidence/E019.jpg",
+      "source": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000037.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 37,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E020": {
+      "camera": "dash_a",
+      "frame_id": 38,
+      "time_s": 3.7,
+      "image_path": "evidence/E020.jpg",
+      "source": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000038.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 38,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E021": {
+      "camera": "dash_a",
+      "frame_id": 39,
+      "time_s": 3.8,
+      "image_path": "evidence/E021.jpg",
+      "source": "data/input/case01/ego_vehicle_behind/Camera_Front/rgb/000039.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 39,
+      "reconstructed_from_source": true,
+      "media_available": true
+    }
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,60 @@
+{
+  "type": "json_object",
+  "collision": "unknown",
+  "participants": [],
+  "timeline": [],
+  "findings": [],
+  "apparent_fault": "unknown",
+  "missing_information": [
+    "所有事实均为 unknown，无 status=supported 的事实可纳入时间线",
+    "碰撞接触（F004）不可见，无法确认碰撞发生及参与方",
+    "路口进入状态与信号灯状态（F001、F002）无证据支持",
+    "跨视角身份对应（F003）与行驶方向（F005）未知",
+    "遮挡情况（F006）未知，观察范围不完整",
+    "无已通过规则核查的候选，无法形成 findings",
+    "eligible_fault 为空，无法确定 apparent_fault"
+  ],
+  "human_review_required": true,
+  "proposed_assessments": {
+    "A": "undetermined",
+    "B": "undetermined"
+  },
+  "schema_version": 1,
+  "party_assessments": [
+    {
+      "party": "A",
+      "vehicle_id": null,
+      "assessment": "undetermined",
+      "observable_behavior": [],
+      "causal_assessment": "因果关系待定",
+      "fact_ids": [],
+      "evidence_ids": [],
+      "rule_ids": [],
+      "missing_information": [
+        "该方车辆身份未确认",
+        "缺少能识别双方的接触帧",
+        "缺少一致的行为与碰撞因果证据"
+      ]
+    },
+    {
+      "party": "B",
+      "vehicle_id": null,
+      "assessment": "undetermined",
+      "observable_behavior": [],
+      "causal_assessment": "因果关系待定",
+      "fact_ids": [],
+      "evidence_ids": [],
+      "rule_ids": [],
+      "missing_information": [
+        "该方车辆身份未确认",
+        "缺少能识别双方的接触帧",
+        "缺少一致的行为与碰撞因果证据"
+      ]
+    }
+  ],
+  "model": "deepseek-flash",
+  "status": "model_validated",
+  "rule_candidates": [],
+  "errors": [],
+  "route": "deepseek_vision"
+}

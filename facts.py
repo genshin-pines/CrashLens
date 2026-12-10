@@ -1,11 +1,51 @@
 from collections import defaultdict
 from itertools import combinations
 import json
+from pathlib import Path
 
 import cv2
 import numpy as np
 
 from ingest import ROOT, image, save, write_image
+from decide import candidates, sequence_covers_event
+
+
+def source_frame_number(source):
+    stem = Path(source).stem
+    return int(stem) if stem.isascii() and stem.isdecimal() and int(stem) > 0 else None
+
+
+SEQUENCE_PROMPT = (
+    "Review this identified pair across time. Does the actor enter the other vehicle's occupied "
+    "path and initiate the conflict, or visibly aggravate an already developing conflict? "
+    "Overlap, a rule candidate or contact alone is insufficient. Return JSON with actor_id, "
+    "other_id, mechanism (initiated_conflict, aggravated_conflict or unknown), and refs: "
+    "evidence IDs showing the approach, interaction and impact, in order. Abstain when occluded.")
+
+
+def contribution_fact(facts, evidence, contact, answer, permitted_refs):
+    """Bind a visual sequence to one exact rule candidate and the observed pair."""
+    if contact.get("status") != "supported" or contact.get("value") != "visible":
+        return None
+    actor, other = answer.get("actor_id"), answer.get("other_id")
+    if not isinstance(actor, str) or not isinstance(other, str) or actor == other:
+        return None
+    if {actor, other} != set(contact.get("candidate_vehicle_ids", [])):
+        return None
+    refs = answer.get("refs")
+    if (answer.get("mechanism") not in ("initiated_conflict", "aggravated_conflict")
+            or not isinstance(refs, list) or len(refs) < 3 or
+            not all(isinstance(e, str) and e in permitted_refs and e in evidence for e in refs)):
+        return None
+    index = {f["fact_id"]: f for f in facts}
+    for check in candidates(facts):
+        if (check["vehicle_id"] == actor and all(sequence_covers_event(refs, evidence, index[k]["time_s"], contact)
+                                                 for k in check["fact_ids"])):
+            return dict(fact_id=f"F{len(facts)+1:03}", vehicle_id=actor, predicate="collision_contribution",
+                        value=answer["mechanism"], time_s=contact["time_s"], status="supported", method="reviewed_sequence",
+                        evidence=refs, candidate_vehicle_ids=[actor, other],
+                        basis_fact_ids=[*check["fact_ids"], contact["fact_id"]])
+    return None
 
 
 def crossing(before, after, a, b):
@@ -62,6 +102,8 @@ def collect(case, views, frames, tracks, ids, annotate, output, vlm):
             frame = frame[y1:y2, x1:x2]
         write_image(output / path, frame)
         evidence[key] = dict(camera=camera, frame_id=index, time_s=by_frame[index]["time_s"],
+                             source_frame_id=by_frame[index].get("sources", {}).get(camera, {}).get(
+                                 "source_frame_id", source_frame_number(source)),
                              image_path=path, source=source, roi=roi, annotated=marked)
         return key
 
@@ -171,7 +213,8 @@ def collect(case, views, frames, tracks, ids, annotate, output, vlm):
         if key in seen or len(seen) >= 3:
             continue
         seen.add(key)
-        indices = sorted(sorted(by_frame, key=lambda n: abs(n-index))[:5])
+        nearby = (n for n, frame in by_frame.items() if camera in frame["paths"])
+        indices = sorted(sorted(nearby, key=lambda n: abs(n-index))[:5])
         refs = [capture(camera, n, marked=True) for n in indices]
         value = "unknown"
         contact_index = index
@@ -181,7 +224,7 @@ def collect(case, views, frames, tracks, ids, annotate, output, vlm):
                          "unknown unless the images visibly show new body deformation or an "
                          "unobstructed bumper-to-body impact with an immediate direction change. "
                          "Return JSON with contact (visible or unknown), frame_id (source frame "
-                         "number or null), cue (new_deformation, visible_impact_and_deflection, "
+                         "identifier from the supplied common frame order or null), cue (new_deformation, visible_impact_and_deflection, "
                          'or unknown), and vehicle_ids (the supplied two IDs in order). Example '
                          '{"contact":"unknown","frame_id":null,"cue":"unknown","vehicle_ids":'
                          f'{json.dumps(pair)}' + '}. ' + f"Displayed IDs in order: {pair}. Frame order: {indices}.",
@@ -197,7 +240,26 @@ def collect(case, views, frames, tracks, ids, annotate, output, vlm):
         fact("collision_contact", value, None, by_frame[contact_index]["time_s"],
              "supported" if value == "visible" else "unknown", "overlap_candidate_and_vlm",
              refs, candidate_vehicle_ids=pair, overlap_score=round(score, 3))
+        contact = facts[-1]
+        if value == "visible" and any(c["vehicle_id"] in pair for c in candidates(facts)):
+            # Revisit the run-up to impact, including frames before the detection window.
+            crosses = [f["time_s"] for f in facts if f["predicate"] == "stop_line_crossing"
+                       and f["vehicle_id"] in pair and f["time_s"] < contact["time_s"]]
+            if not crosses:
+                continue
+            before = [n for n in sorted(by_frame) if camera in by_frame[n]["paths"]
+                      and min(crosses)-1 <= by_frame[n]["time_s"] < contact["time_s"]]
+            if len(before) < 2:
+                continue
+            selected = [before[j] for j in np.linspace(0, len(before)-1, min(7,len(before)), dtype=int)]
+            sequence = [capture(camera, n, marked=True) for n in selected] + [refs[indices.index(contact_index)]]
+            result = vlm(SEQUENCE_PROMPT, {"pair": pair, "panels": sequence},
+                         [output / evidence[e]["image_path"] for e in sequence])
+            reviews.append(dict(pair=pair, sequence=sequence, response=result))
+            causal = contribution_fact(facts, evidence, contact, result, sequence)
+            if causal:
+                facts.append(causal)
     if not seen:
         fact("collision_contact", "unknown", None, None, "unknown", "no_candidate_window")
     save(output / "visual_reviews.json", reviews)
-    return {"facts": facts, "evidence": evidence}
+    return {"schema_version": 1, "facts": facts, "evidence": evidence}

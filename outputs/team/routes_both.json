@@ -1,0 +1,331 @@
+[
+  {
+    "schema_version": 1,
+    "case_id": "case01",
+    "mode": "fixed",
+    "route": "qwen_then_deepseek",
+    "calls": [
+      {
+        "model": "qwen3-vl-local",
+        "images": 1,
+        "usage": {
+          "completion_tokens": 238,
+          "prompt_tokens": 869,
+          "total_tokens": 1107
+        },
+        "http_status": 200,
+        "wall_s": 13.287
+      },
+      {
+        "model": "deepseek-flash",
+        "images": 0,
+        "usage": {
+          "prompt_tokens": 1849,
+          "completion_tokens": 234,
+          "total_tokens": 2083,
+          "prompt_cache_hit_tokens": 1664,
+          "prompt_cache_miss_tokens": 185
+        },
+        "http_status": 200,
+        "wall_s": 7.306
+      }
+    ],
+    "input_sha256": "6148a045d1b2ef0ece1a40bb7b7ad39315e12fbe3c74c6e75a38ae608418774b",
+    "issues": [
+      "invalid_evidence_reference:identity",
+      "invalid_evidence_reference:contact",
+      "invalid_evidence_reference:direction",
+      "invalid_evidence_reference:occlusion"
+    ],
+    "inference_s": 20.596,
+    "status": "model_validated",
+    "wall_s": 20.718
+  },
+  {
+    "schema_version": 1,
+    "case_id": "case01",
+    "mode": "fixed",
+    "route": "deepseek_vision",
+    "calls": [
+      {
+        "model": "deepseek-flash",
+        "images": 1,
+        "usage": {
+          "prompt_tokens": 779,
+          "completion_tokens": 112,
+          "total_tokens": 891,
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 139
+        },
+        "http_status": 200,
+        "wall_s": 2.692
+      },
+      {
+        "model": "deepseek-flash",
+        "images": 1,
+        "usage": {
+          "prompt_tokens": 2074,
+          "completion_tokens": 183,
+          "total_tokens": 2257,
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 154
+        },
+        "http_status": 200,
+        "wall_s": 3.35
+      }
+    ],
+    "input_sha256": "6148a045d1b2ef0ece1a40bb7b7ad39315e12fbe3c74c6e75a38ae608418774b",
+    "issues": [
+      "invalid_evidence_reference:identity"
+    ],
+    "inference_s": 6.046,
+    "status": "model_validated",
+    "wall_s": 6.046
+  },
+  {
+    "schema_version": 1,
+    "case_id": "case01",
+    "mode": "multi",
+    "route": "qwen_then_deepseek",
+    "calls": [
+      {
+        "model": "qwen3-vl-local",
+        "images": 1,
+        "usage": {
+          "completion_tokens": 214,
+          "prompt_tokens": 1358,
+          "total_tokens": 1572
+        },
+        "http_status": 200,
+        "wall_s": 19.683
+      },
+      {
+        "model": "deepseek-flash",
+        "images": 0,
+        "usage": {
+          "prompt_tokens": 2265,
+          "completion_tokens": 236,
+          "total_tokens": 2501,
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 217
+        },
+        "http_status": 200,
+        "wall_s": 3.525
+      }
+    ],
+    "input_sha256": "107294d02078455b011ce9a7f0e266a3683df171d12d6ce363d45fce82811b31",
+    "issues": [
+      "invalid_evidence_reference:identity",
+      "invalid_evidence_reference:contact",
+      "invalid_evidence_reference:direction",
+      "invalid_evidence_reference:occlusion"
+    ],
+    "inference_s": 23.211,
+    "status": "model_validated",
+    "wall_s": 23.387
+  },
+  {
+    "schema_version": 1,
+    "case_id": "case01",
+    "mode": "multi",
+    "route": "deepseek_vision",
+    "calls": [
+      {
+        "model": "deepseek-flash",
+        "images": 1,
+        "usage": {
+          "prompt_tokens": 1102,
+          "completion_tokens": 103,
+          "total_tokens": 1205,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 206
+        },
+        "http_status": 200,
+        "wall_s": 1.559
+      },
+      {
+        "model": "deepseek-flash",
+        "images": 1,
+        "usage": {
+          "prompt_tokens": 2710,
+          "completion_tokens": 184,
+          "total_tokens": 2894,
+          "prompt_cache_hit_tokens": 2560,
+          "prompt_cache_miss_tokens": 150
+        },
+        "http_status": 200,
+        "wall_s": 3.003
+      }
+    ],
+    "input_sha256": "107294d02078455b011ce9a7f0e266a3683df171d12d6ce363d45fce82811b31",
+    "issues": [],
+    "inference_s": 4.567,
+    "status": "model_validated",
+    "wall_s": 4.568
+  },
+  {
+    "schema_version": 1,
+    "case_id": "case05",
+    "mode": "fixed",
+    "route": "qwen_then_deepseek",
+    "calls": [
+      {
+        "model": "qwen3-vl-local",
+        "images": 1,
+        "usage": {
+          "completion_tokens": 250,
+          "prompt_tokens": 837,
+          "total_tokens": 1087
+        },
+        "http_status": 200,
+        "wall_s": 12.585
+      },
+      {
+        "model": "deepseek-flash",
+        "images": 0,
+        "usage": {
+          "prompt_tokens": 1692,
+          "completion_tokens": 183,
+          "total_tokens": 1875,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1180
+        },
+        "http_status": 200,
+        "wall_s": 1.849
+      }
+    ],
+    "input_sha256": "17bd761f879297fe4c8f85e2b1f2f7e0231a6331a6115545b79b828cceebd480",
+    "issues": [
+      "invalid_evidence_reference:signal",
+      "invalid_evidence_reference:identity",
+      "invalid_evidence_reference:contact",
+      "invalid_evidence_reference:direction",
+      "invalid_evidence_reference:occlusion"
+    ],
+    "inference_s": 14.437,
+    "status": "model_validated",
+    "wall_s": 14.508
+  },
+  {
+    "schema_version": 1,
+    "case_id": "case05",
+    "mode": "fixed",
+    "route": "deepseek_vision",
+    "calls": [
+      {
+        "model": "deepseek-flash",
+        "images": 1,
+        "usage": {
+          "prompt_tokens": 749,
+          "completion_tokens": 96,
+          "total_tokens": 845,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 237
+        },
+        "http_status": 200,
+        "wall_s": 1.93
+      },
+      {
+        "model": "deepseek-flash",
+        "images": 1,
+        "usage": {
+          "prompt_tokens": 1913,
+          "completion_tokens": 186,
+          "total_tokens": 2099,
+          "prompt_cache_hit_tokens": 1664,
+          "prompt_cache_miss_tokens": 249
+        },
+        "http_status": 200,
+        "wall_s": 2.832
+      }
+    ],
+    "input_sha256": "17bd761f879297fe4c8f85e2b1f2f7e0231a6331a6115545b79b828cceebd480",
+    "issues": [],
+    "inference_s": 4.765,
+    "status": "model_validated",
+    "wall_s": 4.765
+  },
+  {
+    "schema_version": 1,
+    "case_id": "case05",
+    "mode": "multi",
+    "route": "qwen_then_deepseek",
+    "calls": [
+      {
+        "model": "qwen3-vl-local",
+        "images": 1,
+        "usage": {
+          "completion_tokens": 357,
+          "prompt_tokens": 1373,
+          "total_tokens": 1730
+        },
+        "http_status": 200,
+        "wall_s": 23.939
+      },
+      {
+        "model": "deepseek-flash",
+        "images": 0,
+        "usage": {
+          "prompt_tokens": 2342,
+          "completion_tokens": 125,
+          "total_tokens": 2467,
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 166
+        },
+        "http_status": 200,
+        "wall_s": 2.237
+      }
+    ],
+    "input_sha256": "4d20602bd27c00875813a586bd00e1b581b3144ceda0800b348360435687ad88",
+    "issues": [
+      "invalid_evidence_reference:entry",
+      "invalid_evidence_reference:signal",
+      "invalid_evidence_reference:identity",
+      "invalid_evidence_reference:contact",
+      "invalid_evidence_reference:direction",
+      "invalid_evidence_reference:occlusion"
+    ],
+    "inference_s": 26.178,
+    "status": "model_validated",
+    "wall_s": 26.328
+  },
+  {
+    "schema_version": 1,
+    "case_id": "case05",
+    "mode": "multi",
+    "route": "deepseek_vision",
+    "calls": [
+      {
+        "model": "deepseek-flash",
+        "images": 1,
+        "usage": {
+          "prompt_tokens": 1119,
+          "completion_tokens": 96,
+          "total_tokens": 1215,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 223
+        },
+        "http_status": 200,
+        "wall_s": 2.585
+      },
+      {
+        "model": "deepseek-flash",
+        "images": 1,
+        "usage": {
+          "prompt_tokens": 2806,
+          "completion_tokens": 156,
+          "total_tokens": 2962,
+          "prompt_cache_hit_tokens": 2560,
+          "prompt_cache_miss_tokens": 246
+        },
+        "http_status": 200,
+        "wall_s": 2.907
+      }
+    ],
+    "input_sha256": "4d20602bd27c00875813a586bd00e1b581b3144ceda0800b348360435687ad88",
+    "issues": [],
+    "inference_s": 5.495,
+    "status": "model_validated",
+    "wall_s": 5.496
+  }
+]
