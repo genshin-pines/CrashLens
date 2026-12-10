@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "case_id": "case308",
+  "source_frames": [
+    1,
+    100
+  ],
+  "review_radius_s": 0.5,
+  "camera_elapsed_s": {
+    "roadside": 8.415972099999863,
+    "dash_a": 8.263783399999966,
+    "dash_b": 8.4087849
+  },
+  "modes": {
+    "fixed": {
+      "candidate": {
+        "camera": "roadside",
+        "source_frame_id": 16,
+        "basis": "risk_window_only",
+        "track_ids": [],
+        "boxes": []
+      },
+      "time_s": 1.5,
+      "contact": "unknown",
+      "evidence": [
+        {
+          "camera": "roadside",
+          "source_frame_id": 11,
+          "time_s": 1.0,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000011.jpg",
+          "image_path": "roadside/000011.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 12,
+          "time_s": 1.1,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000012.jpg",
+          "image_path": "roadside/000012.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 13,
+          "time_s": 1.2,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000013.jpg",
+          "image_path": "roadside/000013.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 14,
+          "time_s": 1.3,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000014.jpg",
+          "image_path": "roadside/000014.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 15,
+          "time_s": 1.4,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000015.jpg",
+          "image_path": "roadside/000015.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 16,
+          "time_s": 1.5,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000016.jpg",
+          "image_path": "roadside/000016.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 17,
+          "time_s": 1.6,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000017.jpg",
+          "image_path": "roadside/000017.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 18,
+          "time_s": 1.7,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000018.jpg",
+          "image_path": "roadside/000018.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 19,
+          "time_s": 1.8,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000019.jpg",
+          "image_path": "roadside/000019.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 20,
+          "time_s": 1.9,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000020.jpg",
+          "image_path": "roadside/000020.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 21,
+          "time_s": 2.0,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000021.jpg",
+          "image_path": "roadside/000021.jpg"
+        }
+      ],
+      "evidence_directory": "fixed",
+      "baseline_camera": "roadside",
+      "baseline_source_frame_id": 16,
+      "track_candidates": {
+        "roadside": null
+      }
+    },
+    "multi": {
+      "candidate": {
+        "camera": "dash_b",
+        "source_frame_id": 16,
+        "basis": "risk_window_only",
+        "track_ids": [],
+        "boxes": []
+      },
+      "time_s": 1.5,
+      "contact": "unknown",
+      "evidence": [
+        {
+          "camera": "roadside",
+          "source_frame_id": 11,
+          "time_s": 1.0,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000011.jpg",
+          "image_path": "roadside/000011.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 12,
+          "time_s": 1.1,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000012.jpg",
+          "image_path": "roadside/000012.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 13,
+          "time_s": 1.2,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000013.jpg",
+          "image_path": "roadside/000013.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 14,
+          "time_s": 1.3,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000014.jpg",
+          "image_path": "roadside/000014.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 15,
+          "time_s": 1.4,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000015.jpg",
+          "image_path": "roadside/000015.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 16,
+          "time_s": 1.5,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000016.jpg",
+          "image_path": "roadside/000016.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 17,
+          "time_s": 1.6,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000017.jpg",
+          "image_path": "roadside/000017.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 18,
+          "time_s": 1.7,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000018.jpg",
+          "image_path": "roadside/000018.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 19,
+          "time_s": 1.8,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000019.jpg",
+          "image_path": "roadside/000019.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 20,
+          "time_s": 1.9,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000020.jpg",
+          "image_path": "roadside/000020.jpg"
+        },
+        {
+          "camera": "roadside",
+          "source_frame_id": 21,
+          "time_s": 2.0,
+          "source": "data/input/case308/infrastructure/Camera_Front/rgb/000021.jpg",
+          "image_path": "roadside/000021.jpg"
+        },
+        {
+          "camera": "dash_a",
+          "source_frame_id": 11,
+          "time_s": 1.0,
+          "source": "data/input/case308/ego_vehicle_behind/Camera_Front/rgb/000011.jpg",
+          "image_path": "dash_a/000011.jpg"
+        },
+        {
+          "camera": "dash_a",
+          "source_frame_id": 12,
+          "time_s": 1.1,
+          "source": "data/input/case308/ego_vehicle_behind/Camera_Front/rgb/000012.jpg",
+          "image_path": "dash_a/000012.jpg"
+        },
+        {
+          "camera": "dash_a",
+          "source_frame_id": 13,
+          "time_s": 1.2,
+          "source": "data/input/case308/ego_vehicle_behind/Camera_Front/rgb/000013.jpg",
+          "image_path": "dash_a/000013.jpg"
+        },
+        {
+          "camera": "dash_a",
+          "source_frame_id": 14,
+          "time_s": 1.3,
+          "source": "data/input/case308/ego_vehicle_behind/Camera_Front/rgb/000014.jpg",
+          "image_path": "dash_a/000014.jpg"
+        },
+        {
+          "camera": "dash_a",
+          "source_frame_id": 15,
+          "time_s": 1.4,
+          "source": "data/input/case308/ego_vehicle_behind/Camera_Front/rgb/000015.jpg",
+          "image_path": "dash_a/000015.jpg"
+        },
+        {
+          "camera": "dash_a",
+          "source_frame_id": 16,
+          "time_s": 1.5,
+          "source": "data/input/case308/ego_vehicle_behind/Camera_Front/rgb/000016.jpg",
+          "image_path": "dash_a/000016.jpg"
+        },
+        {
+          "camera": "dash_a",
+          "source_frame_id": 17,
+          "time_s": 1.6,
+          "source": "data/input/case308/ego_vehicle_behind/Camera_Front/rgb/000017.jpg",
+          "image_path": "dash_a/000017.jpg"
+        },
+        {
+          "camera": "dash_a",
+          "source_frame_id": 18,
+          "time_s": 1.7,
+          "source": "data/input/case308/ego_vehicle_behind/Camera_Front/rgb/000018.jpg",
+          "image_path": "dash_a/000018.jpg"
+        },
+        {
+          "camera": "dash_a",
+          "source_frame_id": 19,
+          "time_s": 1.8,
+          "source": "data/input/case308/ego_vehicle_behind/Camera_Front/rgb/000019.jpg",
+          "image_path": "dash_a/000019.jpg"
+        },
+        {
+          "camera": "dash_a",
+          "source_frame_id": 20,
+          "time_s": 1.9,
+          "source": "data/input/case308/ego_vehicle_behind/Camera_Front/rgb/000020.jpg",
+          "image_path": "dash_a/000020.jpg"
+        },
+        {
+          "camera": "dash_a",
+          "source_frame_id": 21,
+          "time_s": 2.0,
+          "source": "data/input/case308/ego_vehicle_behind/Camera_Front/rgb/000021.jpg",
+          "image_path": "dash_a/000021.jpg"
+        },
+        {
+          "camera": "dash_b",
+          "source_frame_id": 11,
+          "time_s": 1.0,
+          "source": "data/input/case308/other_vehicle_behind/Camera_Front/rgb/000011.jpg",
+          "image_path": "dash_b/000011.jpg"
+        },
+        {
+          "camera": "dash_b",
+          "source_frame_id": 12,
+          "time_s": 1.1,
+          "source": "data/input/case308/other_vehicle_behind/Camera_Front/rgb/000012.jpg",
+          "image_path": "dash_b/000012.jpg"
+        },
+        {
+          "camera": "dash_b",
+          "source_frame_id": 13,
+          "time_s": 1.2,
+          "source": "data/input/case308/other_vehicle_behind/Camera_Front/rgb/000013.jpg",
+          "image_path": "dash_b/000013.jpg"
+        },
+        {
+          "camera": "dash_b",
+          "source_frame_id": 14,
+          "time_s": 1.3,
+          "source": "data/input/case308/other_vehicle_behind/Camera_Front/rgb/000014.jpg",
+          "image_path": "dash_b/000014.jpg"
+        },
+        {
+          "camera": "dash_b",
+          "source_frame_id": 15,
+          "time_s": 1.4,
+          "source": "data/input/case308/other_vehicle_behind/Camera_Front/rgb/000015.jpg",
+          "image_path": "dash_b/000015.jpg"
+        },
+        {
+          "camera": "dash_b",
+          "source_frame_id": 16,
+          "time_s": 1.5,
+          "source": "data/input/case308/other_vehicle_behind/Camera_Front/rgb/000016.jpg",
+          "image_path": "dash_b/000016.jpg"
+        },
+        {
+          "camera": "dash_b",
+          "source_frame_id": 17,
+          "time_s": 1.6,
+          "source": "data/input/case308/other_vehicle_behind/Camera_Front/rgb/000017.jpg",
+          "image_path": "dash_b/000017.jpg"
+        },
+        {
+          "camera": "dash_b",
+          "source_frame_id": 18,
+          "time_s": 1.7,
+          "source": "data/input/case308/other_vehicle_behind/Camera_Front/rgb/000018.jpg",
+          "image_path": "dash_b/000018.jpg"
+        },
+        {
+          "camera": "dash_b",
+          "source_frame_id": 19,
+          "time_s": 1.8,
+          "source": "data/input/case308/other_vehicle_behind/Camera_Front/rgb/000019.jpg",
+          "image_path": "dash_b/000019.jpg"
+        },
+        {
+          "camera": "dash_b",
+          "source_frame_id": 20,
+          "time_s": 1.9,
+          "source": "data/input/case308/other_vehicle_behind/Camera_Front/rgb/000020.jpg",
+          "image_path": "dash_b/000020.jpg"
+        },
+        {
+          "camera": "dash_b",
+          "source_frame_id": 21,
+          "time_s": 2.0,
+          "source": "data/input/case308/other_vehicle_behind/Camera_Front/rgb/000021.jpg",
+          "image_path": "dash_b/000021.jpg"
+        }
+      ],
+      "evidence_directory": "multi",
+      "baseline_camera": "dash_b",
+      "baseline_source_frame_id": 16,
+      "track_candidates": {
+        "roadside": null,
+        "dash_a": null,
+        "dash_b": null
+      }
+    }
+  }
+}

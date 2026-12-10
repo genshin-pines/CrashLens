@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "workflow": "visual_review_of_exported_source_frames",
+  "cases": {
+    "case305": {
+      "fixed": {
+        "review": "insufficient_view",
+        "note": "固定监控窗口中的车辆在画面边缘，无法确认目标碰撞。"
+      },
+      "multi": {
+        "review": "insufficient_view",
+        "note": "两路车载可见深色车和紫色车交错，接触点被车身与画面边缘遮挡。"
+      }
+    },
+    "case306": {
+      "fixed": {
+        "review": "no_visible_contact",
+        "note": "第 95–100 帧路侧未见接触。"
+      },
+      "multi": {
+        "review": "no_visible_contact",
+        "camera": "dash_b",
+        "source_frame_id": 96,
+        "note": "第 91–100 帧橙白车辆接近并转向，未见接触；原多视角分类误报。"
+      }
+    },
+    "case307": {
+      "fixed": {
+        "review": "insufficient_view",
+        "note": "固定监控候选为第 16 帧。即使查看第 35 帧，预计接触位置仍在固定画面外。"
+      },
+      "multi": {
+        "review": "visible_contact",
+        "camera": "dash_a",
+        "source_frame_id": 35,
+        "note": "横穿 SUV 接触前车并明显抬起。车载 B 的双车轨迹也把候选定位到第 35 帧。"
+      }
+    },
+    "case308": {
+      "fixed": {
+        "review": "no_visible_contact",
+        "note": "本包第 11–21 帧是车辆正常通过。"
+      },
+      "multi": {
+        "review": "no_visible_contact",
+        "note": "本包第 11–21 帧没有可见接触。消防车横穿发生在后段，可在同场景全长回放核查。"
+      }
+    },
+    "case309": {
+      "fixed": {
+        "review": "visible_contact",
+        "camera": "roadside",
+        "source_frame_id": 44,
+        "note": "救护车横穿后红车明显偏转，固定监控已能观察接触。"
+      },
+      "multi": {
+        "review": "visible_contact",
+        "camera": "dash_b",
+        "source_frame_id": 44,
+        "note": "车载 B 能侧向核查救护车车头与红车侧面接触。"
+      }
+    },
+    "case310": {
+      "fixed": {
+        "review": "no_visible_contact",
+        "camera": "roadside",
+        "source_frame_id": 77,
+        "note": "红车驶离，救护车尚在路口侧方。"
+      },
+      "multi": {
+        "review": "no_visible_contact",
+        "camera": "dash_b",
+        "source_frame_id": 98,
+        "note": "救护车贴近并横穿，逐帧可见车身继续通过并离开。"
+      }
+    },
+    "case317": {
+      "fixed": {
+        "review": "visible_contact",
+        "camera": "roadside",
+        "source_frame_id": 52,
+        "note": "雨中两车车头贴合并抬起。"
+      },
+      "multi": {
+        "review": "visible_contact",
+        "camera": "roadside",
+        "source_frame_id": 52,
+        "note": "多视角候选第 48 帧，连续片段覆盖第 52 帧，固定画面保留清楚的实际接触。"
+      }
+    },
+    "case318": {
+      "fixed": {
+        "review": "no_visible_contact",
+        "camera": "roadside",
+        "source_frame_id": 77,
+        "note": "转向警车与横向来车仍有间隙。"
+      },
+      "multi": {
+        "review": "no_visible_contact",
+        "camera": "roadside",
+        "source_frame_id": 76,
+        "note": "车载 A 出现运动与重叠候选，路侧同帧仍可见两车有间隙。"
+      }
+    }
+  }
+}
