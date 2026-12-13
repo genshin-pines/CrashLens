@@ -9,6 +9,7 @@
 ```sh
 python -m streamlit run dashboard.py --server.address 127.0.0.1
 python -m unittest discover -s tests -p test_dashboard_review.py
+node --test tests/test_dock_tree.cjs # 可选：需要 Node
 ```
 
 - 初次检出可先读到已提交的分析结果。没有下载画面时，面板明确提示素材未载入；不需要模型缓存、API 或密钥。也可在顶部导入本地录像，先浏览、后检测。偏移符号是「共同时间 = 本地时间 + 偏移」。仅检测共同片段，画面缺失不会复制相邻帧。
@@ -21,6 +22,10 @@ python -m unittest discover -s tests -p test_dashboard_review.py
 python dataset.py --scenario Town10HD_type001_subtype0001_scenario00014 --case case07 --view infrastructure/Camera_Front --view ego_vehicle_behind/Camera_Front --view other_vehicle_behind/Camera_Front
 python dataset.py --scenario Town03_type001_subtype0001_scenario00024 --case case05 --view infrastructure/Camera_Front --view ego_vehicle_behind/Camera_Front --view other_vehicle_behind/Camera_Front
 ```
+
+## 视图停靠
+
+素材、各路镜头、证据、事实、车辆、报告以及时间轴（含播放控件）都是可移动视图。拖标签到格子中央合成一组；拖到标签栏可插队；拖到四边则横向或纵向分格。移空的格子自动合并，不留下空洞。拖动分隔线可调比例，双击分隔线均分。点标签切换视图；在标签上按方向键可切换同组视图。右上角 ↺ 恢复默认布局。布局保存在当前浏览器中；切换隐藏镜头的证据时，工作台会自动打开该镜头所在组的标签。
 
 ## 异步试跑与正式试验
 
