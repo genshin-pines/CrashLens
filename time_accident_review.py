@@ -1,12 +1,12 @@
 """Collect actual human review time on the same synchronized accident task."""
 import argparse
 import csv
+import sys
 from time import perf_counter
 
 import cv2
 import numpy as np
 
-from accident_pretrained import ALL_VIEWS
 from ingest import ROOT, image, read_json
 
 
@@ -18,6 +18,7 @@ def review(case_id, method, reviewer, comparison):
     row = next(r for r in benchmark["cases"] if r["case"] == case_id)
     candidate = row["multi"]["frame_id"]
     if benchmark["scoring"].startswith("pretrained5"):
+        from accident_pretrained import ALL_VIEWS
         for frame in frames:
             for name in ("dash_ego","dash_other"):
                 folder = ALL_VIEWS[name]
@@ -80,11 +81,33 @@ def review(case_id, method, reviewer, comparison):
     print(f"已记录实际复核时间 {elapsed:.2f}s。评分前请按独立参考确认所选影片和证据。")
 
 
-if __name__ == "__main__":
+def main():
+    from pathlib import Path
+    from review_experiment import review_async, score_sessions
+
     parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["score"]:
+        parser.add_argument("command", choices=["score"])
+        parser.add_argument("sessions", type=Path)
+        parser.add_argument("--reference", required=True, type=Path)
+        parser.add_argument("--output", required=True, type=Path)
+        parser.add_argument("--phase", choices=("smoke","pilot","formal"), default="pilot")
+        args = parser.parse_args()
+        score_sessions(args.sessions,args.reference,args.output,args.phase)
+        return
     parser.add_argument("case")
     parser.add_argument("method", choices=("manual","assisted"))
     parser.add_argument("--reviewer", required=True, help="Anonymous reviewer ID")
     parser.add_argument("--comparison", default="comparison.json")
-    config=parser.parse_args()
-    review(config.case,config.method,config.reviewer,config.comparison)
+    parser.add_argument("--manifest", type=Path, help="Asynchronous clips and optional assistance")
+    parser.add_argument("--output", type=Path, default=ROOT/"outputs/review/review_sessions.csv")
+    parser.add_argument("--phase", choices=("smoke","pilot","formal"), default="pilot")
+    args = parser.parse_args()
+    if args.manifest:
+        review_async(args.case,args.method,args.reviewer,args.manifest,args.output,args.phase)
+    else:
+        review(args.case,args.method,args.reviewer,args.comparison)
+
+
+if __name__ == "__main__":
+    main()

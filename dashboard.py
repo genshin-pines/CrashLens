@@ -1,24 +1,27 @@
-"""Local accident detection and synchronized evidence dashboard."""
+"""CrashLens local multi-view review workstation (Streamlit entry point)."""
+import base64
+from collections import defaultdict
 import json
+import math
 from pathlib import Path
 import tempfile
 import threading
 
 import cv2
-import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
-from accident_pretrained import model
-from dashboard_video import analyze, open_video, render_preview, shared_range, snapshot
-from ingest import ROOT, image, read_json
+from dashboard_results import (ROOT, NAMES, case_data, evidence_index, evidence_rows,
+                               inside, inventory, realign, report_routes, segments)
+from dashboard_video import analyze, open_video, shared_range, snapshot
 
-BENCH = ROOT/"outputs/accident_benchmark"
-COMPARISON = "comparison_pretrained3_q90.json"
-NAMES = {"roadside":"固定监控", "dash_a":"车载 A", "dash_b":"车载 B"}
+component = components.declare_component("crashlens_workstation", path=str(ROOT / "dashboard_ui"))
+CAMERAS = tuple(NAMES)
 
 
 @st.cache_resource
 def engine():
+    from accident_pretrained import model
     return model(), threading.Lock()
 
 
@@ -27,221 +30,356 @@ def highest(series):
 
 
 def decisions(fixed, multi, thresholds):
-    return {mode: {**event, "threshold":thresholds[mode], "detected":event["score"] >= thresholds[mode]}
-            for mode,event in (("fixed",fixed),("multi",multi))}
+    return {mode: {**event, "threshold": thresholds[mode], "detected": event["score"] >= thresholds[mode]}
+            for mode, event in (("fixed", fixed), ("multi", multi))}
 
 
-def scorecards(result, baseline="单固定监控"):
-    for mode, column, title in zip(("fixed","multi"), st.columns(2), (baseline,"多视角")):
-        event = result[mode]
-        with column:
-            with st.container(border=True):
-                st.caption(title)
-                st.subheader("检出疑似事故" if event["detected"] else "未触发事故报警")
-                st.metric("最高异常分数", f"{event['score']:.3f}")
-                left = event.get("start_s", (event.get("window_start", 1)-1)/10)
-                st.caption(f"阈值 {event['threshold']:.3f} · {NAMES.get(event['camera'], event['camera'])} · "
-                           f"{left:.2f}–{event['time_s']:.2f} 秒")
+def encode(pic, width):
+    if pic is None:
+        return None
+    if pic.shape[1] > width:
+        pic = cv2.resize(pic, (width, max(1, round(pic.shape[0]*width/pic.shape[1]))),
+                         interpolation=cv2.INTER_AREA)
+    ok, value = cv2.imencode(".jpg", pic, [cv2.IMWRITE_JPEG_QUALITY, 84])
+    return "data:image/jpeg;base64,"+base64.b64encode(value).decode() if ok else None
 
 
-def timeline(series):
-    st.subheader("各视角异常分数")
-    table = pd.DataFrame([{"共同时间（秒）":row["time_s"], "异常分数":row["score"],
-                           "视角":NAMES.get(cam,cam)} for cam, rows in series.items() for row in rows])
-    st.line_chart(table, x="共同时间（秒）", y="异常分数", color="视角")
-    with st.expander("全部检测窗口"):
-        display = table.sort_values(["共同时间（秒）","视角"])
-        display["异常分数"] = display["异常分数"].round(4)
-        st.dataframe(display, hide_index=True)
+@st.cache_data(max_entries=100)
+def still(path, mtime, width):
+    try:
+        from ingest import image
+        return encode(image(path), width)
+    except (OSError, ValueError, cv2.error):
+        return None
 
 
-def download(result, filename):
-    st.download_button("导出分析 JSON", json.dumps(result, ensure_ascii=False, indent=2),
-                       file_name=filename, mime="application/json")
+@st.cache_data(max_entries=100)
+def video_still(video, exact_frame, width):
+    try:
+        return encode(snapshot(video, video.offset_s + (exact_frame-1)/video.fps), width)
+    except (ValueError, OSError, cv2.error):
+        return None
 
 
-def local_cases():
-    path = BENCH/COMPARISON
-    if not path.is_file():
-        path = ROOT/"benchmarks"/COMPARISON
-    benchmark = read_json(path) if path.is_file() else {"cases":[]}
-    available = []
-    for row in benchmark["cases"]:
-        directory = BENCH/row["case"]
-        frames = directory/"events.json"
-        if frames.is_file() and (directory/"pretrained.json").is_file():
-            mapping = read_json(frames)["frame_map"]
-            if mapping and all((ROOT/file).is_file() for f in mapping for file in f["paths"].values()):
-                available.append(row["case"])
-    return benchmark, available
+def disk_still(path, width):
+    if not path:
+        return None
+    try:
+        return still(str(path), path.stat().st_mtime_ns, width)
+    except OSError:
+        return None
 
 
-def case_view(benchmark, available):
-    cases = {row["case"]:row for row in benchmark["cases"]}
-    choices = sorted(available, key=lambda k: (k not in ("case07","case10"),k))
-    key = st.sidebar.selectbox("案例", choices)
-    row = cases[key]
-    directory = BENCH/key
-    st.caption(f"数据来源 · DeepAccident Mini / CARLA 仿真  |  场景 {key}")
-    result = decisions(row["fixed"],row["multi"],row["threshold"])
-    scorecards(result)
-    st.caption(f"官方碰撞参考 · {'登记碰撞' if row['collision'] else '无登记碰撞'}"
-               f"  |  两种模式采用同一事故检测模型。")
-
-    frames = read_json(directory/"events.json")["frame_map"]
-    preferred = result["multi"]["frame_id"]
-    st.subheader("同步取帧")
-    frame_id = st.slider("共同帧号", frames[0]["frame_id"], frames[-1]["frame_id"],
-                         value=preferred, key=f"preview-{key}")
-    mapped = next(frame for frame in frames if frame["frame_id"] == frame_id)
-    st.caption(f"片内 {mapped['time_s']:.2f} 秒 · 模型最高分窗口截止于第 {preferred} 帧")
-    for (cam, relative), col in zip(mapped["paths"].items(), st.columns(len(mapped["paths"]))):
-        with col:
-            st.markdown(f"**{NAMES[cam]}**")
-            pic = image(ROOT/relative)
-            st.image(pic, channels="BGR", width="stretch")
-    example = BENCH/f"pretrained3_q90_{key}_evidence_h264.mp4"
-    if example.is_file():
-        with st.expander("播放并排证据视频"):
-            st.video(str(example))
-
-    series = read_json(directory/"pretrained.json")["views"]
-    timeline(series)
-    facts = ROOT/"outputs"/key/"multi"/"facts.json"
-    report = ROOT/"outputs"/key/"multi"/"report.json"
-    facts_data = read_json(facts) if facts.is_file() else None
-    report_data = read_json(report) if report.is_file() else None
-    if facts_data:
-        with st.expander("已有的辅助观察和报告"):
-            st.caption("来自此前的专项感知分析。")
-            st.dataframe([{k:f.get(k) for k in ("fact_id","predicate","vehicle_id","value","time_s","status")}
-                          for f in facts_data["facts"]], hide_index=True)
-            if report_data:
-                st.json(report_data, expanded=False)
-    with st.expander("20 段案例的基准实测"):
-        labels = {"accuracy":"事故判别正确率", "recall":"事故召回率",
-                  "specificity":"无事故识别率", "localization_hits_0_5s":"定位在参考末帧 ±0.5 秒内"}
-        summary = benchmark["summary"]
-        st.dataframe([{"指标":label, **{mode:(f"{summary[mode][metric]:.1%}" if metric !=
-                      "localization_hits_0_5s" else
-                      f"{summary[mode][metric]}/{summary[mode]['localization_positive_total']}")
-                      for mode in ("fixed","multi")}} for metric,label in labels.items()],
-                     hide_index=True, column_config={"fixed":"单固定监控","multi":"多视角"})
-    download({"case":key, "footage":"CARLA simulation", "decision":result, "risk_windows":series,
-              "facts":facts_data,"report":report_data}, f"{key}_分析.json")
+def blank(case="未载入", frames=None, **parts):
+    return dict(case=case, frames=frames or [], root=ROOT, facts_dir=ROOT, report_refs=True,
+                provenance={}, matches={}, detection={}, sync_log={}, facts={}, report={}, **parts)
 
 
-def review_uploaded(run):
-    videos, series = run["videos"], run["scores"]
-    best = highest(series)
-    camera, scores = next(iter(series.items()))
-    first = {camera:scores}
-    thresholds = run["thresholds"]
-    result = decisions(highest(first),best,thresholds)
-    st.caption(f"最近一次完成的导入 · {run['source']}  |  实际计算耗时 {run['elapsed']:.1f} 秒")
-    if len(videos) > 1:
-        scorecards(result, baseline="基准单视角")
-    else:
-        st.metric("单视角结果", "检出疑似事故" if result["fixed"]["detected"] else "未触发事故报警")
-        st.caption(f"最高分 {result['fixed']['score']:.3f} · 阈值 {thresholds['fixed']:.3f}")
-    st.caption("导入结果使用本地检测模型及所设阈值。异常分数用于筛选复核片段。")
-    st.subheader("同步取帧")
-    at = st.slider("共同时间（秒）", min_value=run["start"], max_value=run["stop"],
-                   value=min(run["stop"],max(run["start"],best["time_s"])), step=.05,
-                   key=f"upload-preview-{run['temp'].name}")
-    for (_, video), col in zip(videos.items(), st.columns(len(videos))):
-        with col:
-            st.text(video.label)
-            st.caption(f"帧 {video.frame_at(at)+1} · {video.fps:.2f} FPS · 偏移 {video.offset_s:+.2f} 秒")
+def upload_panel():
+    with st.popover("导入录像"):
+        primary = st.file_uploader("基准视角", type=["mp4","mov","avi","mkv","webm"], key="primary")
+        add = st.file_uploader("补充视角（最多两路）", type=["mp4","mov","avi","mkv","webm"],
+                               accept_multiple_files=True, key="others")
+        if not primary:
+            return
+        clips = [primary] + add[:2]
+        cols = st.columns(3)
+        offsets = [0.] + [cols[i].number_input(f"{NAMES[CAMERAS[i]]}偏移（s）", value=0., step=.1,
+                            min_value=-3600., max_value=3600., key=f"offset-{i}-{f.file_id}") for i, f in enumerate(clips[1:], 1)]
+        source = cols[0].selectbox("素材来源", ("未核实", "仿真录像", "真实录像"))
+        if st.button("载入录像", key="stage"):
+            temp = tempfile.TemporaryDirectory(prefix="crashlens-")
             try:
-                st.image(snapshot(video,at), channels="BGR", width="stretch")
-            except ValueError as exc:
-                st.warning(str(exc))
-    if "preview" not in run and st.button("生成同步回放"):
-        target = Path(run["temp"].name)/"evidence-preview.mp4"
-        try:
-            with st.spinner("正在生成各路同期画面"):
-                render_preview(videos, max(run["start"],best["start_s"]-.5),
-                               min(run["stop"],best["time_s"]+1),target)
-            run["preview"] = target
-        except (ValueError, OSError, RuntimeError) as exc:
-            st.warning(f"回放生成失败。{exc}")
-    if "preview" in run:
-        st.subheader("同步回放")
-        st.video(str(run["preview"]))
-    with st.expander("原视频独立播放"):
-        for video in videos.values():
-            st.caption(video.label)
-            st.video(str(video.path))
-    timeline(series)
-    download({"footage":run["source"], "decision":result if len(videos)>1 else {"fixed":result["fixed"]},
-              "sources":[{"label":v.label,"fps":v.fps,"frames":v.count,"offset_s":v.offset_s}
-                         for v in videos.values()],
-              "interval_s":[run["start"],run["stop"]], "elapsed_s":run["elapsed"],
-              "risk_windows":series}, "导入视频_分析.json")
+                vids = {}
+                for i, (f, offset) in enumerate(zip(clips, offsets)):
+                    path = Path(temp.name) / f"camera-{i}{Path(f.name).suffix.lower()}"
+                    path.write_bytes(f.getbuffer())
+                    vids[CAMERAS[i]] = open_video(path, f.name, offset)
+                st.session_state.upload = dict(temp=temp, videos=vids, source=source, detection={})
+                st.session_state.workspace = "upload"
+                st.rerun()
+            except (OSError, ValueError, cv2.error) as exc:
+                temp.cleanup()
+                st.error(str(exc))
 
 
-def upload_view():
-    st.caption("第一路用于单视角基线。选择同一事件的视频后，可为各路填写时间偏移。")
-    first = st.file_uploader("基准视角视频", type=["mp4","mov","avi","mkv","webm"], key="primary")
-    others = st.file_uploader("其他视角视频", type=["mp4","mov","avi","mkv","webm"],
-                              accept_multiple_files=True, key="other")
-    source = st.selectbox("录像来源", ("来源未核实","真实录像","仿真录像"))
-    slots = [first, *others] if first else []
-    offsets = []
-    if slots:
-        with st.expander("对齐和检测设置", expanded=True):
-            st.caption("共同时间 = 视频本地时间 + 偏移。其他视角晚 1.2 秒开始录制时，填写 +1.2。")
-            offsets = [0.] + [st.number_input(f"{i+1}. {f.name} 时间偏移（秒）",
-                       value=0., step=.1, key=f"offset-{i}-{f.file_id}") for i,f in enumerate(others,1)]
-            columns = st.columns(2)
-            start_requested = columns[0].number_input("分析起点（共同秒）", value=0., step=.1)
-            end_requested = columns[1].number_input("分析终点（0 表示共同片段结束）", value=0., step=.1,
-                                                   help="长录像可填写明确的起止时间，以减少 CPU 计算。")
-            thresholds = {"fixed":columns[0].number_input("单监控阈值",0.,1.,.82,.01),
-                          "multi":columns[1].number_input("多视角阈值",0.,1.,.92,.01)}
-            st.caption("初始阈值参考仿真案例。真实录像需要单独验证阈值表现。")
-        if st.button("开始分析", type="primary"):
-            staging = tempfile.TemporaryDirectory(prefix="accident-dashboard-")
-            with st.status("读取视频", expanded=True) as status:
-                try:
-                    videos = {}
-                    for i, (upload,offset) in enumerate(zip(slots,offsets)):
-                        path = Path(staging.name)/f"view_{i}{Path(upload.name).suffix.lower()}"
-                        path.write_bytes(upload.getbuffer())
-                        camera = ("roadside","dash_a","dash_b")[i] if i<3 else f"视角 {i+1}"
-                        videos[camera] = open_video(path, upload.name, offset)
-                    lo, hi = shared_range(videos)
-                    start = max(lo,start_requested)
-                    stop = min(hi,end_requested) if end_requested else hi
-                    if stop-start < 1.5:
-                        raise ValueError("共同时间段不足 1.5 秒，请检查偏移或扩大分析区间。")
+def from_upload(run):
+    if not run:
+        return blank()
+    videos = run["videos"]
+    lo = min(v.offset_s for v in videos.values())
+    hi = max(v.last_s for v in videos.values())
+    # Preview samples at the fastest source rate (capped at 60); on every
+    # sample retain the source number, not just a fractional seek position.
+    fps = min(60., max(v.fps for v in videos.values()))
+    count = max(1, math.ceil((hi-lo)*fps)+1) if math.isfinite(hi-lo) else 24001
+    result = blank("本地导入", footage=run["source"],
+                   fps=fps, videos=videos)
+    # Prevent a long recording or mistaken offset from exhausting memory.
+    if not math.isfinite(hi-lo) or count > 24000:
+        result["note"] = "预览超出 24,000 帧；请先截取复核片段。"
+    else:
+        for i in range(count):
+            now = min(hi, lo+i/fps)
+            tracks = {cam: dict(source_frame_id=v.frame_at(now)+1)
+                      for cam, v in videos.items() if v.offset_s-1e-7 <= now <= v.last_s+1e-7}
+            result["frames"].append(dict(frame_id=i+1, time_s=now, tracks=tracks))
+    result["sync_log"] = {"views": {cam: dict(offset_s=v.offset_s, status="reference" if i==0 else "manual")
+                                    for i, (cam, v) in enumerate(videos.items())}}
+    result["detection"] = run["detection"]
+    result["provenance"] = {"detection": "本地分析"} if run["detection"] else {}
+    return result
+
+
+def analyze_panel(run):
+    if not run:
+        return
+    with st.expander("复核  /  重新计算本地录像"):
+        if run["detection"]:
+            st.caption(f"检测完成 · {run['detection']['elapsed_s']:.2f} 秒 · 结果见证据标签")
+        vids = run["videos"]
+        lo, hi = shared_range(vids)
+        if hi-lo < 1.5:
+            st.caption("共同区间不足 1.5 秒；可以逐路浏览，不能运行共同窗口检测。")
+            return
+        c = st.columns(4)
+        start = c[0].number_input("起点（共同秒）", value=lo, min_value=lo, max_value=hi)
+        stop = c[1].number_input("终点（共同秒）", value=hi, min_value=lo, max_value=hi)
+        limits = {"fixed":c[2].number_input("单视角阈值",0.,1.,.82,.01),
+                  "multi":c[3].number_input("多视角阈值",0.,1.,.92,.01)}
+        if st.button("计算", key="analyze"):
+            try:
+                with st.spinner("本地计算中"):
                     compiled, lock = engine()
                     with lock:
-                        scores, elapsed = analyze(compiled,videos,start,stop,
-                                                  lambda text: status.update(label=text))
-                    st.session_state["upload_run"] = dict(temp=staging, videos=videos, source=source,
-                         scores=scores, elapsed=elapsed, start=start,stop=stop,thresholds=thresholds)
-                    status.update(label="检测完成", state="complete", expanded=False)
-                except (ValueError, OSError, RuntimeError, cv2.error) as exc:
-                    staging.cleanup()
-                    status.update(label="分析失败", state="error")
-                    st.error(str(exc))
-    if "upload_run" in st.session_state:
-        review_uploaded(st.session_state["upload_run"])
+                        series, elapsed = analyze(compiled, vids, start, stop)
+                prepared = {cam: [dict(x, end_s=x["time_s"], source_end_frame_id=x["frame_id"],
+                                source_start_frame_id=vids[cam].frame_at(x["start_s"])+1) for x in rows]
+                            for cam, rows in series.items()}
+                try:
+                    from accident_fusion import fuse_risks
+                except ModuleNotFoundError as exc:
+                    if exc.name != "accident_fusion":
+                        raise
+                    modes = {}
+                    for mode, subset in (("fixed", {"roadside":prepared["roadside"]}), ("multi", prepared)):
+                        if mode == "multi" and len(vids) < 2:
+                            continue
+                        best = highest(subset)
+                        modes[mode] = dict(status="ok", score=best["score"], threshold=limits[mode],
+                                           detected=best["score"] >= limits[mode], candidate=best)
+                    result = {"modes":modes, "algorithm":"mvp_max_window"}
+                else:
+                    result = fuse_risks(prepared, "roadside", limits)
+                run["detection"] = dict(result, interval_s=[start, stop], elapsed_s=elapsed,
+                                        risk_windows=series)
+                # The component is emitted before this expander on a Streamlit run.
+                st.rerun()
+            except (ImportError, ValueError, OSError, RuntimeError, cv2.error) as exc:
+                st.error(f"未能计算：{exc}。原始录像仍可复核。")
 
 
-st.set_page_config(page_title="多视角事故检测", layout="wide")
-st.title("多视角事故检测")
-benchmark, available = local_cases()
-pages = ("选择现有案例","导入本地视频") if available else ("导入本地视频",)
-page = st.sidebar.radio("视频来源", pages)
-with st.sidebar.expander("数据来源"):
-    st.write("内置案例来自 CARLA 仿真；本地导入支持真实录像。")
-    st.markdown("[DeepAccident 仿真数据](https://deepaccident.github.io/) · "
-                "[TUMTraf-Accid3nD 真实路侧数据](https://accident-dataset.github.io/) · "
-                "[DoTA 真实行车记录仪数据](https://github.com/MoonBlvd/Detection-of-Traffic-Anomaly)")
-if page == "选择现有案例":
-    case_view(benchmark, available)
-else:
-    upload_view()
+def camera_list(data):
+    cams = {cam for f in data["frames"] for cam in f["tracks"]}
+    cams.update(data["sync_log"].get("views", {}))
+    return sorted(cams, key=lambda c: (CAMERAS.index(c) if c in CAMERAS else 9, c))
+
+
+def workspace_payload(data, state):
+    frames = data["frames"]
+    seq = state.get("seq", 0)
+    i = max(0, min(len(frames)-1, state.get("index", 0)))
+    f = frames[i] if frames else {}
+    cameras = camera_list(data)
+    camera = state.get("camera") or (cameras[0] if cameras else None)
+    active = state.get("evidence")
+    rows = evidence_rows(data)
+    selected = next((e for e in rows if e["id"] == active), None)
+    offsets = data["sync_log"].get("views", {})
+    legacy = data["provenance"].get("frame_map") in ("旧版专项输出", "MVP")
+    panels = {}
+    independent = state.get("independent", False)
+    tracks = frames_for_cameras(frames) if independent else {}
+    for cam in cameras:
+        step = tracks.get(cam, [])
+        at = state.get("local", {}).get(cam, 0)
+        view = frames[step[min(max(0, at), len(step)-1)]] if independent and step else f
+        spot = view.get("tracks", {}).get(cam, {})
+        source = spot.get("source_frame_id")
+        width = 1280 if camera == cam else 480
+        annotated = False
+        if cam in data.get("videos", {}) and source is not None:
+            img = video_still(data["videos"][cam], source, width)
+        else:
+            path = inside(data["root"], spot.get("path"))
+            if selected and selected.get("camera") == cam and not independent and (
+                selected.get("source_id") == source and source is not None
+                or selected.get("global_frame") == f.get("frame_id") and selected.get("source_id") is None
+                or state.get("unmapped")
+            ):
+                if not path or state.get("unmapped"):
+                    path = inside(data["root"], selected.get("source"))
+                    if not path:
+                        path = inside(data["facts_dir"], selected.get("annotated"))
+                        annotated = bool(path)
+                if selected.get("source_id") is not None or state.get("unmapped"):
+                    source = selected.get("source_id")
+            img = disk_still(path, width)
+        sync = offsets.get(cam, {})
+        local_time = spot.get("local_time_s")
+        if local_time is None and cam in data.get("videos", {}) and source is not None:
+            local_time = (source-1)/data["videos"][cam].fps
+        if local_time is None and spot and legacy:
+            local_time = view.get("time_s")
+        panels[cam] = dict(image=img, source=source, time=local_time,
+                           offset=sync.get("offset_s") if not legacy else 0,
+                           sync=sync.get("status") if not legacy else "MVP",
+                           count=len(step), index=at, annotated=annotated,
+                           missing=not bool(spot), reason=sync.get("reason"))
+    identification = defaultdict(list)
+    for match in data["matches"].get("matches", []):
+        for member in match.get("members", []):
+            identification[match.get("global_id", "")].append(
+                f"{NAMES.get(member.get('camera'), member.get('camera'))}:L{member.get('local_id')}")
+    report = data["report"]
+    return dict(case=data["case"], footage=data.get("footage", "CARLA 仿真" if data["case"].startswith("case") else ""),
+                frames=len(frames), times=[x["time_s"] for x in frames], tick=i, frame=f.get("frame_id"),
+                time=f.get("time_s"), seq=seq, camera=camera, active=active, panels=panels,
+                cameras=cameras, names=NAMES, coverage=segments(frames, cameras), rows=rows,
+                facts=data["facts"].get("facts", []), report=report, reportRefs=data["report_refs"],
+                matches=dict(identification), unmatched=data["matches"].get("unmatched", []),
+                modes=data["detection"].get("modes", {}), provenance=data["provenance"],
+                independent=independent, unmapped=state.get("unmapped", False),
+                note=data.get("note"), fps=data.get("fps", data.get("frame_map", {}).get("fps", 10)))
+
+
+def frames_for_cameras(frames):
+    track = defaultdict(list)
+    for i, f in enumerate(frames):
+        for cam in f["tracks"]:
+            track[cam].append(i)
+    return track
+
+
+def apply_action(data, state, act):
+    frames = data["frames"]
+    action = act.get("action")
+    cameras = camera_list(data)
+    if action == "camera" and act.get("camera") in cameras:
+        state["camera"] = act["camera"]
+        state["evidence"] = None
+        state["unmapped"] = False
+    elif action == "mode":
+        state["independent"] = bool(act.get("value"))
+        if state["independent"]:
+            state["local"] = {}
+            state["evidence"] = None
+            state["unmapped"] = False
+    elif action == "seek" and isinstance(act.get("index"), int):
+        if state.get("independent") and act.get("camera") in cameras:
+            state.setdefault("local", {})[act["camera"]] = max(0, act["index"])
+        else:
+            state["index"] = max(0, min(act["index"], len(frames)-1))
+        state["evidence"] = None
+        state["unmapped"] = False
+    elif action == "evidence":
+        row = next((e for e in evidence_rows(data) if e["id"] == act.get("id")), None)
+        if row:
+            state.update(camera=row["camera"], evidence=row["id"], independent=False)
+            idx = evidence_index(frames, row)
+            state["unmapped"] = idx is None
+            if idx is not None:
+                state["index"] = idx
+    state["seq"] = act["seq"]
+
+
+def app():
+    st.set_page_config(page_title="CrashLens / 事故复核台", layout="wide")
+    st.markdown("""<style>
+    :root {color-scheme:dark;--workstation-ui:"Microsoft YaHei","微软雅黑","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif}
+    .stApp {background:#191c1d;color:#dce0de}
+    .stApp,.stApp :is(button,input,select,textarea,label,p),[data-baseweb="select"],[data-baseweb="menu"] {
+      font-family:var(--workstation-ui)
+    }
+    [data-testid="stMainBlockContainer"] {padding:10px 12px;max-width:none}
+    [data-testid="stHeader"] {display:none}
+    .st-key-workspace_tools [data-testid="stVerticalBlock"] {gap:6px}
+    .st-key-workspace_tools [data-baseweb="select"]>div {min-height:30px;background:#282e2e;color:#d9dfdd;border:1px solid #404b48;border-radius:0;font-size:12px}
+    .st-key-workspace_tools button {min-height:30px;padding:2px 10px;border-radius:0;border:1px solid #404b48;background:#282e2e;color:#d9dfdd;font-size:12px}
+    .st-key-workspace_tools button:hover {color:#9bddd2;border-color:#67928c}
+    iframe {display:block;width:100%;border:0}
+    [data-testid="stVerticalBlock"] {gap:8px}
+    </style>""", unsafe_allow_html=True)
+    all_cases = inventory()
+    case_default = ("case", all_cases[0]) if all_cases else ("upload", None)
+    st.session_state.setdefault("workspace", case_default[0])
+    st.session_state.setdefault("selected_case", case_default[1])
+    run = st.session_state.get("upload")
+    with st.container(key="workspace_tools"):
+        top = st.columns([1.5, 1, 1.1, 1.1, 3.8, 1.1], gap="small")
+    with top[2]:
+        upload_panel()
+    label = top[0].selectbox("案例源", ["本地导入"] + all_cases,
+                index=(1+all_cases.index(st.session_state.selected_case)
+                       if st.session_state.workspace == "case" and st.session_state.selected_case in all_cases else 0),
+                label_visibility="collapsed", key=f"input-{run['temp'].name if run else 'base'}")
+    mode = top[1].selectbox("输出", ["multi","fixed"], format_func={"multi":"多视角","fixed":"固定视角"}.get,
+                            label_visibility="collapsed")
+    route = None
+    if label == "本地导入":
+        data = from_upload(run)
+    else:
+        routes = report_routes(label, mode)
+        if routes:
+            route = top[4].selectbox("报告路线", [None, *routes],
+                    format_func={None:"报告 · 默认", "offline":"报告 · 离线",
+                                 "qwen_then_deepseek":"报告 · Qwen → DeepSeek",
+                                 "deepseek_vision":"报告 · DeepSeek Vision"}.get,
+                    label_visibility="collapsed", key=f"route-{label}-{mode}")
+        data = case_data(label, mode=mode, route=route)
+    key = f"{label}/{mode}/{route or 'default'}" + (run["temp"].name if label == "本地导入" and run else "")
+    manual = st.session_state.setdefault("case_offsets", {})
+    if label != "本地导入" and camera_list(data):
+        with top[3].popover("校正偏移"):
+            columns = st.columns(len(camera_list(data)))
+            cams = {}
+            old_views = data["sync_log"].get("views", {})
+            for col, cam in zip(columns, camera_list(data)):
+                old = old_views.get(cam, {}).get("offset_s")
+                if cam == "roadside":
+                    col.caption("路侧 · 基准")
+                    continue
+                edit = col.checkbox(f"校正 {NAMES.get(cam, cam)}", key=f"edit-{key}-{cam}")
+                if edit:
+                    cams[cam] = col.number_input(f"{NAMES.get(cam, cam)} 偏移（s）", -3600.,3600.,
+                        float(old or 0.), .1, key=f"local-{key}-{cam}")
+            if st.button("应用偏移", key=f"apply-{key}"):
+                manual[key] = cams
+            if key in manual and st.button("恢复原时间表", key=f"reset-{key}"):
+                del manual[key]
+        try:
+            data = realign(data, manual.get(key))
+        except ValueError as exc:
+            st.warning(str(exc))
+        if data.get("note") and manual.get(key):
+            key += "/adjusted/" + repr(sorted(manual[key].items()))
+    state = st.session_state.setdefault("review_states", {}).setdefault(key, {})
+    preview = workspace_payload(data, state)
+    result = component(payload=preview, key="review-"+key, default=None)
+    if isinstance(result, dict) and isinstance(result.get("seq"), (float,int)) and result["seq"] > state.get("seq",0):
+        apply_action(data, state, result)
+        st.rerun()
+    export = {k: data[k] for k in ("case","provenance","detection","facts","report","matches","sync_log")}
+    export["selection"] = {
+        "camera":preview["camera"], "time_s":preview["time"], "frame_id":preview["frame"],
+        "source_frame_id":preview["panels"].get(preview["camera"], {}).get("source"),
+        "evidence_id":preview["active"], "independent":preview["independent"],
+        "unmapped":preview["unmapped"],
+    }
+    top[5].download_button("导出 JSON", json.dumps(export,ensure_ascii=False,indent=2,allow_nan=False),
+                           file_name=f"{data['case']}_review.json", mime="application/json")
+    if label == "本地导入":
+        analyze_panel(run)
+
+
+app()

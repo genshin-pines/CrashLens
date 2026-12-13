@@ -9,7 +9,6 @@ import cv2
 import imageio_ffmpeg
 import numpy as np
 
-from accident_pretrained import preprocess, risk_score
 
 FPS = 10
 WINDOW = 16
@@ -63,6 +62,8 @@ def snapshot(video, shared_time):
 
 
 def analyze(compiled, videos, start, stop, progress=lambda message: None):
+    from accident_pretrained import preprocess, risk_score
+
     begin = perf_counter()
     count = math.floor((stop-start)*FPS + 1e-6)+1
     if count < WINDOW:
