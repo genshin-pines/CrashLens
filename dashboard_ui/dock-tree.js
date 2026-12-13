@@ -31,22 +31,43 @@ const DockTree=(()=>{
     const to=group(tree,target);
     if(!was || !to || source===target) return tree;
     const cleaned=without(tree,source);
-    return mapGroup(cleaned,target,n=>{
+    return deposit(cleaned,leaf([source]),target,side);
+  }
+  function deposit(tree,incoming,target,side){
+    if(!incoming) return tree;
+    if(!tree) return incoming;
+    if(!group(tree,target)) target=ids(tree)[0];
+    return mapGroup(tree,target,n=>{
       if(side==="center" || side==="before" || side==="after"){
         const tabs=n.tabs.slice();
         const idx=side==="center"?tabs.length:tabs.indexOf(target)+(side==="after"?1:0);
-        tabs.splice(idx,0,source);
-        return leaf(tabs,source);
+        const added=ids(incoming);
+        tabs.splice(idx,0,...added);
+        return leaf(tabs,incoming.active || added[0]);
       }
       const axis=side==="left" || side==="right"?"x":"y";
       const first=side==="left" || side==="top";
-      const fresh=leaf([source]);
-      return split(axis,first?.42:.58,first?fresh:n,first?n:fresh);
+      return split(axis,first?.42:.58,first?incoming:n,first?n:incoming);
     });
+  }
+  const boardTree=(pages,id,tree)=>pages.map(p=>p.id===id?{...p,tree}:p);
+  function transfer(pages,origin,destination,source,target,side="center"){
+    const from=pages.find(p=>p.id===origin),to=pages.find(p=>p.id===destination);
+    if(!from || !to || !group(from.tree,source)) return pages;
+    if(origin===destination) return boardTree(pages,origin,insert(from.tree,source,target,side));
+    const shortened=without(from.tree,source);
+    return boardTree(boardTree(pages,origin,shortened),destination,deposit(to.tree,leaf([source]),target,side))
+      .filter(p=>p.id!==origin || shortened || p.id==="review");
+  }
+  function mergePage(pages,origin,destination,target,side){
+    const from=pages.find(p=>p.id===origin),to=pages.find(p=>p.id===destination);
+    if(!from || !to || origin===destination) return pages;
+    return boardTree(boardTree(pages,origin,null),destination,deposit(to.tree,from.tree,target,side))
+      .filter(p=>p.id!==origin || p.id==="review");
   }
   const at=(tree,path)=>[...path].reduce((n,key)=>n?.[key],tree);
   const ratioAt=(tree,path,ratio)=>!path?{...tree,ratio}:
     {...tree,[path[0]]:ratioAt(tree[path[0]],path.slice(1),ratio)};
-  return {leaf,split,ids,group,activate,sanitize,insert,at,ratioAt};
+  return {leaf,split,ids,group,activate,sanitize,insert,at,ratioAt,without,deposit,boardTree,transfer,mergePage};
 })();
 if(typeof module!=="undefined") module.exports=DockTree;

@@ -2,7 +2,7 @@
 // Streamlit v1 zero-build bridge. Only the embedding window may change the UI.
 const root = document.getElementById("root");
 let model, playing = false, timer = 0, pending = false, queued = null;
-let expandedVehicle = "";
+let expandedVehicle = "", sentAction = null;
 const send = (type, rest = {}) => parent.postMessage({isStreamlitMessage:true,type,...rest}, "*");
 const safe = x => String(x ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const seconds = (n, digits=2) => Number.isFinite(n) ? n.toFixed(digits) : "—";
@@ -18,6 +18,7 @@ const cmd = (action, value={}, stop=true) => {
   if (!model) return;
   if (pending) { if (stop) queued = [action,value,stop]; return; }
   pending = true;
+  sentAction=action;
   send("streamlit:setComponentValue",{dataType:"json",value:{action,...value,seq:model.seq+1}});
 };
 const progress = i => i / Math.max(1, model.frames-1) * 100;
@@ -108,7 +109,7 @@ function sourcesPanel(){
     ${cams.length?`<div class="source-meta mono">${cams.length} CH<br>${seconds(model.fps,1)} FPS</div>`:""}</aside>`;
 }
 function playbackPanel(){
-  const cams=model.cameras,big=model.camera,selected=model.rows.find(e=>e.id===model.active);
+  const cams=model.cameras,big=model.camera;
   return `<div class="dock-playback" data-scroll="utility:时间轴">
     <div class="transport">
       <button data-step="-10" title="后退十帧" aria-label="后退十帧" ${model.frames?"":"disabled"}>≪</button>
@@ -117,7 +118,6 @@ function playbackPanel(){
       <button data-step="1" title="下一帧 (→)" aria-label="下一帧" ${model.frames?"":"disabled"}>›</button>
       <button data-step="10" title="前进十帧" aria-label="前进十帧" ${model.frames?"":"disabled"}>≫</button>
       <time>${tc(model.independent?model.panels[big]?.time:model.time)}</time><span class="mono dim">${model.independent?src(model.panels[big]?.source):model.frame==null?"":"#"+model.frame}</span>
-      <span class="push"></span><span class="${selected?.kind==="alarm"?"alarm":"dim"}">${selected?safe(selected.id)+(model.unmapped?" · 无对应源帧":""):""}</span>
     </div>
     <div class="timeline">${model.independent?'<p class="note" style="grid-column:1/-1">使用各画面下方滑轨定位本地帧。</p>':`
       <div class="track-labels"><div>共同时间</div>${cams.map(c=>`<div>${safe(name(c))}</div>`).join("")}<div>候选窗口</div></div>
@@ -132,16 +132,34 @@ function playbackPanel(){
     </div>
   </div>`;
 }
+function infoPanel(){
+  const selected=model.rows.find(e=>e.id===model.active);
+  const perspective=model.panels[model.camera] || {};
+  const row=(key,value)=>`<dt>${key}</dt><dd>${value}</dd>`;
+  return `<dl class="dock-info" data-scroll="utility:定位信息">
+    ${row("镜头",safe(name(model.camera)))}
+    ${row("共同时间",`<time>${tc(model.time)}</time>`)}
+    ${row("源帧",`<span class="mono">${src(perspective.source)}</span>`)}
+    ${row("证据",selected?`<span class="${selected.kind==="alarm"?"alarm":"dim"}">${safe(selected.id)}${model.unmapped?" · 无对应源帧":""}</span>`:"—")}
+    ${row("来源",safe(model.provenance.detection || model.footage || "—"))}</dl>`;
+}
+function pageBar(){
+  return `<nav class="workspace-bar" aria-label="工作区页签"><div class="workspace-tabs" role="tablist" aria-label="工作区">
+    ${pageSet().map(p=>`<button type="button" role="tab" class="workspace-tab ${p.id===pageID()?"on":""}" aria-selected="${p.id===pageID()}"
+      data-page="${safe(p.id)}" data-drag-kind="board" data-drag-id="${safe(p.id)}" title="拖动换序 · 双击重命名">${safe(pageLabel(p))}</button>`).join("")}</div>
+    <button class="workspace-add" type="button" data-new-page aria-label="新建工作区" title="点击新建；也可以把面板拖到这里">＋</button>
+    <button class="workspace-spacer" type="button" data-new-page aria-label="把面板拖到这里创建工作区" tabindex="-1"><span>新建工作区</span></button>
+    ${pageID()!=="review"?'<button type="button" class="workspace-close" data-close-page aria-label="关闭当前工作区并移回面板" title="关闭并把面板移回复核台">×</button>':""}</nav>`;
+}
 function render(){
   const scroll=new Map(Array.from(root.querySelectorAll("[data-scroll]")).map(e=>[e.dataset.scroll,e.scrollTop]));
   const active = document.activeElement;
-  const focused = active?.dataset.eid || active?.dataset.panel || active?.dataset.camera || null;
+  const focused = active?.dataset.eid || active?.dataset.panel || active?.dataset.camera || active?.dataset.page || null;
   const cams=model.cameras;
-  const big=model.camera;
-
   root.innerHTML=`<div class="shell">
     <header class="header"><span class="logo">CrashLens</span><span class="sep"></span><span>事故复核台</span><span class="push"></span>
       <span class="mono">${safe(model.case)}</span><span class="tag">${safe(model.footage)}</span></header>
+    ${pageBar()}
     <nav class="tools" data-drop-group="mode">
       ${ordered(layout.mode,Object.keys(MODE_NAMES)).map(t=>`<button class="${(t==="independent")===model.independent?"on":""}" data-mode="${t}" data-drag-kind="mode" data-drag-id="${t}" title="拖动调整顺序">${MODE_NAMES[t]}</button>`).join("")}
       <span class="push"></span><button class="reset-layout" data-reset-layout title="恢复默认窗口尺寸和标签顺序" aria-label="重置布局">↺</button>
@@ -155,7 +173,7 @@ function render(){
     </div>`;
   applyLayout();
   for(const e of root.querySelectorAll("[data-scroll]")) e.scrollTop=scroll.get(e.dataset.scroll)||0;
-  if (focused) Array.from(root.querySelectorAll("button")).find(b=>b.dataset.eid===focused || b.dataset.panel===focused || b.dataset.camera===focused)?.focus({preventScroll:true});
+  if (focused) Array.from(root.querySelectorAll("button")).find(b=>b.dataset.eid===focused || b.dataset.panel===focused || b.dataset.camera===focused || b.dataset.page===focused)?.focus({preventScroll:true});
   resize();
 }
 let lastHeight=0;
@@ -166,10 +184,13 @@ function resize(){
 document.addEventListener("click", e=>{
   const b=e.target.closest("button");
   if (b) {
+    if(b.dataset.page){switchPage(b.dataset.page);return;}
+    if("newPage" in b.dataset){newPage();return;}
+    if("closePage" in b.dataset){closePage();return;}
     if ("resetLayout" in b.dataset) {resetLayout();return;}
     if (b.dataset.panel) {selectPanel(b.dataset.panel);return;}
     if (b.dataset.vehicle) {expandedVehicle=b.dataset.vehicle;render();return;}
-    if (b.dataset.camera) {cmd("camera",{camera:b.dataset.camera});return;}
+    if (b.dataset.camera) {revealPanel(camID(b.dataset.camera));cmd("camera",{camera:b.dataset.camera});return;}
     if (b.dataset.mode) {cmd("mode",{value:b.dataset.mode==="independent"});return;}
     if (b.dataset.eid) {cmd("evidence",{id:b.dataset.eid});return;}
     if (b.dataset.step) {step(Number(b.dataset.step));return;}
@@ -191,9 +212,14 @@ window.addEventListener("message", e=>{
   if (e.source!==parent || e.data?.type!=="streamlit:render" || !e.data.args?.payload) return;
   const next=e.data.args.payload;
   if(pending && model && next.seq===model.seq) return;
-  const pick=next.camera && (!model || next.camera!==model.camera || next.active && next.active!==model.active);
-  model=next;pending=false;
-  if(pick && layout.tree) layout.tree=DockTree.activate(currentTree(),"camera:"+next.camera);
+  const chosen=sentAction;
+  const pick=next.camera && (!model || next.camera!==model.camera || chosen==="evidence");
+  model=next;pending=false;sentAction=null;
+  if(pick && chosen==="evidence") revealPanel(camID(next.camera),false);
+  else if(pick && chosen==="camera"){
+    const panel=camID(next.camera);
+    if(DockTree.group(currentTree(),panel)) updateTree(DockTree.activate(currentTree(),panel));
+  }
   if (gesture?.engaged) {deferred=true;return;}
   render();
   if(animationPanel){animateView(animationPanel);animationPanel=null;}
@@ -206,7 +232,7 @@ window.addEventListener("message", e=>{
 const LAYOUT_KEY="crashlens.docking.v1";
 const MODE_NAMES={sync:"同步回放",independent:"逐路对齐"};
 const INSPECT_NAMES=["证据","事实","车辆","报告"];
-const defaults=()=>({sources:null,inspector:null,primary:.677,top:.5,height:null,tree:null,cameras:[],mode:[],inspect:[]});
+const defaults=()=>({sources:null,inspector:null,primary:.677,top:.5,height:null,tree:null,pages:null,page:"review",cameras:[],mode:[],inspect:[]});
 const limits={height:[320,900]};
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const narrow=matchMedia("(max-width:620px)");
@@ -218,6 +244,8 @@ try {
   for(const k of ["sources","inspector","primary","top"]) if(Number.isFinite(saved?.[k])) layout[k]=clamp(saved[k],.08,.85);
   for(const k of ["cameras","mode","inspect"]) if(Array.isArray(saved?.[k])) layout[k]=saved[k].filter(x=>typeof x==="string").slice(0,10);
   if(saved?.tree && typeof saved.tree==="object") layout.tree=saved.tree;
+  if(Array.isArray(saved?.pages)) layout.pages=saved.pages.slice(0,24);
+  if(typeof saved?.page==="string") layout.page=saved.page;
 } catch { /* Embedding policy may disable local storage. */ }
 function storeLayout(){try{localStorage.setItem(LAYOUT_KEY,JSON.stringify(layout));}catch{}}
 function ordered(overrides, base){return [...new Set([...overrides,...base])].filter(x=>base.includes(x));}
@@ -226,8 +254,8 @@ const viewID=t=>"inspect:"+t;
 const kindOf=id=>id.slice(0,id.indexOf(":"));
 const valueOf=id=>id.slice(id.indexOf(":")+1);
 const panelName=id=>kindOf(id)==="camera"?name(valueOf(id)):valueOf(id);
-function currentTree(){
-  const {leaf,split,sanitize,ids}=DockTree;
+function presetTree(){
+  const {leaf,split}=DockTree;
   const primary=model.camera;
   const cameras=ordered(layout.cameras,model.cameras);
   const small=cameras.filter(c=>c!==primary).map(c=>leaf([camID(c)]));
@@ -237,15 +265,75 @@ function currentTree(){
   const source="utility:素材";
   const desktopTop=split("x",layout.sources||.092,leaf([source]),split("x",1-(layout.inspector||.18),cameraGrid,inspect));
   const mobileTop=split("y",.65,cameraGrid,leaf([source,...inspect.tabs],inspect.active));
-  const preset=split("y",.74,narrow.matches?mobileTop:desktopTop,leaf(["utility:时间轴"]));
-  if(!layout.tree) return preset;
-  const available=ids(preset);
-  let cleaned=sanitize(layout.tree,available);
-  const missing=available.filter(id=>!ids(cleaned).includes(id));
-  if(missing.length) cleaned=split("x",.65,cleaned,leaf(missing));
-  return cleaned||preset;
+  const timeline=leaf(["utility:时间轴"]);
+  const info=leaf(["utility:定位信息"]);
+  const bottom=narrow.matches?leaf([...timeline.tabs,...info.tabs]):split("x",.78,timeline,info);
+  return split("y",.72,narrow.matches?mobileTop:desktopTop,bottom);
+}
+function pageSet(){
+  const {leaf,sanitize,ids,deposit}=DockTree;
+  const preset=presetTree(), available=ids(preset), seen=new Set();
+  const stored=layout.pages || [{id:"review",name:"复核台",auto:false,tree:layout.tree||preset}];
+  const unique=new Set();
+  let pages=stored.filter(p=>{
+    if(typeof p?.id!=="string" || !/^[a-z0-9-]+$/.test(p.id) || unique.has(p.id))return false;
+    unique.add(p.id);return true;
+  }).map(p=>({id:p.id,name:typeof p.name==="string"?p.name.trim().slice(0,40):"",
+               auto:p.auto===true,tree:sanitize(p.tree,available,seen)}));
+  if(!pages.some(p=>p.id==="review")) pages.unshift({id:"review",name:"复核台",tree:null,auto:false});
+  let rootPage=pages.find(p=>p.id==="review");
+  if(!seen.size && !rootPage.tree) rootPage.tree=preset;
+  else{
+    let missing=available.filter(id=>!seen.has(id));
+    const info="utility:定位信息", timeline="utility:时间轴";
+    if(missing.includes(info)){
+      const owner=pages.find(p=>DockTree.group(p.tree,timeline));
+      if(owner){owner.tree=deposit(owner.tree,leaf([info]),timeline,"right");missing=missing.filter(id=>id!==info);}
+    }
+    if(missing.length) rootPage.tree=deposit(rootPage.tree,leaf(missing),null,"right");
+  }
+  return pages;
+}
+function pageID(pages=pageSet()){return pages.some(p=>p.id===layout.page)?layout.page:"review";}
+function currentTree(){const pages=pageSet();return pages.find(p=>p.id===pageID(pages)).tree;}
+function updateTree(tree){const pages=pageSet();layout.pages=DockTree.boardTree(pages,pageID(pages),tree);}
+function pageLabel(p){return p.auto && DockTree.ids(p.tree).length===1?panelName(DockTree.ids(p.tree)[0]):p.name || "工作区";}
+function animatePage(){
+  if(!motion.matches) root.querySelector(".dock-surface")?.animate([{opacity:.49,transform:"translateY(3px)"},{opacity:1,transform:"none"}],
+    {duration:175,easing:"cubic-bezier(.23,.74,.2,1)"});
+}
+function switchPage(id,persist=true){
+  if(id===pageID() || !pageSet().some(p=>p.id===id)) return;
+  layout.page=id;
+  if(persist) storeLayout();
+  render();animatePage();
+}
+let nextPageId=0;
+function addPage(pages,label="",auto=false){
+  const id="page-"+Date.now().toString(36)+"-"+(++nextPageId).toString(36);
+  return [...pages,{id,name:label||"工作区 "+(pages.length+1),auto,tree:null}];
+}
+function newPage(){
+  const pages=pageSet();if(pages.length>=24)return;
+  layout.pages=addPage(pages);
+  switchPage(layout.pages.at(-1).id);
+}
+function closePage(){
+  const id=pageID();if(id==="review")return;
+  layout.pages=DockTree.mergePage(pageSet(),id,"review",null,"right");
+  layout.page="review";storeLayout();render();animatePage();
+}
+function revealPanel(id,paint=true){
+  const pages=pageSet();
+  const owner=pages.find(p=>DockTree.group(p.tree,id));
+  if(!owner) return;
+  const moved=owner.id!==pageID(pages);
+  layout.pages=DockTree.boardTree(pages,owner.id,DockTree.activate(owner.tree,id));
+  layout.page=owner.id;storeLayout();
+  if(paint){render();if(moved)animatePage();else animateView(id);}
 }
 function renderDock(node,path=""){
+  if(!node)return '<div class="empty-board" data-empty-board>把面板标签拖到这里</div>';
   if(node.axis){
     const hor=node.axis==="y";
     return `<div class="dock-split axis-${node.axis}" style="--dock-frac:${node.ratio*100}%" data-dock-branch="${path}">
@@ -258,6 +346,7 @@ function renderDock(node,path=""){
   const body=cam?monitor(valueOf(active),valueOf(active)===model.camera):
     active==="utility:素材"?sourcesPanel():
     active==="utility:时间轴"?playbackPanel():
+    active==="utility:定位信息"?infoPanel():
     `<div class="inspect-scroll dock-inspect" data-scroll="${safe(active)}">${details(valueOf(active))}</div>`;
   return `<section class="dock-cell" data-dock-cell="${path}" data-first="${safe(node.tabs[0])}">
     <div class="tabs dock-tabs" role="tablist" aria-label="视图标签">${node.tabs.map(id=>`<button role="tab" type="button" data-panel="${safe(id)}" data-drag-kind="panel" data-drag-id="${safe(id)}" aria-selected="${id===active}" class="${id===active?"on":""}" id="tab-${path}-${node.tabs.indexOf(id)}" aria-controls="pane-${path}" title="拖到中间合组，拖到边缘分格">${safe(panelName(id))}</button>`).join("")}</div>
@@ -275,7 +364,7 @@ function selectPanel(id){
   const active=DockTree.group(tree,id)?.active;
   if(!active) return;
   if(id!==active) {
-    layout.tree=DockTree.activate(tree,id);storeLayout();
+    updateTree(DockTree.activate(tree,id));storeLayout();
     render();animateView(id);
     root.querySelectorAll("[data-panel]").forEach(e=>{if(e.dataset.panel===id)e.focus({preventScroll:true});});
   }
@@ -325,7 +414,7 @@ function ghostFor(g){
   ghost.style.width=r.width+"px";ghost.style.height=r.height+"px";
   ghost.style.transform=`translate3d(${r.left}px,${r.top}px,0)`;
   const label=document.createElement("span");
-  label.textContent=g.kind==="panel"?panelName(g.id):MODE_NAMES[g.id];
+  label.textContent=g.kind==="panel"?panelName(g.id):g.kind==="board"?pageLabel(pageSet().find(p=>p.id===g.id)):MODE_NAMES[g.id];
   ghost.append(label);
   document.body.append(ghost);
   ghost.getBoundingClientRect();
@@ -346,7 +435,20 @@ function pointerDraw(){
   g.target?.classList.remove("drop-target");
   if(g.target) delete g.target.dataset.dropSide;
   g.target=null;g.drop=null;
-  if(g.kind==="panel"){
+  let hover=null;
+  const top=hit?.closest("[data-page]"),create=hit?.closest("[data-new-page]");
+  if(g.kind==="panel" && (top || create)){
+    const targetPage=top?.dataset.page;
+    if(targetPage!==g.originPage){
+      g.target=top||create;g.drop={action:top?"to-page":"new-page",page:targetPage};
+      if(top && targetPage!==pageID()) hover=targetPage;
+    }
+  }else if(g.kind==="board" && top){
+    if(top.dataset.page!==g.id){
+      const r=top.getBoundingClientRect();
+      g.target=top;g.drop={action:"reorder-page",page:top.dataset.page,before:g.x<r.left+r.width/2};
+    }
+  }else if((g.kind==="panel" || g.kind==="board") && (g.kind!=="board" || g.id!==pageID())){
     const cell=hit?.closest("[data-dock-cell]");
     const tabButton=hit?.closest("[data-panel]");
     if(cell){
@@ -364,13 +466,24 @@ function pointerDraw(){
         side=distances[0][0]<.265?distances[0][1]:"center";
         if(target) {g.target=cell;cell.dataset.dropSide=side;}
       }
-      if(target && target!==g.id) g.drop={target,side};
+      if(target && target!==g.id) g.drop={action:"dock",target,side,page:pageID()};
+    }else{
+      const blank=hit?.closest("[data-empty-board]");
+      if(blank){g.target=blank;g.drop={action:"dock",target:null,side:"center",page:pageID()};}
     }
-  }else{
+  }else if(g.kind==="mode"){
     const target=hit?.closest('[data-drag-kind="mode"]');
     if(target && target.dataset.dragId!==g.id){
       g.target=target;g.drop={target:target.dataset.dragId,side:"center"};
     }
+  }
+  if(g.hover!==hover){
+    clearTimeout(g.hoverTimer);g.hover=hover;
+    if(hover) g.hoverTimer=setTimeout(()=>{
+      if(gesture!==g || g.hover!==hover) return;
+      switchPage(hover,false);
+      pointerDraw();
+    },540);
   }
   g.target?.classList.add("drop-target");
   g.ghost.style.transform=`translate3d(${g.x-g.grabX}px,${g.y-g.grabY}px,0)`;
@@ -389,26 +502,54 @@ function settle(g,destination){
   el.animate([{opacity:1},{opacity:0}],{duration:220,easing:"ease-in",fill:"forwards"}).onfinish=()=>el.remove();
   setTimeout(()=>el.remove(),280);
 }
-function place(g,targetId,side="center"){
+function place(g,drop){
   const before=positions();
   if(g.kind==="panel"){
-    layout.tree=DockTree.insert(currentTree(),g.id,targetId,side);
-    storeLayout();render();flip(before);animateView(g.id);
+    let pages=pageSet();
+    let destination=drop.page||pageID(pages);
+    if(drop.action==="new-page"){
+      if(pages.length>=24)return false;
+      pages=addPage(pages,panelName(g.id),true);
+      destination=pages.at(-1).id;
+    }
+    const origin=g.originPage||pageID(pages);
+    const targetPage=pages.find(p=>p.id===destination);
+    if(!targetPage || origin===destination && !drop.target)return false;
+    // A quick drop over an existing workspace tab adds to its active tree;
+    // hovering lets the operator choose an exact rectangle instead.
+    const target=drop.target ?? DockTree.ids(targetPage.tree)[0];
+    layout.pages=DockTree.transfer(pages,origin,destination,g.id,target,drop.side||"center");
+    layout.page=destination;storeLayout();render();flip(before);animateView(g.id);
     if(kindOf(g.id)==="camera" && valueOf(g.id)!==model.camera){
       animationPanel=g.id;cmd("camera",{camera:valueOf(g.id)});
     }
-  }else{
-    const list=ordered(layout.mode,Object.keys(MODE_NAMES));
-    const i=list.indexOf(g.id),j=list.indexOf(targetId);
-    if(i<0 || j<0 || i===j) return;
-    list.splice(i,1);list.splice(j,0,g.id);
-    layout.mode=list;storeLayout();render();flip(before);
+    return true;
   }
+  if(g.kind==="board"){
+    const pages=pageSet(),source=pages.find(p=>p.id===g.id);
+    if(!source)return false;
+    if(drop.action==="reorder-page"){
+      const next=pages.filter(p=>p.id!==g.id);
+      const at=next.findIndex(p=>p.id===drop.page);
+      if(at<0)return false;
+      next.splice(at+(drop.before?0:1),0,source);layout.pages=next;
+    }else{
+      if(!source.tree || drop.page===g.id)return false;
+      layout.pages=DockTree.mergePage(pages,g.id,drop.page,drop.target,drop.side);
+      layout.page=drop.page;
+    }
+    storeLayout();render();flip(before);return true;
+  }
+  const list=ordered(layout.mode,Object.keys(MODE_NAMES));
+  const i=list.indexOf(g.id),j=list.indexOf(drop.target);
+  if(i<0 || j<0 || i===j) return false;
+  list.splice(i,1);list.splice(j,0,g.id);
+  layout.mode=list;storeLayout();render();flip(before);return true;
 }
 function tweakGrid(h,value,tree=currentTree()){
   const path=h.dataset.gridSplit;
   const ratio=clamp(value,.08,.92);
-  layout.tree=DockTree.ratioAt(tree,path,ratio);
+  updateTree(DockTree.ratioAt(tree,path,ratio));
   h.parentElement.style.setProperty("--dock-frac",ratio*100+"%");
   h.setAttribute("aria-valuenow",Math.round(ratio*100));
 }
@@ -424,13 +565,13 @@ root.addEventListener("pointerdown",e=>{
     const r=h.parentElement.getBoundingClientRect();
     const [initial,scale,sign]=grid?[DockTree.at(tree,h.dataset.gridSplit).ratio,Math.max(1,(axis==="x"?r.width:r.height)-6),1]:resizeMetric(h);
     gesture={...start,resize:true,engaged:true,grid,tree,key:h.dataset.split,initial,scale,sign,axis,
-             original:grid?layout.tree:layout[h.dataset.split]};
+             original:grid?layout.pages:layout[h.dataset.split]};
     root.classList.add("resizing");
     h.focus({preventScroll:true});e.preventDefault();
     h.setPointerCapture(e.pointerId);
   }else{
     const r=a.getBoundingClientRect();
-    gesture={...start,kind:a.dataset.dragKind,id:a.dataset.dragId,grabX:e.clientX-r.left,grabY:e.clientY-r.top};
+    gesture={...start,kind:a.dataset.dragKind,id:a.dataset.dragId,originPage:pageID(),grabX:e.clientX-r.left,grabY:e.clientY-r.top};
   }
   stopPlay();
 });
@@ -440,7 +581,7 @@ document.addEventListener("pointermove",e=>{
   if(!g.engaged && Math.hypot(g.x-g.startX,g.y-g.startY)>6){
     g.engaged=true;g.ghost=ghostFor(g);g.ghost.classList.add("lifted");
     g.anchor.classList.add("lift-source");root.classList.add("dragging");
-    g.anchor.setPointerCapture(e.pointerId);
+    root.setPointerCapture(e.pointerId);
   }
   if(g.engaged && !draw) draw=requestAnimationFrame(pointerDraw);
 });
@@ -449,7 +590,7 @@ function endGesture(e,commit){
   if(!g || (e.pointerId!==undefined && e.pointerId!==g.pointer)) return;
   if(draw) cancelAnimationFrame(draw);
   if(g.engaged && commit && Number.isFinite(e.clientX)){g.x=e.clientX;g.y=e.clientY;pointerDraw();}
-  draw=0;gesture=null;
+  draw=0;clearTimeout(g.hoverTimer);gesture=null;
   if(!g.engaged) return;
   skipClick=true;setTimeout(()=>{skipClick=false;},0);
   root.classList.remove("dragging","resizing");
@@ -457,11 +598,13 @@ function endGesture(e,commit){
   if(g.target) delete g.target.dataset.dropSide;
   if(g.resize){
     if(commit) storeLayout();
-    else if(g.grid){layout.tree=g.original;render();}
+    else if(g.grid){layout.pages=g.original;render();}
     else{layout[g.key]=g.original;applyLayout();}
   }else{
-    if(commit && g.drop) place(g,g.drop.target,g.drop.side);
-    settle(g,targetFor(g,g.id));
+    const done=commit && g.drop && place(g,g.drop);
+    if(!done && pageID()!==g.originPage) switchPage(g.originPage,false);
+    const topTarget=done && g.drop?.action==="new-page"?targetFor({kind:"board"},pageID()):null;
+    settle(g,topTarget || targetFor(g,g.id));
   }
   if(deferred){deferred=false;render();if(queued){const q=queued;queued=null;cmd(...q);}else schedule();}
 }
@@ -470,6 +613,8 @@ document.addEventListener("pointercancel",e=>endGesture(e,false));
 window.addEventListener("blur",()=>{if(gesture)endGesture({},false);});
 document.addEventListener("click",e=>{if(e.detail && skipClick && root.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();}},true);
 root.addEventListener("dblclick",e=>{
+  const board=e.target.closest("[data-page]");
+  if(board){renamePage(board);return;}
   const h=e.target.closest("[data-split], [data-grid-split]");
   if(!h) return;
   if("gridSplit" in h.dataset) tweakGrid(h,.5);
@@ -489,6 +634,19 @@ root.addEventListener("keydown",e=>{
     applyLayout();storeLayout();return;
   }
   const a=e.target.closest("[data-drag-kind]");
+  if(a?.dataset.dragKind==="board"){
+    const {dragId:id}=a.dataset;
+    const all=pageSet();
+    const j=all.findIndex(p=>p.id===id);
+    const next=all[j+sign];
+    e.preventDefault();e.stopPropagation();
+    if(next){
+      if(e.altKey) place({kind:"board",id},{action:"reorder-page",page:next.id,before:sign<0});
+      else switchPage(next.id);
+      targetFor({kind:"board"},e.altKey?id:next.id)?.focus({preventScroll:true});
+    }
+    return;
+  }
   if(a?.dataset.dragKind==="panel" && !e.altKey){
     const {dragId:id}=a.dataset;
     const inGroup=DockTree.group(currentTree(),id)?.tabs||[];
@@ -503,11 +661,29 @@ root.addEventListener("keydown",e=>{
   const list=kind==="panel"?(DockTree.group(currentTree(),id)?.tabs||[]):ordered(layout.mode,Object.keys(MODE_NAMES));
   const next=list[list.indexOf(id)+sign];
   if(next) {
-    place({kind,id},next,sign<0?"before":"after");
+    place({kind,id},{target:next,side:sign<0?"before":"after"});
     const target=targetFor({kind},id);
     (target?.querySelector("button") || target)?.focus({preventScroll:true});
   }
 });
+function renamePage(button){
+  const id=button.dataset.page,pages=pageSet(),current=pages.find(p=>p.id===id);
+  if(!current)return;
+  const input=document.createElement("input");
+  input.className="workspace-name";input.maxLength=40;input.value=pageLabel(current);
+  input.setAttribute("aria-label","工作区名称");button.replaceWith(input);input.focus();input.select();
+  const done=save=>{
+    const name=input.value.trim();
+    if(save && name){layout.pages=pageSet().map(p=>p.id===id?{...p,name,auto:false}:p);storeLayout();}
+    render();targetFor({kind:"board"},id)?.focus({preventScroll:true});
+  };
+  let cancelled=false;
+  input.addEventListener("blur",()=>done(!cancelled),{once:true});
+  input.addEventListener("keydown",e=>{
+    if(e.key==="Enter"){e.preventDefault();input.blur();}
+    if(e.key==="Escape"){e.preventDefault();cancelled=true;input.blur();}
+  });
+}
 narrow.addEventListener("change",()=>{if(model && !gesture)render();});
 new ResizeObserver(resize).observe(root);
 send("streamlit:componentReady",{apiVersion:1});
