@@ -55,6 +55,8 @@ const labels = {intersection_entry:"进入路口",signal_state_at_entry:"入路�
   green:"绿灯",red:"红灯",entered:"进入",unknown:"未知",supported:"有证据支持",undetermined:"未定",
   primary_candidate:"主要责任候选",secondary_candidate:"次要责任候选",no_supported_contributing_fault:"未证实相关过错"};
 const display = x => safe(labels[x] ?? (typeof x === "object" ? JSON.stringify(x) : x));
+const behavior = x => Array.isArray(x) ? x.map(line => typeof line === "string" && line.includes("=")
+  ? line.split("=",2).map(display).join("：") : display(line)).join("<br>") : display(x);
 function details(tab){
   if (tab==="报告") {
     const r=model.report || {}, all = r.party_assessments || [];
@@ -64,7 +66,7 @@ function details(tab){
       const a=all.find(x=>x.party===p);
       if(!a) return `<div class="textrow">${p} 方 <span class="dim">无分项数据</span></div>`;
       return `<div class="textrow">${p} 方 <span class="mono">${safe(a.vehicle_id || "—")}</span> · ${display(a.assessment)}
-      <div class="dim">${display(a.observable_behavior)}<br>${display(a.causal_assessment)}</div>
+      <div class="dim">${behavior(a.observable_behavior)}<br>${display(a.causal_assessment)}</div>
       ${refs(a.evidence_ids)}${factsById(a.fact_ids)}${(a.missing_information || []).map(x=>`<div>${display(x)}</div>`).join("")}</div>`;
     }).join("") + (r.apparent_fault != null && !all.length ? `<p class="note">旧版责任倾向：${display(r.apparent_fault)}</p>`:"") +
     (r.timeline || []).map(e=>`<div class="textrow">${safe(e.text)} ${refs(e.evidence_ids)}${factsById(e.fact_ids)}</div>`).join("")+
