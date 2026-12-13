@@ -21,3 +21,49 @@ table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:11px}th,t
 .seek{margin:0;width:100%;height:15px;accent-color:var(--accent)}.status{font-size:10px;min-height:24px;border-bottom:0;padding:0 8px;color:var(--mute);justify-content:space-between}
 @media(max-width:850px){.main{grid-template-columns:84px minmax(210px,1fr) 190px}.timeline{grid-template-columns:84px 1fr}.viewports{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}.tree small{display:none}}
 @media(max-width:620px){.main{grid-template-columns:72px minmax(0,1fr)}.timeline{grid-template-columns:72px 1fr}.inspector{grid-column:1/-1;min-height:180px;border-top:1px solid var(--line);border-left:0}.timeline .tick:nth-child(even){display:none}.header{gap:7px}.transport time{min-width:0}.viewports{align-self:start}}
+
+/* Docking is an interaction state, not a new card style. */
+.main{grid-template-columns:clamp(80px,var(--dock-sources,116px),25%) 6px minmax(0,1fr) 6px clamp(154px,var(--dock-inspector,230px),38%);
+      min-height:var(--dock-height,330px)}
+.viewports{grid-template-columns:minmax(0,calc(var(--dock-primary,67.7%) - 3px)) 6px minmax(0,1fr);gap:0;align-content:stretch}
+.viewports.one{grid-template-columns:minmax(0,1fr)}
+.monitor{grid-template-rows:auto minmax(0,1fr) auto}
+.monitor:has(.independent){grid-template-rows:auto minmax(0,1fr) auto auto}
+.monitor .head,[data-drag-kind]{touch-action:none;cursor:grab}
+.monitor .head button{cursor:inherit}
+.viewports .subgrid{min-height:0;gap:0}
+.subgrid.stacked{grid-template-rows:minmax(0,calc(var(--dock-top,50%) - 3px)) 6px minmax(0,1fr)}
+.subgrid .picture,.manual-height .monitor .picture{aspect-ratio:auto}
+.manual-height .main{height:var(--dock-height);min-height:0}
+.splitter{position:relative;background:#191d1d;touch-action:none;min-width:0;min-height:0}
+.splitter.vertical{cursor:col-resize}.splitter.horizontal{cursor:row-resize}
+.splitter::after{content:"";position:absolute;inset:0 2px;background:var(--line);pointer-events:none;transition:background .14s}
+.splitter.horizontal::after{inset:2px 0}
+.splitter:hover::after,.splitter:focus-visible::after,.splitter:active::after{background:var(--accent)}
+.splitter:focus-visible{outline:none}.split-height{height:6px}
+.tools .reset-layout{padding:0 9px;color:var(--mute);font:16px var(--mono)}
+.dragging,.resizing{user-select:none}
+.dragging [data-drag-kind]{cursor:grabbing}
+.lift-source{opacity:.42}
+.monitor.drop-target{outline:1px solid var(--accent);outline-offset:-2px;background:#203534}
+button.drop-target{box-shadow:inset 2px 0 var(--accent);background:#304340}
+.dock-ghost{position:fixed;top:0;left:0;z-index:9999;display:grid;place-items:center;
+            pointer-events:none;color:var(--ink);background:#263432;border:1px solid #689a92;
+            transition:width .19s cubic-bezier(.19,.8,.25,1),height .19s cubic-bezier(.19,.8,.25,1),border-radius .22s cubic-bezier(.19,.8,.25,1),background .18s;}
+.dock-ghost b{display:none;color:#e4f7f2;font:600 12px system-ui,sans-serif}
+.dock-ghost span,.dock-ghost b{grid-area:1/1;white-space:nowrap}
+.tab-ghost.lifted{width:36px!important;height:36px!important;border-radius:50%;background:#334c47}
+.tab-ghost.lifted span{opacity:0}.tab-ghost.lifted b{display:block}
+.dock-ghost.settling{transition:transform .2s cubic-bezier(.2,.8,.24,1),width .2s,height .2s,border-radius .2s}
+.camera-ghost.lifted{width:104px!important;height:23px!important}
+@media(max-width:850px){.main{grid-template-columns:clamp(68px,var(--dock-sources,84px),24%) 6px minmax(0,1fr) 6px clamp(142px,var(--dock-inspector,174px),38%)}}
+@media(max-width:620px){
+  .main{grid-template-columns:clamp(62px,var(--dock-sources,72px),28%) 6px minmax(0,1fr)}
+  .main>.split-inspector,.split-height{display:none}.manual-height .main{height:auto;min-height:0}
+  .viewports{align-self:stretch}.inspector{grid-column:1/-1}.subgrid.stacked{min-height:125px}
+  .manual-height .big .picture{aspect-ratio:16/9}
+}
+@media(prefers-reduced-motion:reduce){.dock-ghost,.splitter::after{transition:none!important}}
+.timeline{grid-template-columns:calc(clamp(80px,var(--dock-sources,116px),25%) + 6px) 1fr}
+@media(max-width:850px){.timeline{grid-template-columns:calc(clamp(68px,var(--dock-sources,84px),24%) + 6px) 1fr}}
+@media(max-width:620px){.timeline{grid-template-columns:calc(clamp(62px,var(--dock-sources,72px),28%) + 6px) 1fr}}

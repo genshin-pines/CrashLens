@@ -42,8 +42,8 @@ function monitor(c,big) {
   const p=model.panels[c];
   if (!p) return "";
   const image = typeof p.image === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.image);
-  return `<section class="monitor ${big?"big":""}" aria-label="${safe(name(c))}">
-    <div class="head"><button data-camera="${safe(c)}" class="monitor-name">${safe(name(c))}</button><small class="mono">${safe(c)}</small><span class="push"></span><time>${src(p.source)}</time></div>
+  return `<section data-dock-camera="${safe(c)}" class="monitor ${big?"big":""}" aria-label="${safe(name(c))}">
+    <div class="head" data-drag-kind="camera" data-drag-id="${safe(c)}" title="拖动标题交换镜头位置"><button data-camera="${safe(c)}" class="monitor-name">${safe(name(c))}</button><small class="mono">${safe(c)}</small><span class="push"></span><time>${src(p.source)}</time></div>
     <div class="picture">${image ? `<img src="${p.image}" alt="${safe(name(c))} ${src(p.source)}">` : `<span>${p.sync==="unresolved" && !model.independent ? "未对齐" : p.missing ? "当前时刻无画面" : "素材未载入"}</span>`}</div>
     ${model.independent ? `<input class="independent" aria-label="${safe(name(c))} 独立定位" type="range" min="0" max="${Math.max(0,p.count-1)}" value="${Math.min(Math.max(0,p.count-1),p.index)}" data-local="${safe(c)}">` : ""}
     <div class="tail mono"><time>${tc(p.time)}</time><span class="push"></span>${p.annotated?"标注图":p.sync==="unresolved"?"未对齐":"Δ "+seconds(p.offset)+" s"}</div>
@@ -108,21 +108,26 @@ function render(){
   const focused = active?.dataset.eid || active?.dataset.camera || null;
   const cams=model.cameras;
   const big=model.camera;
-  const small=cams.filter(c=>c!==big);
+  const small=ordered(layout.cameras,cams).filter(c=>c!==big);
   const selected=model.rows.find(e=>e.id===model.active);
   const files=cams.map((c,i)=>`<button type="button" class="${c===big?"on":""}" data-camera="${safe(c)}" title="${safe(model.panels[c]?.reason || c)}"><span class="mono">${String(i+1).padStart(2,"0")}</span> ${safe(name(c))}${model.panels[c].sync==="unresolved"?" *":""}</button>`).join("");
   root.innerHTML=`<div class="shell">
     <header class="header"><span class="logo">CrashLens</span><span class="sep"></span><span>事故复核台</span><span class="push"></span>
       <span class="mono">${safe(model.case)}</span><span class="tag">${safe(model.footage)}</span></header>
-    <nav class="tools"><button class="${model.independent?"":"on"}" data-mode="sync">同步回放</button>
-      <button class="${model.independent?"on":""}" data-mode="independent">逐路对齐</button></nav>
+    <nav class="tools" data-drop-group="mode">
+      ${ordered(layout.mode,Object.keys(MODE_NAMES)).map(t=>`<button class="${(t==="independent")===model.independent?"on":""}" data-mode="${t}" data-drag-kind="mode" data-drag-id="${t}" title="拖动调整顺序">${MODE_NAMES[t]}</button>`).join("")}
+      <span class="push"></span><button class="reset-layout" data-reset-layout title="恢复默认窗口尺寸和标签顺序" aria-label="重置布局">↺</button>
+    </nav>
     <div class="main">
       <aside class="sources"><div class="title">素材</div><div class="tree">${files || '<p class="note">未载入</p>'}</div>
       ${cams.length ? `<div class="source-meta mono">${cams.length} CH<br>${seconds(model.fps,1)} FPS</div>`:""}</aside>
+      ${splitter("sources","调整素材栏宽度")}
       <main class="viewports ${small.length?"":"one"}">${big?monitor(big,true):'<div class="picture">选择案例或导入本地录像</div>'}
-      ${small.length ? `<div class="subgrid">${small.map(c=>monitor(c,false)).join("")}</div>`:""}</main>
-      <aside class="inspector"><div class="tabs">${["证据","事实","车辆","报告"].map(t=>`<button data-tab="${t}" class="${t===tab?"on":""}">${t}</button>`).join("")}</div><div class="inspect-scroll">${details()}</div></aside>
+      ${small.length ? `${splitter("primary","调整主辅窗口宽度")}<div class="subgrid ${small.length>1?"stacked":""}">${monitor(small[0],false)}${small.length>1?splitter("top","调整两路辅画面的高度","horizontal")+monitor(small[1],false):""}</div>`:""}</main>
+      ${splitter("inspector","调整证据栏宽度")}
+      <aside class="inspector"><div class="tabs" data-drop-group="inspect">${ordered(layout.inspect,INSPECT_NAMES).map(t=>`<button data-tab="${t}" data-drag-kind="inspect" data-drag-id="${t}" class="${t===tab?"on":""}" title="拖动调整顺序">${t}</button>`).join("")}</div><div class="inspect-scroll">${details()}</div></aside>
     </div>
+    ${cams.length?splitter("height","调整监看区高度","horizontal"):""}
     <div class="transport">
       <button data-step="-10" title="后退十帧" aria-label="后退十帧" ${model.frames?"":"disabled"}>≪</button>
       <button data-step="-1" title="上一帧 (←)" aria-label="上一帧" ${model.frames?"":"disabled"}>‹</button>
@@ -146,14 +151,20 @@ function render(){
     <footer class="status"><span>${safe(model.note || model.provenance.detection || "未运行检测")}</span>
       <span>${model.frames} 帧 ${model.provenance.facts ? "· "+safe(model.provenance.facts):""}</span></footer>
     </div>`;
+  applyLayout();
   root.querySelector(".inspect-scroll").scrollTop = scroll;
   if (focused) Array.from(root.querySelectorAll("button")).find(b=>b.dataset.eid===focused || b.dataset.camera===focused)?.focus({preventScroll:true});
   resize();
 }
-function resize(){send("streamlit:setFrameHeight",{height:Math.ceil(root.getBoundingClientRect().height)+1});}
+let lastHeight=0;
+function resize(){
+  const height=Math.ceil(root.getBoundingClientRect().height)+1;
+  if(height!==lastHeight){lastHeight=height;send("streamlit:setFrameHeight",{height});}
+}
 document.addEventListener("click", e=>{
   const b=e.target.closest("button");
   if (b) {
+    if ("resetLayout" in b.dataset) {resetLayout();return;}
     if (b.dataset.tab) {tab=b.dataset.tab;render();return;}
     if (b.dataset.vehicle) {expandedVehicle=b.dataset.vehicle;render();return;}
     if (b.dataset.camera) {cmd("camera",{camera:b.dataset.camera});return;}
@@ -178,8 +189,222 @@ window.addEventListener("message", e=>{
   if (e.source!==parent || e.data?.type!=="streamlit:render" || !e.data.args?.payload) return;
   const next=e.data.args.payload;
   if(pending && model && next.seq===model.seq) return;
-  model=next;pending=false;render();
+  model=next;pending=false;
+  if (gesture?.engaged) {deferred=true;return;}
+  render();
+  if(nextCameraFlip){flip(nextCameraFlip);nextCameraFlip=null;}
   if(queued) {const request=queued;queued=null;cmd(...request);} else schedule();
+});
+
+
+// Input and layout stay inside the component; only changing the main camera
+// needs a Streamlit round-trip. A pointer drag never writes to storage per frame.
+const LAYOUT_KEY="crashlens.docking.v1";
+const MODE_NAMES={sync:"同步回放",independent:"逐路对齐"};
+const INSPECT_NAMES=["证据","事实","车辆","报告"];
+const defaults=()=>({sources:null,inspector:null,primary:.677,top:.5,height:null,cameras:[],mode:[],inspect:[]});
+const limits={sources:[.07,.23],inspector:[.16,.36],primary:[.38,.79],top:[.29,.71],height:[232,840]};
+const motion=matchMedia("(prefers-reduced-motion: reduce)");
+let layout=defaults(), gesture=null, draw=0, deferred=false, skipClick=false, nextCameraFlip=null;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+try {
+  const saved=JSON.parse(localStorage.getItem(LAYOUT_KEY));
+  for(const k of Object.keys(limits)) if(Number.isFinite(saved?.[k])) layout[k]=clamp(saved[k],...limits[k]);
+  for(const k of ["cameras","mode","inspect"]) if(Array.isArray(saved?.[k])) layout[k]=saved[k].filter(x=>typeof x==="string").slice(0,10);
+} catch { /* Embedding policy may disable local storage. */ }
+function storeLayout(){try{localStorage.setItem(LAYOUT_KEY,JSON.stringify(layout));}catch{}}
+function ordered(overrides, base){return [...new Set([...overrides,...base])].filter(x=>base.includes(x));}
+function applyLayout(){
+  for(const k of ["sources","inspector","primary","top"]){
+    const n=layout[k];
+    if(n===null) root.style.removeProperty("--dock-"+k);
+    else root.style.setProperty("--dock-"+k,(n*100).toFixed(4)+"%");
+  }
+  if(layout.height===null) root.style.removeProperty("--dock-height");
+  else root.style.setProperty("--dock-height",layout.height+"px");
+  root.classList.toggle("manual-height",layout.height!==null);
+  for(const h of root.querySelectorAll("[data-split]")){
+    const k=h.dataset.split;
+    const range=limits[k];
+    h.setAttribute("aria-valuemin",Math.round(k==="height"?range[0]:range[0]*100));
+    h.setAttribute("aria-valuemax",Math.round(k==="height"?range[1]:range[1]*100));
+    const value=layout[k];
+    if(value===null) h.removeAttribute("aria-valuenow");
+    else h.setAttribute("aria-valuenow",Math.round(k==="height"?value:value*100));
+  }
+}
+function splitter(key,title,direction="vertical"){
+  return `<div class="splitter split-${key} ${direction}" role="separator" tabindex="0" aria-label="${title}" aria-orientation="${direction}" data-split="${key}" title="${title} · 双击恢复"></div>`;
+}
+function resetLayout(){layout=defaults();storeLayout();render();}
+function resizeMetric(h){
+  const key=h.dataset.split, r=h.getBoundingClientRect();
+  const pane=(key==="height"?root.querySelector(".main"):h.parentElement).getBoundingClientRect();
+  if(key==="sources") return [(r.left-pane.left)/pane.width,pane.width,1];
+  if(key==="inspector") return [(pane.right-r.right)/pane.width,pane.width,-1];
+  if(key==="primary") return [(r.left-pane.left)/pane.width,pane.width,1];
+  if(key==="top") return [(r.top-pane.top)/pane.height,pane.height,1];
+  return [pane.height,1,1];
+}
+const keyed=()=>Array.from(root.querySelectorAll("[data-dock-camera], button[data-drag-kind]"));
+const keyOf=e=>e.dataset.dockCamera?"camera:"+e.dataset.dockCamera:e.dataset.dragKind+":"+e.dataset.dragId;
+function positions(){return new Map(keyed().map(e=>[keyOf(e),e.getBoundingClientRect()]));}
+function flip(before){
+  if(motion.matches) return;
+  for(const e of keyed()){
+    const a=before.get(keyOf(e)),b=e.getBoundingClientRect();
+    if(!a || !b.width || !b.height) continue;
+    const dx=a.left-b.left,dy=a.top-b.top;
+    if(Math.abs(dx)+Math.abs(dy)<2) continue;
+    const ratio=e.dataset.dockCamera ? ` scale(${a.width/b.width},${a.height/b.height})` : "";
+    e.animate([{transformOrigin:"0 0",transform:`translate3d(${dx}px,${dy}px,0)`+ratio},
+              {transformOrigin:"0 0",transform:"none"}],
+              {duration:210,easing:"cubic-bezier(.2,.75,.25,1)"});
+  }
+}
+function ghostFor(g){
+  const r=g.anchor.getBoundingClientRect();
+  const ghost=document.createElement("div");
+  ghost.className="dock-ghost "+(g.kind==="camera"?"camera-ghost":"tab-ghost");
+  ghost.setAttribute("aria-hidden","true");
+  ghost.style.width=r.width+"px";ghost.style.height=r.height+"px";
+  ghost.style.transform=`translate3d(${r.left}px,${r.top}px,0)`;
+  const label=document.createElement("span");
+  label.textContent=g.kind==="camera"?name(g.id):g.kind==="mode"?MODE_NAMES[g.id]:g.id;
+  const glyph=document.createElement("b");
+  glyph.textContent=g.kind==="mode"?(g.id==="sync"?"同":"齐"):g.id.charAt(0);
+  ghost.append(label,glyph);
+  document.body.append(ghost);
+  ghost.getBoundingClientRect();
+  return ghost;
+}
+function pointerDraw(){
+  draw=0;
+  const g=gesture;
+  if(!g?.engaged) return;
+  if(g.resize){
+    const delta=(g.axis==="x"?g.x-g.startX:g.y-g.startY);
+    layout[g.key]=clamp(g.initial+g.sign*delta/g.scale,...limits[g.key]);
+    applyLayout();return;
+  }
+  const hit=document.elementFromPoint(g.x,g.y);
+  let target=g.kind==="camera"?hit?.closest("[data-dock-camera]"):hit?.closest(`[data-drag-kind="${g.kind}"]`);
+  const targetId=target?.dataset.dockCamera || target?.dataset.dragId;
+  if(targetId===g.id || !root.contains(target)) target=null;
+  if(g.target!==target){g.target?.classList.remove("drop-target");target?.classList.add("drop-target");g.target=target;}
+  const x=g.x-(g.kind==="camera"?g.ghost.offsetWidth*.5:18);
+  const y=g.y-(g.kind==="camera"?11:18);
+  g.ghost.style.transform=`translate3d(${x}px,${y}px,0)`;
+}
+function targetFor(g,id){
+  return keyed().find(e=>keyOf(e)===g.kind+":"+id);
+}
+function settle(g,destination){
+  const el=g.ghost;
+  if(!el) return;
+  const r=(destination?.querySelector(".head")||destination)?.getBoundingClientRect();
+  if(motion.matches || !r){el.remove();return;}
+  el.classList.add("settling");el.classList.remove("lifted");
+  el.style.width=r.width+"px";el.style.height=r.height+"px";
+  el.style.transform=`translate3d(${r.left}px,${r.top}px,0)`;
+  el.animate([{opacity:1},{opacity:0}],{duration:220,easing:"ease-in",fill:"forwards"}).onfinish=()=>el.remove();
+  setTimeout(()=>el.remove(),280);
+}
+function place(g,targetId){
+  const before=positions();
+  if(g.kind==="camera"){
+    const primary=model.camera;
+    let order=[primary,...ordered(layout.cameras,model.cameras).filter(c=>c!==primary)];
+    const i=order.indexOf(g.id),j=order.indexOf(targetId);
+    if(i<0 || j<0) return;
+    [order[i],order[j]]=[order[j],order[i]];
+    layout.cameras=order;storeLayout();
+    if(order[0]!==primary) {nextCameraFlip=before;cmd("camera",{camera:order[0]});}
+    else {render();flip(before);}
+  }else{
+    const list=ordered(layout[g.kind],g.kind==="mode"?Object.keys(MODE_NAMES):INSPECT_NAMES);
+    const i=list.indexOf(g.id),j=list.indexOf(targetId);
+    if(i<0 || j<0 || i===j) return;
+    list.splice(i,1);list.splice(j,0,g.id);
+    layout[g.kind]=list;storeLayout();render();flip(before);
+  }
+}
+root.addEventListener("pointerdown",e=>{
+  if(!e.isPrimary || e.button!==0 || gesture) return;
+  const h=e.target.closest("[data-split]"),a=e.target.closest("[data-drag-kind]");
+  if(!h && !a) return;
+  const start={pointer:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,anchor:h||a};
+  if(h){
+    const [initial,scale,sign]=resizeMetric(h);
+    gesture={...start,resize:true,engaged:true,key:h.dataset.split,initial,scale,sign,axis:h.classList.contains("vertical")?"x":"y",
+             original:layout[h.dataset.split]};
+    root.classList.add("resizing");
+    h.focus({preventScroll:true});e.preventDefault();
+    h.setPointerCapture(e.pointerId);
+  }else{
+    gesture={...start,kind:a.dataset.dragKind,id:a.dataset.dragId};
+  }
+  stopPlay();
+});
+document.addEventListener("pointermove",e=>{
+  const g=gesture;if(!g || e.pointerId!==g.pointer) return;
+  g.x=e.clientX;g.y=e.clientY;
+  if(!g.engaged && Math.hypot(g.x-g.startX,g.y-g.startY)>6){
+    g.engaged=true;g.ghost=ghostFor(g);g.ghost.classList.add("lifted");
+    g.anchor.classList.add("lift-source");root.classList.add("dragging");
+    g.anchor.setPointerCapture(e.pointerId);
+  }
+  if(g.engaged && !draw) draw=requestAnimationFrame(pointerDraw);
+});
+function endGesture(e,commit){
+  const g=gesture;
+  if(!g || (e.pointerId!==undefined && e.pointerId!==g.pointer)) return;
+  if(draw) cancelAnimationFrame(draw);
+  if(g.engaged && commit && Number.isFinite(e.clientX)){g.x=e.clientX;g.y=e.clientY;pointerDraw();}
+  draw=0;gesture=null;
+  if(!g.engaged) return;
+  skipClick=true;setTimeout(()=>{skipClick=false;},0);
+  root.classList.remove("dragging","resizing");
+  g.anchor.classList.remove("lift-source");g.target?.classList.remove("drop-target");
+  if(g.resize){if(commit)storeLayout();else{layout[g.key]=g.original;applyLayout();}}
+  else {
+    const target=commit && (g.target?.dataset.dragId || g.target?.dataset.dockCamera);
+    if(target) place(g,target);
+    settle(g,g.kind==="camera"&&target?targetFor(g,target):targetFor(g,g.id));
+  }
+  if(deferred){deferred=false;render();if(queued){const q=queued;queued=null;cmd(...q);}else schedule();}
+}
+document.addEventListener("pointerup",e=>endGesture(e,true));
+document.addEventListener("pointercancel",e=>endGesture(e,false));
+window.addEventListener("blur",()=>{if(gesture)endGesture({},false);});
+document.addEventListener("click",e=>{if(e.detail && skipClick && root.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();}},true);
+root.addEventListener("dblclick",e=>{
+  const k=e.target.closest("[data-split]")?.dataset.split;
+  if(k){layout[k]=defaults()[k];applyLayout();storeLayout();}
+});
+root.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && gesture){e.preventDefault();endGesture({},false);return;}
+  if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)) return;
+  const sign=["ArrowRight","ArrowDown"].includes(e.key)?1:-1;
+  const h=e.target.closest("[data-split]");
+  if(h){
+    e.preventDefault();e.stopPropagation();
+    const key=h.dataset.split,[v,,inverted]=resizeMetric(h);
+    layout[key]=clamp(v+sign*inverted*(key==="height"?24:.022),...limits[key]);
+    applyLayout();storeLayout();return;
+  }
+  const a=e.target.closest("[data-drag-kind]");
+  if(!a || !e.altKey) return;
+  e.preventDefault();e.stopPropagation();
+  const {dragKind:kind,dragId:id}=a.dataset;
+  const list=kind==="camera"?[model.camera,...ordered(layout.cameras,model.cameras).filter(c=>c!==model.camera)]:
+             ordered(layout[kind],kind==="mode"?Object.keys(MODE_NAMES):INSPECT_NAMES);
+  const next=list[list.indexOf(id)+sign];
+  if(next) {
+    place({kind,id},next);
+    const target=targetFor({kind},id);
+    (target?.querySelector("button") || target)?.focus({preventScroll:true});
+  }
 });
 new ResizeObserver(resize).observe(root);
 send("streamlit:componentReady",{apiVersion:1});
