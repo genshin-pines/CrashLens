@@ -1,6 +1,6 @@
-:root{color-scheme:dark;--base:#202424;--line:#3a4141;--rail:#272d2d;--ink:#d9dfdd;--mute:#a3afaa;--accent:#8fd3cb;--alarm:#e8bb6a;--void:#111414;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
+:root{color-scheme:dark;--base:#202424;--line:#3a4141;--rail:#272d2d;--ink:#d9dfdd;--mute:#a3afaa;--accent:#8fd3cb;--alarm:#e8bb6a;--void:#111414;--ui:"Microsoft YaHei","微软雅黑","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
-body{margin:0;background:#191c1d;color:var(--ink);font:12px/1.45 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0;background:#191c1d;color:var(--ink);font:12px/1.45 var(--ui)}
 button,input{font:inherit}button{cursor:pointer;color:inherit;background:none;border:0;border-radius:0;padding:4px 8px;text-align:left}button:hover{background:#374240}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}button:disabled{opacity:.45;cursor:default}
 .shell{border:1px solid var(--line);background:var(--base)}
 .header,.tools,.status{display:flex;align-items:center;min-height:32px;border-bottom:1px solid var(--line);padding:0 10px;gap:12px}
