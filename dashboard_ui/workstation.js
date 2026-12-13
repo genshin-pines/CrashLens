@@ -271,9 +271,7 @@ function ghostFor(g){
   ghost.style.transform=`translate3d(${r.left}px,${r.top}px,0)`;
   const label=document.createElement("span");
   label.textContent=g.kind==="camera"?name(g.id):g.kind==="mode"?MODE_NAMES[g.id]:g.id;
-  const glyph=document.createElement("b");
-  glyph.textContent=g.kind==="mode"?(g.id==="sync"?"同":"齐"):g.id.charAt(0);
-  ghost.append(label,glyph);
+  ghost.append(label);
   document.body.append(ghost);
   ghost.getBoundingClientRect();
   return ghost;
@@ -292,8 +290,8 @@ function pointerDraw(){
   const targetId=target?.dataset.dockCamera || target?.dataset.dragId;
   if(targetId===g.id || !root.contains(target)) target=null;
   if(g.target!==target){g.target?.classList.remove("drop-target");target?.classList.add("drop-target");g.target=target;}
-  const x=g.x-(g.kind==="camera"?g.ghost.offsetWidth*.5:18);
-  const y=g.y-(g.kind==="camera"?11:18);
+  const x=g.x-(g.kind==="camera"?g.ghost.offsetWidth*.5:g.grabX);
+  const y=g.y-(g.kind==="camera"?11:g.grabY);
   g.ghost.style.transform=`translate3d(${x}px,${y}px,0)`;
 }
 function targetFor(g,id){
@@ -342,7 +340,8 @@ root.addEventListener("pointerdown",e=>{
     h.focus({preventScroll:true});e.preventDefault();
     h.setPointerCapture(e.pointerId);
   }else{
-    gesture={...start,kind:a.dataset.dragKind,id:a.dataset.dragId};
+    const r=a.getBoundingClientRect();
+    gesture={...start,kind:a.dataset.dragKind,id:a.dataset.dragId,grabX:e.clientX-r.left,grabY:e.clientY-r.top};
   }
   stopPlay();
 });

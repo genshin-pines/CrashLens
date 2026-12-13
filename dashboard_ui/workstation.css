@@ -50,10 +50,8 @@ button.drop-target{box-shadow:inset 2px 0 var(--accent);background:#304340}
 .dock-ghost{position:fixed;top:0;left:0;z-index:9999;display:grid;place-items:center;
             pointer-events:none;color:var(--ink);background:#263432;border:1px solid #689a92;
             transition:width .19s cubic-bezier(.19,.8,.25,1),height .19s cubic-bezier(.19,.8,.25,1),border-radius .22s cubic-bezier(.19,.8,.25,1),background .18s;}
-.dock-ghost b{display:none;color:#e4f7f2;font:600 12px system-ui,sans-serif}
-.dock-ghost span,.dock-ghost b{grid-area:1/1;white-space:nowrap}
-.tab-ghost.lifted{width:36px!important;height:36px!important;border-radius:50%;background:#334c47}
-.tab-ghost.lifted span{opacity:0}.tab-ghost.lifted b{display:block}
+.dock-ghost span{white-space:nowrap}
+.tab-ghost.lifted{border-radius:7px;background:#334c47}
 .dock-ghost.settling{transition:transform .2s cubic-bezier(.2,.8,.24,1),width .2s,height .2s,border-radius .2s}
 .camera-ghost.lifted{width:104px!important;height:23px!important}
 @media(max-width:850px){.main{grid-template-columns:clamp(68px,var(--dock-sources,84px),24%) 6px minmax(0,1fr) 6px clamp(142px,var(--dock-inspector,174px),38%)}}
