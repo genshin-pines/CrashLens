@@ -13,7 +13,7 @@ from dashboard_results import NAMES, number
 FIELDS = ("reviewer_id","case_id","method","input_mode","cache_state","human_s","machine_s",
           "total_s","offset_error_s","match_correct","evidence_correct","selected_camera",
           "selected_source_frame_id","notes","phase","outcome","offsets","matches",
-          "machine_reference_s","manual_correction","selected_common_time_s","assistance_source")
+          "machine_reference_s","manual_correction","selected_common_time_s","assistance_source","collision_assessment")
 CAMERAS = tuple(NAMES)
 
 
@@ -58,7 +58,7 @@ def comparable_groups(rows):
     """Use only strata with success in both modes; disclose all outcomes."""
     groups = {}
     for row in rows:
-        if row["quality_pass"] != 1:
+        if row["quality_pass"] != 1 or row["phase"] == "smoke":
             continue
         key = (row["case_id"],row["input_mode"],row["cache_state"],row["phase"])
         modes = groups.setdefault(key, {"manual":[], "assisted":[]})
@@ -70,13 +70,21 @@ def comparable_groups(rows):
             for key, v in groups.items() if v["manual"] and v["assisted"] and median(v["manual"])>0]
 
 
+def match_pair(value):
+    # Order of the two local IDs is not meaningful.
+    a, sep, b = str(value).partition("=")
+    if not sep:
+        return a.strip()
+    return "=".join(sorted((a.strip(), b.strip())))
+
+
 def score_row(row, ref):
     offsets = json.loads(row["offsets"] or "{}")
     expected = ref.get("offsets", {})
     errors = [abs(offsets[c]-o) if number(offsets.get(c)) else None for c,o in expected.items()]
     error = max(errors) if errors and all(e is not None for e in errors) else None
-    match = set(json.loads(row["matches"] or "[]"))
-    true_match = set(ref.get("matches") or [])
+    match = {match_pair(x) for x in json.loads(row["matches"] or "[]")}
+    true_match = {match_pair(x) for x in (ref.get("matches") or [])}
     target = (ref.get("evidence") or {}).get(row["selected_camera"])
     if row["selected_source_frame_id"]:
         frame = int(row["selected_source_frame_id"])
@@ -85,7 +93,8 @@ def score_row(row, ref):
     evidence_ok = int(bool(target and target[0] <= frame <= target[1]))
     match_ok = int(true_match == match) if "matches" in ref else None
     toler = ref.get("offset_tolerance_s", .2)
-    quality = int(row["outcome"]=="complete" and bool(evidence_ok)
+    collision_ok = "collision" not in ref or row.get("collision_assessment") == ref["collision"]
+    quality = int(row["outcome"]=="complete" and bool(evidence_ok) and collision_ok
                   and (match_ok is None or match_ok == 1)
                   and (not expected or error is not None and error <= toler))
     return dict(row, offset_error_s=error, match_correct=match_ok, evidence_correct=evidence_ok,
@@ -98,6 +107,8 @@ def score_sessions(input_path, reference, output, phase):
         rows = [score_row(row, refs[row["case_id"]]) for row in csv.DictReader(f) if row["phase"] == phase]
     if not rows:
         raise ValueError("所选阶段没有记录")
+    if phase=="formal" and any(refs[r["case_id"]].get("status")!="independently_reviewed" for r in rows):
+        raise ValueError("正式评分需要 independently_reviewed 参考答案")
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w",encoding="utf-8-sig",newline="") as f:
         writer = csv.DictWriter(f, [*FIELDS, "quality_pass"])
@@ -136,6 +147,8 @@ def review_async(case, method, reviewer, manifest, output, phase):
     from dashboard_video import open_video, snapshot
 
     raw, deadline = manifest_at(manifest, case)
+    if phase != "smoke" and reviewer.upper().startswith(("AUTO-","SMOKE-")):
+        raise ValueError("自动试跑只能使用 --phase smoke")
     if phase == "formal" and raw.get("kind") != "formal_candidate":
         raise ValueError("正式试验必须使用明确审核过的 formal_candidate 清单")
     started = perf_counter()
@@ -146,6 +159,7 @@ def review_async(case, method, reviewer, manifest, output, phase):
     guessed, confirmed_matches = {}, []
     source_frame, common, selected = None, None, ""
     correction = False
+    collision_assessment = ""
     outcome = "failed"
     note = ""
     hint = {}
@@ -154,6 +168,9 @@ def review_async(case, method, reviewer, manifest, output, phase):
     created = False
     try:
         videos = {c:open_video(manifest.parent/p,c) for c,p in raw["views"].items()}
+        observations = {}
+        if raw.get("observations"):
+            observations = json.loads((manifest.parent/raw["observations"]).read_text(encoding="utf-8-sig"))
         cameras = list(videos)
         camera = cameras[0]
         at = {c:0 for c in videos}
@@ -165,6 +182,8 @@ def review_async(case, method, reviewer, manifest, output, phase):
             hint = json.loads((manifest.parent/hintfile).read_text(encoding="utf-8-sig"))
             if hint.get("case_id") != case:
                 raise ValueError("辅助 JSON 不属于当前案例")
+            if phase == "formal" and str(hint.get("origin","")).startswith("pilot_"):
+                raise ValueError("试跑预置辅助不可用于正式条件")
             machine_s = perf_counter()-begin
             machine_ref = hint.get("machine_reference_s")
             assist_source = "cached_help"
@@ -183,7 +202,7 @@ def review_async(case, method, reviewer, manifest, output, phase):
         match_lines = [str(g.get("global_id"))+" = "+" / ".join(
             f"{p.get('camera')}:L{p.get('local_id')}" for p in g.get("members", [])) for g in match_data]
         print("任务：独立估计各路起点偏移，记录同一车辆的局部 ID 对，选择可支持判断的源镜头和源帧。")
-        print("1/2/3 换镜头；A/D 单步；J/L 十步；O 偏移；V 录入车辆 ID；回车提交；Esc 取消。")
+        print("1/2/3 换镜头；A/D 单步；J/L 十步；O 偏移；V 录入车辆 ID；C 碰撞判断；回车提交；Esc 取消。")
         if match_lines:
             print("辅助匹配候选（需人工确认）：\n"+"\n".join(match_lines))
         cv2.namedWindow(window, cv2.WINDOW_NORMAL)
@@ -205,6 +224,12 @@ def review_async(case, method, reviewer, manifest, output, phase):
                     image = np.zeros((254,450,3),np.uint8)
                     visible = False
                 text = f"{cam} | F{v.frame_at(local)+1} | {local:.2f}s" if visible else f"{cam} | no frame"
+                if visible:
+                    for item in observations.get(cam,{}).get(str(v.frame_at(local)+1),[]):
+                        x1,y1,x2,y2 = [int(max(0,min(.999,p))*s) for p,s in zip(item["box"],(450,254,450,254))]
+                        cv2.rectangle(image,(x1,y1),(x2,y2),(116,168,173),1)
+                        cv2.putText(image,"L"+str(item["id"]),(x1,max(12,y1-3)),
+                                    cv2.FONT_HERSHEY_SIMPLEX,.37,(154,214,215),1)
                 cv2.putText(image,text,(7,22),cv2.FONT_HERSHEY_SIMPLEX,.50,
                             (120,246,220) if cam==camera else (225,225,225),1)
                 panels.append(image)
@@ -238,6 +263,12 @@ def review_async(case, method, reviewer, manifest, output, phase):
                             continue
                         correction |= method=="assisted" and revised!=guessed.get(cam)
                         guessed[cam] = revised
+            if key in (ord("c"),ord("C")):
+                val=read_before("碰撞判断（yes/no/unknown）: ",started+deadline).strip().lower()
+                if val in ("yes","no","unknown"):
+                    collision_assessment=val
+                else:
+                    print("未记录：请填 yes、no 或 unknown。")
             if key in (ord("v"),ord("V")):
                 answer = read_before("录入确认的匹配（用分号分隔，例如 dash_a:L1=roadside:L2）: ", started+deadline)
                 confirmed_matches = [x.strip() for x in answer.split(";") if x.strip()]
@@ -258,10 +289,13 @@ def review_async(case, method, reviewer, manifest, output, phase):
     finally:
         end = perf_counter()
         if created:
-            cv2.destroyAllWindows()
+            try:
+                cv2.destroyAllWindows()
+            except cv2.error:
+                pass
         append(output, dict(reviewer_id=reviewer,case_id=case,method=method,input_mode="hidden_offset",
                cache_state=cache,human_s=round((end-human_begin) if created else 0,3),
-               machine_s=round(machine_s,3),machine_reference_s=machine_ref,total_s=round(end-started,3),
+               machine_s=round(machine_s,6),machine_reference_s=machine_ref,total_s=round(end-started,3),
                outcome=outcome,phase=phase,selected_camera=selected,selected_source_frame_id=source_frame,
                offsets=json.dumps(guessed),matches=json.dumps(confirmed_matches),manual_correction=int(correction),
-               selected_common_time_s=common,notes=note,assistance_source=assist_source))
+               selected_common_time_s=common,notes=note,assistance_source=assist_source,collision_assessment=collision_assessment))

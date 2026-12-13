@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent
 BENCH = ROOT / "outputs" / "accident_benchmark"
 COMPARISON = "comparison_pretrained3_q90.json"
 NAMES = {"roadside": "路侧", "dash_a": "车载 A", "dash_b": "车载 B"}
+REPORT_ROUTES = ("offline", "qwen_then_deepseek", "deepseek_vision")
 FILES = ("frame_map", "sync_log", "matches", "detection", "facts", "report")
 
 
@@ -71,20 +72,44 @@ def inventory(root=ROOT):
     names = {p.parent.name for p in bench.glob("*/events.json")}
     names.update(p.parent.name for p in (root / "outputs").glob("*/multi/facts.json"))
     names.update(p.parent.parent.name for p in (root / "outputs/team").glob("*/*/*.json"))
+    names.update(p.parent.parent.parent.name for p in (root / "outputs/team").glob("*/*/*/report.json"))
+    names.update(p.parent.name for p in (root / "outputs/tangjiahao-benchmark").glob("*/detection.json"))
     return sorted(names, key=lambda key: (key not in {"case07", "case05"}, key != "case07", key))
 
 
-def case_data(case, root=ROOT, mode="multi"):
+def artifact(path):
+    data = read(path)
+    return data if data.get("schema_version", 1) == 1 else {}
+
+
+def report_routes(case, mode, root=ROOT):
+    if mode not in ("fixed", "multi") or case not in inventory(root):
+        return []
+    folder = root / "outputs/team" / case / mode
+    return [route for route in REPORT_ROUTES if artifact(folder / route / "report.json")]
+
+
+def case_data(case, root=ROOT, mode="multi", route=None):
     if case not in inventory(root) or mode not in ("fixed", "multi"):
         raise ValueError("未知案例或模式")
     bench = root / "outputs" / "accident_benchmark"
     team = root / "outputs/team" / case / mode
     older = root / "outputs" / case / mode
-    team_data = {key: read(team / f"{key}.json") for key in FILES}
-    team_data = {k: v if v.get("schema_version", 1) == 1 else {} for k, v in team_data.items()}
+    team_data = {key: artifact(team / f"{key}.json") for key in FILES}
     provenance = {k: "团队输出" for k, v in team_data.items() if v}
     data = dict(team_data)
     directories = {k: team for k in FILES}
+    routes = report_routes(case, mode, root)
+    chosen = route if route in routes else (routes[0] if routes and not data["report"] else None)
+    if chosen:
+        # Evidence and facts are scoped to the variant directory. Never borrow
+        # a canonical E001 merely because a nested report also references "E001".
+        for key in ("facts", "report"):
+            data[key] = artifact(team / chosen / f"{key}.json")
+            directories[key] = team / chosen
+            provenance.pop(key, None)
+            if data[key]:
+                provenance[key] = "团队报告 · " + chosen
     for key in ("facts", "report", "matches", "frame_map"):
         if not data[key]:
             data[key] = read(older / f"{key}.json")
@@ -101,6 +126,21 @@ def case_data(case, root=ROOT, mode="multi"):
     frames = [dict(frame, tracks=sources_of(frame, legacy_map)) for frame in data["frame_map"].get("frames", [])
               if number(frame.get("time_s")) and isinstance(frame.get("frame_id"), int)]
     frames.sort(key=lambda frame: frame["time_s"])
+    if not data["detection"]:
+        benchmark = artifact(root / "outputs/tangjiahao-benchmark" / case / "detection.json")
+        paired = {mode: r for mode, r in (benchmark.get("modes") or {}).items() if isinstance(r, dict)}
+        # A saved benchmark may come from a different subset of views. Only
+        # accept a candidate time map if its exact source-frame join is safe.
+        compatible = bool(paired) and all(
+            not frames or not row.get("candidate") or (
+                (c := row["candidate"]).get("source_end_frame_id") is not None
+                and any(f["tracks"].get(c.get("camera"), {}).get("source_frame_id")
+                        == c["source_end_frame_id"] and number(c.get("end_s"))
+                        and abs(f["time_s"] - c["end_s"]) <= .051 for f in frames)
+            ) for row in paired.values())
+        if benchmark.get("case_id") == case and compatible:
+            data["detection"] = benchmark
+            provenance["detection"] = "团队评测 · SimpleTAD"
     if not data["detection"] and legacy_map:
         compare = read(bench / COMPARISON) or read(root / "benchmarks" / COMPARISON)
         row = next((r for r in compare.get("cases", []) if r.get("case") == case), {})
@@ -109,9 +149,9 @@ def case_data(case, root=ROOT, mode="multi"):
             provenance["detection"] = "MVP · SimpleTAD"
     # A legacy report's references are scoped to its own facts bundle. Never
     # resolve an E001 or F001 against a different producer's namespace.
-    report_refs = directories["report"] == directories["facts"]
+    report_refs = bool(data["report"] and data["facts"] and directories["report"] == directories["facts"])
     return dict(data, case=case, frames=frames, provenance=provenance, root=root,
-                facts_dir=directories["facts"], report_refs=report_refs)
+                facts_dir=directories["facts"], report_refs=report_refs, report_route=chosen)
 
 
 def evidence_rows(data):

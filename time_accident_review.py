@@ -91,7 +91,7 @@ def main():
         parser.add_argument("sessions", type=Path)
         parser.add_argument("--reference", required=True, type=Path)
         parser.add_argument("--output", required=True, type=Path)
-        parser.add_argument("--phase", choices=("pilot","formal"), default="pilot")
+        parser.add_argument("--phase", choices=("smoke","pilot","formal"), default="pilot")
         args = parser.parse_args()
         score_sessions(args.sessions,args.reference,args.output,args.phase)
         return
@@ -101,7 +101,7 @@ def main():
     parser.add_argument("--comparison", default="comparison.json")
     parser.add_argument("--manifest", type=Path, help="Asynchronous clips and optional assistance")
     parser.add_argument("--output", type=Path, default=ROOT/"outputs/review/review_sessions.csv")
-    parser.add_argument("--phase", choices=("pilot","formal"), default="pilot")
+    parser.add_argument("--phase", choices=("smoke","pilot","formal"), default="pilot")
     args = parser.parse_args()
     if args.manifest:
         review_async(args.case,args.method,args.reviewer,args.manifest,args.output,args.phase)

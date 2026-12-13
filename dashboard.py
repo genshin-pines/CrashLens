@@ -12,7 +12,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from dashboard_results import (ROOT, NAMES, case_data, evidence_index, evidence_rows,
-                               inside, inventory, realign, segments)
+                               inside, inventory, realign, report_routes, segments)
 from dashboard_video import analyze, open_video, shared_range, snapshot
 
 component = components.declare_component("crashlens_workstation", path=str(ROOT / "dashboard_ui"))
@@ -135,6 +135,8 @@ def analyze_panel(run):
     if not run:
         return
     with st.expander("复核  /  重新计算本地录像"):
+        if run["detection"]:
+            st.caption(f"检测完成 · {run['detection']['elapsed_s']:.2f} 秒 · 结果见证据标签")
         vids = run["videos"]
         lo, hi = shared_range(vids)
         if hi-lo < 1.5:
@@ -171,6 +173,8 @@ def analyze_panel(run):
                     result = fuse_risks(prepared, "roadside", limits)
                 run["detection"] = dict(result, interval_s=[start, stop], elapsed_s=elapsed,
                                         risk_windows=series)
+                # The component is emitted before this expander on a Streamlit run.
+                st.rerun()
             except (ImportError, ValueError, OSError, RuntimeError, cv2.error) as exc:
                 st.error(f"未能计算：{exc}。原始录像仍可复核。")
 
@@ -321,11 +325,19 @@ def app():
                 label_visibility="collapsed", key=f"input-{run['temp'].name if run else 'base'}")
     mode = top[1].selectbox("输出", ["multi","fixed"], format_func={"multi":"多视角","fixed":"固定视角"}.get,
                             label_visibility="collapsed")
+    route = None
     if label == "本地导入":
         data = from_upload(run)
     else:
-        data = case_data(label, mode=mode)
-    key = f"{label}/{mode}" + (run["temp"].name if label == "本地导入" and run else "")
+        routes = report_routes(label, mode)
+        if routes:
+            route = top[4].selectbox("报告路线", [None, *routes],
+                    format_func={None:"报告 · 默认", "offline":"报告 · 离线",
+                                 "qwen_then_deepseek":"报告 · Qwen → DeepSeek",
+                                 "deepseek_vision":"报告 · DeepSeek Vision"}.get,
+                    label_visibility="collapsed", key=f"route-{label}-{mode}")
+        data = case_data(label, mode=mode, route=route)
+    key = f"{label}/{mode}/{route or 'default'}" + (run["temp"].name if label == "本地导入" and run else "")
     manual = st.session_state.setdefault("case_offsets", {})
     if label != "本地导入" and camera_list(data):
         with top[3].popover("校正偏移"):
