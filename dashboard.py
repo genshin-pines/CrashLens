@@ -292,7 +292,11 @@ def apply_action(data, state, act):
 def app():
     st.set_page_config(page_title="CrashLens / 事故复核台", layout="wide")
     st.markdown("""<style>
-    :root {color-scheme:dark} .stApp {background:#191c1d;color:#dce0de}
+    :root {color-scheme:dark;--workstation-ui:"Microsoft YaHei","微软雅黑","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif}
+    .stApp {background:#191c1d;color:#dce0de}
+    .stApp,.stApp :is(button,input,select,textarea,label,p),[data-baseweb="select"],[data-baseweb="menu"] {
+      font-family:var(--workstation-ui)
+    }
     [data-testid="stMainBlockContainer"] {padding:10px 12px;max-width:none}
     [data-testid="stHeader"] {display:none}
     .st-key-workspace_tools [data-testid="stVerticalBlock"] {gap:6px}
