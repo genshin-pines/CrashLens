@@ -1,0 +1,16 @@
+sample_id,camera,true_offset_s,true_offset_frames,estimated_offset_s,status,method,reason,error_s,error_frames,within_2_frames,evidence_count
+case05_sync_a,roadside,0.0,0,0.0,reference,baseline,baseline camera defines time zero,0.0,0.0,True,
+case05_sync_a,dash_a,0.0,0,0.1,estimated,reid_anchored_contact_event,anchored_contact_event_cluster,0.1,1.0,True,1
+case05_sync_a,dash_b,0.0,0,,unresolved,reid_anchored_contact_event,no_anchored_contact_event,,,,0
+case05_sync_b,roadside,0.0,0,0.0,reference,baseline,baseline camera defines time zero,0.0,0.0,True,
+case05_sync_b,dash_a,0.5,5,0.55,estimated,reid_anchored_contact_event,anchored_contact_event_cluster,0.05,0.5,True,3
+case05_sync_b,dash_b,0.3,3,,unresolved,reid_anchored_contact_event,no_anchored_contact_event,,,,0
+case05_sync_c,roadside,0.0,0,0.0,reference,baseline,baseline camera defines time zero,0.0,0.0,True,
+case05_sync_c,dash_a,-0.5,-5,-0.4,estimated,reid_anchored_contact_event,anchored_contact_event_cluster,0.1,1.0,True,1
+case05_sync_c,dash_b,-0.3,-3,,unresolved,reid_anchored_contact_event,no_anchored_contact_event,,,,0
+case05_sync_fail,roadside,0.0,0,0.0,reference,baseline,baseline camera defines time zero,0.0,0.0,True,
+case05_sync_fail,dash_a,-0.2,-2,,unresolved,reid_anchored_contact_event,no_anchored_contact_event,,,,0
+case05_sync_fail,dash_b,-0.1,-1,,unresolved,reid_anchored_contact_event,no_anchored_contact_event,,,,0
+case05_sync_fail_manual,roadside,0.0,0,0.0,reference,baseline,baseline camera defines time zero,0.0,0.0,True,
+case05_sync_fail_manual,dash_a,-0.2,-2,-0.2,manual,manual,manual offset provided in input manifest,0.0,0.0,True,0
+case05_sync_fail_manual,dash_b,-0.1,-1,-0.1,manual,manual,manual offset provided in input manifest,0.0,0.0,True,0

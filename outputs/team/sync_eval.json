@@ -1,0 +1,364 @@
+{
+  "samples": [
+    {
+      "sample_id": "case05_sync_a",
+      "case_id": "case05",
+      "profile": "zero",
+      "reference": "case05_sync_a.json",
+      "output": "outputs/team/case05/sync_a",
+      "fps": 10,
+      "views": [
+        {
+          "sample_id": "case05_sync_a",
+          "camera": "roadside",
+          "true_offset_s": 0.0,
+          "true_offset_frames": 0,
+          "estimated_offset_s": 0.0,
+          "status": "reference",
+          "method": "baseline",
+          "reason": "baseline camera defines time zero",
+          "error_s": 0.0,
+          "error_frames": 0.0,
+          "within_2_frames": true,
+          "evidence_count": null
+        },
+        {
+          "sample_id": "case05_sync_a",
+          "camera": "dash_a",
+          "true_offset_s": 0.0,
+          "true_offset_frames": 0,
+          "estimated_offset_s": 0.1,
+          "status": "estimated",
+          "method": "reid_anchored_contact_event",
+          "reason": "anchored_contact_event_cluster",
+          "error_s": 0.1,
+          "error_frames": 1.0,
+          "within_2_frames": true,
+          "evidence_count": 1
+        },
+        {
+          "sample_id": "case05_sync_a",
+          "camera": "dash_b",
+          "true_offset_s": 0.0,
+          "true_offset_frames": 0,
+          "estimated_offset_s": null,
+          "status": "unresolved",
+          "method": "reid_anchored_contact_event",
+          "reason": "no_anchored_contact_event",
+          "error_s": null,
+          "error_frames": null,
+          "within_2_frames": null,
+          "evidence_count": 0
+        }
+      ],
+      "summary": {
+        "reference": 1,
+        "auto_estimated": 1,
+        "auto_within_2_frames": 1,
+        "unresolved": 1,
+        "manual": 0,
+        "missing": 0,
+        "sample_has_auto_positive": true,
+        "sample_all_resolved": false
+      },
+      "frame_map": {
+        "frames": 55,
+        "sources": 110,
+        "time_consistent": true,
+        "unresolved_in_map": [],
+        "warnings": []
+      },
+      "warnings": []
+    },
+    {
+      "sample_id": "case05_sync_b",
+      "case_id": "case05",
+      "profile": "positive",
+      "reference": "case05_sync_b.json",
+      "output": "outputs/team/case05/sync_b",
+      "fps": 10,
+      "views": [
+        {
+          "sample_id": "case05_sync_b",
+          "camera": "roadside",
+          "true_offset_s": 0.0,
+          "true_offset_frames": 0,
+          "estimated_offset_s": 0.0,
+          "status": "reference",
+          "method": "baseline",
+          "reason": "baseline camera defines time zero",
+          "error_s": 0.0,
+          "error_frames": 0.0,
+          "within_2_frames": true,
+          "evidence_count": null
+        },
+        {
+          "sample_id": "case05_sync_b",
+          "camera": "dash_a",
+          "true_offset_s": 0.5,
+          "true_offset_frames": 5,
+          "estimated_offset_s": 0.55,
+          "status": "estimated",
+          "method": "reid_anchored_contact_event",
+          "reason": "anchored_contact_event_cluster",
+          "error_s": 0.05,
+          "error_frames": 0.5,
+          "within_2_frames": true,
+          "evidence_count": 3
+        },
+        {
+          "sample_id": "case05_sync_b",
+          "camera": "dash_b",
+          "true_offset_s": 0.3,
+          "true_offset_frames": 3,
+          "estimated_offset_s": null,
+          "status": "unresolved",
+          "method": "reid_anchored_contact_event",
+          "reason": "no_anchored_contact_event",
+          "error_s": null,
+          "error_frames": null,
+          "within_2_frames": null,
+          "evidence_count": 0
+        }
+      ],
+      "summary": {
+        "reference": 1,
+        "auto_estimated": 1,
+        "auto_within_2_frames": 1,
+        "unresolved": 1,
+        "manual": 0,
+        "missing": 0,
+        "sample_has_auto_positive": true,
+        "sample_all_resolved": false
+      },
+      "frame_map": {
+        "frames": 50,
+        "sources": 100,
+        "time_consistent": true,
+        "unresolved_in_map": [],
+        "warnings": []
+      },
+      "warnings": []
+    },
+    {
+      "sample_id": "case05_sync_c",
+      "case_id": "case05",
+      "profile": "negative",
+      "reference": "case05_sync_c.json",
+      "output": "outputs/team/case05/sync_c",
+      "fps": 10,
+      "views": [
+        {
+          "sample_id": "case05_sync_c",
+          "camera": "roadside",
+          "true_offset_s": 0.0,
+          "true_offset_frames": 0,
+          "estimated_offset_s": 0.0,
+          "status": "reference",
+          "method": "baseline",
+          "reason": "baseline camera defines time zero",
+          "error_s": 0.0,
+          "error_frames": 0.0,
+          "within_2_frames": true,
+          "evidence_count": null
+        },
+        {
+          "sample_id": "case05_sync_c",
+          "camera": "dash_a",
+          "true_offset_s": -0.5,
+          "true_offset_frames": -5,
+          "estimated_offset_s": -0.4,
+          "status": "estimated",
+          "method": "reid_anchored_contact_event",
+          "reason": "anchored_contact_event_cluster",
+          "error_s": 0.1,
+          "error_frames": 1.0,
+          "within_2_frames": true,
+          "evidence_count": 1
+        },
+        {
+          "sample_id": "case05_sync_c",
+          "camera": "dash_b",
+          "true_offset_s": -0.3,
+          "true_offset_frames": -3,
+          "estimated_offset_s": null,
+          "status": "unresolved",
+          "method": "reid_anchored_contact_event",
+          "reason": "no_anchored_contact_event",
+          "error_s": null,
+          "error_frames": null,
+          "within_2_frames": null,
+          "evidence_count": 0
+        }
+      ],
+      "summary": {
+        "reference": 1,
+        "auto_estimated": 1,
+        "auto_within_2_frames": 1,
+        "unresolved": 1,
+        "manual": 0,
+        "missing": 0,
+        "sample_has_auto_positive": true,
+        "sample_all_resolved": false
+      },
+      "frame_map": {
+        "frames": 51,
+        "sources": 102,
+        "time_consistent": true,
+        "unresolved_in_map": [],
+        "warnings": []
+      },
+      "warnings": []
+    },
+    {
+      "sample_id": "case05_sync_fail",
+      "case_id": "case05",
+      "profile": "failure",
+      "reference": "case05_sync_fail.json",
+      "output": "outputs/team/case05/sync_fail",
+      "fps": 10,
+      "views": [
+        {
+          "sample_id": "case05_sync_fail",
+          "camera": "roadside",
+          "true_offset_s": 0.0,
+          "true_offset_frames": 0,
+          "estimated_offset_s": 0.0,
+          "status": "reference",
+          "method": "baseline",
+          "reason": "baseline camera defines time zero",
+          "error_s": 0.0,
+          "error_frames": 0.0,
+          "within_2_frames": true,
+          "evidence_count": null
+        },
+        {
+          "sample_id": "case05_sync_fail",
+          "camera": "dash_a",
+          "true_offset_s": -0.2,
+          "true_offset_frames": -2,
+          "estimated_offset_s": null,
+          "status": "unresolved",
+          "method": "reid_anchored_contact_event",
+          "reason": "no_anchored_contact_event",
+          "error_s": null,
+          "error_frames": null,
+          "within_2_frames": null,
+          "evidence_count": 0
+        },
+        {
+          "sample_id": "case05_sync_fail",
+          "camera": "dash_b",
+          "true_offset_s": -0.1,
+          "true_offset_frames": -1,
+          "estimated_offset_s": null,
+          "status": "unresolved",
+          "method": "reid_anchored_contact_event",
+          "reason": "no_anchored_contact_event",
+          "error_s": null,
+          "error_frames": null,
+          "within_2_frames": null,
+          "evidence_count": 0
+        }
+      ],
+      "summary": {
+        "reference": 1,
+        "auto_estimated": 0,
+        "auto_within_2_frames": 0,
+        "unresolved": 2,
+        "manual": 0,
+        "missing": 0,
+        "sample_has_auto_positive": false,
+        "sample_all_resolved": false
+      },
+      "frame_map": {
+        "frames": 32,
+        "sources": 32,
+        "time_consistent": true,
+        "unresolved_in_map": [],
+        "warnings": []
+      },
+      "warnings": []
+    },
+    {
+      "sample_id": "case05_sync_fail_manual",
+      "case_id": "case05",
+      "profile": "manual",
+      "reference": "case05_sync_fail_manual.json",
+      "output": "outputs/team/case05/sync_fail_manual",
+      "fps": 10,
+      "views": [
+        {
+          "sample_id": "case05_sync_fail_manual",
+          "camera": "roadside",
+          "true_offset_s": 0.0,
+          "true_offset_frames": 0,
+          "estimated_offset_s": 0.0,
+          "status": "reference",
+          "method": "baseline",
+          "reason": "baseline camera defines time zero",
+          "error_s": 0.0,
+          "error_frames": 0.0,
+          "within_2_frames": true,
+          "evidence_count": null
+        },
+        {
+          "sample_id": "case05_sync_fail_manual",
+          "camera": "dash_a",
+          "true_offset_s": -0.2,
+          "true_offset_frames": -2,
+          "estimated_offset_s": -0.2,
+          "status": "manual",
+          "method": "manual",
+          "reason": "manual offset provided in input manifest",
+          "error_s": 0.0,
+          "error_frames": 0.0,
+          "within_2_frames": true,
+          "evidence_count": 0
+        },
+        {
+          "sample_id": "case05_sync_fail_manual",
+          "camera": "dash_b",
+          "true_offset_s": -0.1,
+          "true_offset_frames": -1,
+          "estimated_offset_s": -0.1,
+          "status": "manual",
+          "method": "manual",
+          "reason": "manual offset provided in input manifest",
+          "error_s": 0.0,
+          "error_frames": 0.0,
+          "within_2_frames": true,
+          "evidence_count": 0
+        }
+      ],
+      "summary": {
+        "reference": 1,
+        "auto_estimated": 0,
+        "auto_within_2_frames": 0,
+        "unresolved": 0,
+        "manual": 2,
+        "missing": 0,
+        "sample_has_auto_positive": false,
+        "sample_all_resolved": true
+      },
+      "frame_map": {
+        "frames": 30,
+        "sources": 90,
+        "time_consistent": true,
+        "unresolved_in_map": [],
+        "warnings": []
+      },
+      "warnings": []
+    }
+  ],
+  "summary": {
+    "samples": 5,
+    "auto_estimated": 3,
+    "auto_within_2_frames": 3,
+    "unresolved": 5,
+    "manual": 2,
+    "reference": 5,
+    "samples_with_auto_positive": 3,
+    "samples_all_resolved": 1
+  }
+}

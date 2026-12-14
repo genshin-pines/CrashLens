@@ -6,6 +6,12 @@
       "time_s": 0.0,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000001.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 1,
+          "local_time_s": 0.0
+        }
       }
     },
     {
@@ -13,6 +19,12 @@
       "time_s": 0.1,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000002.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 2,
+          "local_time_s": 0.1
+        }
       }
     },
     {
@@ -20,6 +32,12 @@
       "time_s": 0.2,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000003.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 3,
+          "local_time_s": 0.2
+        }
       }
     },
     {
@@ -27,6 +45,12 @@
       "time_s": 0.3,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000004.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 4,
+          "local_time_s": 0.3
+        }
       }
     },
     {
@@ -34,6 +58,12 @@
       "time_s": 0.4,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000005.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 5,
+          "local_time_s": 0.4
+        }
       }
     },
     {
@@ -41,6 +71,12 @@
       "time_s": 0.5,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000006.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 6,
+          "local_time_s": 0.5
+        }
       }
     },
     {
@@ -48,6 +84,12 @@
       "time_s": 0.6,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000007.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 7,
+          "local_time_s": 0.6
+        }
       }
     },
     {
@@ -55,6 +97,12 @@
       "time_s": 0.7,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000008.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 8,
+          "local_time_s": 0.7
+        }
       }
     },
     {
@@ -62,6 +110,12 @@
       "time_s": 0.8,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000009.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 9,
+          "local_time_s": 0.8
+        }
       }
     },
     {
@@ -69,6 +123,12 @@
       "time_s": 0.9,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000010.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 10,
+          "local_time_s": 0.9
+        }
       }
     },
     {
@@ -76,6 +136,12 @@
       "time_s": 1.0,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000011.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 11,
+          "local_time_s": 1.0
+        }
       }
     },
     {
@@ -83,6 +149,12 @@
       "time_s": 1.1,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000012.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 12,
+          "local_time_s": 1.1
+        }
       }
     },
     {
@@ -90,6 +162,12 @@
       "time_s": 1.2,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000013.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 13,
+          "local_time_s": 1.2
+        }
       }
     },
     {
@@ -97,6 +175,12 @@
       "time_s": 1.3,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000014.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 14,
+          "local_time_s": 1.3
+        }
       }
     },
     {
@@ -104,6 +188,12 @@
       "time_s": 1.4,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000015.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 15,
+          "local_time_s": 1.4
+        }
       }
     },
     {
@@ -111,6 +201,12 @@
       "time_s": 1.5,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000016.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 16,
+          "local_time_s": 1.5
+        }
       }
     },
     {
@@ -118,6 +214,12 @@
       "time_s": 1.6,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000017.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 17,
+          "local_time_s": 1.6
+        }
       }
     },
     {
@@ -125,6 +227,12 @@
       "time_s": 1.7,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000018.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 18,
+          "local_time_s": 1.7
+        }
       }
     },
     {
@@ -132,6 +240,12 @@
       "time_s": 1.8,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000019.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 19,
+          "local_time_s": 1.8
+        }
       }
     },
     {
@@ -139,6 +253,12 @@
       "time_s": 1.9,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000020.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 20,
+          "local_time_s": 1.9
+        }
       }
     },
     {
@@ -146,6 +266,12 @@
       "time_s": 2.0,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000021.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 21,
+          "local_time_s": 2.0
+        }
       }
     },
     {
@@ -153,6 +279,12 @@
       "time_s": 2.1,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000022.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 22,
+          "local_time_s": 2.1
+        }
       }
     },
     {
@@ -160,6 +292,12 @@
       "time_s": 2.2,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000023.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 23,
+          "local_time_s": 2.2
+        }
       }
     },
     {
@@ -167,6 +305,12 @@
       "time_s": 2.3,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000024.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 24,
+          "local_time_s": 2.3
+        }
       }
     },
     {
@@ -174,6 +318,12 @@
       "time_s": 2.4,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000025.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 25,
+          "local_time_s": 2.4
+        }
       }
     },
     {
@@ -181,6 +331,12 @@
       "time_s": 2.5,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000026.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 26,
+          "local_time_s": 2.5
+        }
       }
     },
     {
@@ -188,6 +344,12 @@
       "time_s": 2.6,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000027.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 27,
+          "local_time_s": 2.6
+        }
       }
     },
     {
@@ -195,6 +357,12 @@
       "time_s": 2.7,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000028.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 28,
+          "local_time_s": 2.7
+        }
       }
     },
     {
@@ -202,6 +370,12 @@
       "time_s": 2.8,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000029.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 29,
+          "local_time_s": 2.8
+        }
       }
     },
     {
@@ -209,6 +383,12 @@
       "time_s": 2.9,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000030.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 30,
+          "local_time_s": 2.9
+        }
       }
     },
     {
@@ -216,6 +396,12 @@
       "time_s": 3.0,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000031.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 31,
+          "local_time_s": 3.0
+        }
       }
     },
     {
@@ -223,6 +409,12 @@
       "time_s": 3.1,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000032.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 32,
+          "local_time_s": 3.1
+        }
       }
     },
     {
@@ -230,6 +422,12 @@
       "time_s": 3.2,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000033.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 33,
+          "local_time_s": 3.2
+        }
       }
     },
     {
@@ -237,6 +435,12 @@
       "time_s": 3.3,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000034.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 34,
+          "local_time_s": 3.3
+        }
       }
     },
     {
@@ -244,6 +448,12 @@
       "time_s": 3.4,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000035.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 35,
+          "local_time_s": 3.4
+        }
       }
     },
     {
@@ -251,6 +461,12 @@
       "time_s": 3.5,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000036.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 36,
+          "local_time_s": 3.5
+        }
       }
     },
     {
@@ -258,6 +474,12 @@
       "time_s": 3.6,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000037.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 37,
+          "local_time_s": 3.6
+        }
       }
     },
     {
@@ -265,6 +487,12 @@
       "time_s": 3.7,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000038.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 38,
+          "local_time_s": 3.7
+        }
       }
     },
     {
@@ -272,6 +500,12 @@
       "time_s": 3.8,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000039.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 39,
+          "local_time_s": 3.8
+        }
       }
     },
     {
@@ -279,6 +513,12 @@
       "time_s": 3.9,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000040.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 40,
+          "local_time_s": 3.9
+        }
       }
     },
     {
@@ -286,6 +526,12 @@
       "time_s": 4.0,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000041.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 41,
+          "local_time_s": 4.0
+        }
       }
     },
     {
@@ -293,6 +539,12 @@
       "time_s": 4.1,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000042.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 42,
+          "local_time_s": 4.1
+        }
       }
     },
     {
@@ -300,6 +552,12 @@
       "time_s": 4.2,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000043.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 43,
+          "local_time_s": 4.2
+        }
       }
     },
     {
@@ -307,6 +565,12 @@
       "time_s": 4.3,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000044.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 44,
+          "local_time_s": 4.3
+        }
       }
     },
     {
@@ -314,6 +578,12 @@
       "time_s": 4.4,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000045.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 45,
+          "local_time_s": 4.4
+        }
       }
     },
     {
@@ -321,6 +591,12 @@
       "time_s": 4.5,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000046.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 46,
+          "local_time_s": 4.5
+        }
       }
     },
     {
@@ -328,6 +604,12 @@
       "time_s": 4.6,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000047.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 47,
+          "local_time_s": 4.6
+        }
       }
     },
     {
@@ -335,6 +617,12 @@
       "time_s": 4.7,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000048.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 48,
+          "local_time_s": 4.7
+        }
       }
     },
     {
@@ -342,6 +630,12 @@
       "time_s": 4.8,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000049.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 49,
+          "local_time_s": 4.8
+        }
       }
     },
     {
@@ -349,6 +643,12 @@
       "time_s": 4.9,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000050.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 50,
+          "local_time_s": 4.9
+        }
       }
     },
     {
@@ -356,6 +656,12 @@
       "time_s": 5.0,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000051.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 51,
+          "local_time_s": 5.0
+        }
       }
     },
     {
@@ -363,6 +669,12 @@
       "time_s": 5.1,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000052.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 52,
+          "local_time_s": 5.1
+        }
       }
     },
     {
@@ -370,6 +682,12 @@
       "time_s": 5.2,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000053.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 53,
+          "local_time_s": 5.2
+        }
       }
     },
     {
@@ -377,6 +695,12 @@
       "time_s": 5.3,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000054.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 54,
+          "local_time_s": 5.3
+        }
       }
     },
     {
@@ -384,6 +708,12 @@
       "time_s": 5.4,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000055.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 55,
+          "local_time_s": 5.4
+        }
       }
     },
     {
@@ -391,6 +721,12 @@
       "time_s": 5.5,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000056.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 56,
+          "local_time_s": 5.5
+        }
       }
     },
     {
@@ -398,6 +734,12 @@
       "time_s": 5.6,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000057.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 57,
+          "local_time_s": 5.6
+        }
       }
     },
     {
@@ -405,6 +747,12 @@
       "time_s": 5.7,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000058.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 58,
+          "local_time_s": 5.7
+        }
       }
     },
     {
@@ -412,6 +760,12 @@
       "time_s": 5.8,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000059.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 59,
+          "local_time_s": 5.8
+        }
       }
     },
     {
@@ -419,6 +773,12 @@
       "time_s": 5.9,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000060.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 60,
+          "local_time_s": 5.9
+        }
       }
     },
     {
@@ -426,6 +786,12 @@
       "time_s": 6.0,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000061.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 61,
+          "local_time_s": 6.0
+        }
       }
     },
     {
@@ -433,6 +799,12 @@
       "time_s": 6.1,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000062.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 62,
+          "local_time_s": 6.1
+        }
       }
     },
     {
@@ -440,6 +812,12 @@
       "time_s": 6.2,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000063.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 63,
+          "local_time_s": 6.2
+        }
       }
     },
     {
@@ -447,6 +825,12 @@
       "time_s": 6.3,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000064.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 64,
+          "local_time_s": 6.3
+        }
       }
     },
     {
@@ -454,6 +838,12 @@
       "time_s": 6.4,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000065.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 65,
+          "local_time_s": 6.4
+        }
       }
     },
     {
@@ -461,6 +851,12 @@
       "time_s": 6.5,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000066.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 66,
+          "local_time_s": 6.5
+        }
       }
     },
     {
@@ -468,6 +864,12 @@
       "time_s": 6.6,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000067.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 67,
+          "local_time_s": 6.6
+        }
       }
     },
     {
@@ -475,6 +877,12 @@
       "time_s": 6.7,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000068.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 68,
+          "local_time_s": 6.7
+        }
       }
     },
     {
@@ -482,6 +890,12 @@
       "time_s": 6.8,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000069.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 69,
+          "local_time_s": 6.8
+        }
       }
     },
     {
@@ -489,6 +903,12 @@
       "time_s": 6.9,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000070.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 70,
+          "local_time_s": 6.9
+        }
       }
     },
     {
@@ -496,6 +916,12 @@
       "time_s": 7.0,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000071.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 71,
+          "local_time_s": 7.0
+        }
       }
     },
     {
@@ -503,6 +929,12 @@
       "time_s": 7.1,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000072.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 72,
+          "local_time_s": 7.1
+        }
       }
     },
     {
@@ -510,6 +942,12 @@
       "time_s": 7.2,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000073.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 73,
+          "local_time_s": 7.2
+        }
       }
     },
     {
@@ -517,6 +955,12 @@
       "time_s": 7.3,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000074.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 74,
+          "local_time_s": 7.3
+        }
       }
     },
     {
@@ -524,6 +968,12 @@
       "time_s": 7.4,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000075.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 75,
+          "local_time_s": 7.4
+        }
       }
     },
     {
@@ -531,6 +981,12 @@
       "time_s": 7.5,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000076.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 76,
+          "local_time_s": 7.5
+        }
       }
     },
     {
@@ -538,6 +994,12 @@
       "time_s": 7.6,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000077.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 77,
+          "local_time_s": 7.6
+        }
       }
     },
     {
@@ -545,6 +1007,12 @@
       "time_s": 7.7,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000078.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 78,
+          "local_time_s": 7.7
+        }
       }
     },
     {
@@ -552,6 +1020,12 @@
       "time_s": 7.8,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000079.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 79,
+          "local_time_s": 7.8
+        }
       }
     },
     {
@@ -559,6 +1033,12 @@
       "time_s": 7.9,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000080.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 80,
+          "local_time_s": 7.9
+        }
       }
     },
     {
@@ -566,6 +1046,12 @@
       "time_s": 8.0,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000081.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 81,
+          "local_time_s": 8.0
+        }
       }
     },
     {
@@ -573,6 +1059,12 @@
       "time_s": 8.1,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000082.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 82,
+          "local_time_s": 8.1
+        }
       }
     },
     {
@@ -580,6 +1072,12 @@
       "time_s": 8.2,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000083.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 83,
+          "local_time_s": 8.2
+        }
       }
     },
     {
@@ -587,6 +1085,12 @@
       "time_s": 8.3,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000084.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 84,
+          "local_time_s": 8.3
+        }
       }
     },
     {
@@ -594,6 +1098,12 @@
       "time_s": 8.4,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000085.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 85,
+          "local_time_s": 8.4
+        }
       }
     },
     {
@@ -601,6 +1111,12 @@
       "time_s": 8.5,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000086.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 86,
+          "local_time_s": 8.5
+        }
       }
     },
     {
@@ -608,6 +1124,12 @@
       "time_s": 8.6,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000087.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 87,
+          "local_time_s": 8.6
+        }
       }
     },
     {
@@ -615,6 +1137,12 @@
       "time_s": 8.7,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000088.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 88,
+          "local_time_s": 8.7
+        }
       }
     },
     {
@@ -622,6 +1150,12 @@
       "time_s": 8.8,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000089.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 89,
+          "local_time_s": 8.8
+        }
       }
     },
     {
@@ -629,6 +1163,12 @@
       "time_s": 8.9,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000090.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 90,
+          "local_time_s": 8.9
+        }
       }
     },
     {
@@ -636,6 +1176,12 @@
       "time_s": 9.0,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000091.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 91,
+          "local_time_s": 9.0
+        }
       }
     },
     {
@@ -643,6 +1189,12 @@
       "time_s": 9.1,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000092.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 92,
+          "local_time_s": 9.1
+        }
       }
     },
     {
@@ -650,6 +1202,12 @@
       "time_s": 9.2,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000093.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 93,
+          "local_time_s": 9.2
+        }
       }
     },
     {
@@ -657,6 +1215,12 @@
       "time_s": 9.3,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000094.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 94,
+          "local_time_s": 9.3
+        }
       }
     },
     {
@@ -664,6 +1228,12 @@
       "time_s": 9.4,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000095.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 95,
+          "local_time_s": 9.4
+        }
       }
     },
     {
@@ -671,6 +1241,12 @@
       "time_s": 9.5,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000096.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 96,
+          "local_time_s": 9.5
+        }
       }
     },
     {
@@ -678,6 +1254,12 @@
       "time_s": 9.6,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000097.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 97,
+          "local_time_s": 9.6
+        }
       }
     },
     {
@@ -685,6 +1267,12 @@
       "time_s": 9.7,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000098.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 98,
+          "local_time_s": 9.7
+        }
       }
     },
     {
@@ -692,6 +1280,12 @@
       "time_s": 9.8,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000099.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 99,
+          "local_time_s": 9.8
+        }
       }
     },
     {
@@ -699,6 +1293,12 @@
       "time_s": 9.9,
       "paths": {
         "roadside": "data/input/case01/infrastructure/Camera_Front/rgb/000100.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 100,
+          "local_time_s": 9.9
+        }
       }
     }
   ]

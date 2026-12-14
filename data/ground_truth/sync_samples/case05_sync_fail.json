@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "sample_id": "case05_sync_fail",
+  "description": "仅保留碰撞前的短片段，缺少可靠的跨视角共同接触事件。",
+  "profile": "failure",
+  "source_case": "case05",
+  "source_scenario": "Town03_type001_subtype0001_scenario00024",
+  "baseline_camera": "roadside",
+  "fps": 10,
+  "source_paths": {
+    "roadside": "data/input/case05/infrastructure/Camera_Front/rgb",
+    "dash_a": "data/input/case05/ego_vehicle_behind/Camera_Front/rgb",
+    "dash_b": "data/input/case05/other_vehicle_behind/Camera_Front/rgb"
+  },
+  "crops": {
+    "roadside": {
+      "source_start_frame": 3,
+      "source_end_frame": 34
+    },
+    "dash_a": {
+      "source_start_frame": 1,
+      "source_end_frame": 32
+    },
+    "dash_b": {
+      "source_start_frame": 2,
+      "source_end_frame": 33
+    }
+  },
+  "true_offset_s": {
+    "roadside": 0.0,
+    "dash_a": -0.2,
+    "dash_b": -0.1
+  },
+  "true_offset_frames": {
+    "roadside": 0,
+    "dash_a": -2,
+    "dash_b": -1
+  },
+  "manifest_mode": "auto",
+  "manual_offsets_s": null,
+  "output_subdir": "sync_fail",
+  "view_kinds": {
+    "roadside": "fixed",
+    "dash_a": "dashcam",
+    "dash_b": "dashcam"
+  },
+  "manifest_config": {
+    "track": {
+      "imgsz": 960,
+      "conf": 0.18,
+      "cpu_threads": 4
+    },
+    "sync": {
+      "anchor_similarity": 0.6,
+      "min_event_score": 0.06,
+      "cluster_tolerance_s": 0.15,
+      "min_events": 1,
+      "max_residual_s": 0.12,
+      "min_peak_gap_s": 0.2,
+      "min_common_s": 0.5
+    },
+    "match": {
+      "similarity": 0.6,
+      "margin": 0.08,
+      "max_gap_frames": 10,
+      "reconnect": true,
+      "reconnect_threshold": 0.75,
+      "reconnect_max_gap_frames": 20,
+      "margin_fixed_dash": 0.13
+    }
+  }
+}

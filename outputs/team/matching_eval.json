@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "reference": [
+    "data/ground_truth/case01.json",
+    "data/ground_truth/case05.json"
+  ],
+  "scope": "已人工复核子集，非全量标注；case01、case05 的匹配对照以 check.py 的视角类型分组统计。基线来自 MVP 提交 3935c3c 的 outputs/caseXX/multi，改进后来自当前分支的 outputs/caseXX/multi。",
+  "evidence": {
+    "case05_fixed_dash": {
+      "global_id": "V02",
+      "members": [
+        ["dash_a", 16],
+        ["dash_b", 3],
+        ["roadside", 14]
+      ]
+    },
+    "case05_dash_dash": {
+      "global_id": "V01",
+      "members": [
+        ["dash_a", 1],
+        ["dash_b", 1]
+      ]
+    },
+    "case01_fixed_dash": {
+      "global_id": "V01",
+      "members": [
+        ["dash_a", 1],
+        ["dash_a", 17],
+        ["dash_b", 7],
+        ["roadside", 2]
+      ]
+    },
+    "case01_dash_dash": {
+      "global_id": "V02",
+      "members": [
+        ["dash_a", 18],
+        ["dash_b", 15]
+      ]
+    },
+    "case01_same_camera_fragment": {
+      "camera": "dash_a",
+      "local_ids": [1, 17],
+      "similarity": 0.865,
+      "gap_frames": 14
+    }
+  },
+  "before_after": [
+    {
+      "case": "case05",
+      "pair_kind": "dashcam-fixed",
+      "before": {"tp": 2, "fp": 1, "fn": 0},
+      "after": {"tp": 2, "fp": 0, "fn": 0}
+    },
+    {
+      "case": "case05",
+      "pair_kind": "dashcam-dashcam",
+      "before": {"tp": 2, "fp": 0, "fn": 0},
+      "after": {"tp": 2, "fp": 0, "fn": 0}
+    },
+    {
+      "case": "case01",
+      "pair_kind": "dashcam-fixed",
+      "before": {"tp": 2, "fp": 0, "fn": 1},
+      "after": {"tp": 3, "fp": 0, "fn": 0}
+    },
+    {
+      "case": "case01",
+      "pair_kind": "dashcam-dashcam",
+      "before": {"tp": 2, "fp": 0, "fn": 2},
+      "after": {"tp": 3, "fp": 0, "fn": 1, "unreviewed": 1}
+    }
+  ],
+  "removed_false_merge": {
+    "case": "case05",
+    "pair": [["roadside", 2], ["dash_b", 18]],
+    "similarity": 0.67519,
+    "margin": 0.11911,
+    "required_margin": 0.13,
+    "after_status": "ambiguous",
+    "after_reason": "margin_below_fixed_dash_threshold"
+  },
+  "remaining_miss": {
+    "case": "case01",
+    "pair": [["dash_a", 14], ["dash_b", 1]],
+    "similarity": 0.52146,
+    "margin": 0.0265,
+    "threshold": 0.6,
+    "required_margin": 0.08,
+    "status": "below_threshold",
+    "reason": "similarity_below_threshold"
+  },
+  "notes": [
+    "check.py 按视角类型分组匹配对；case01 新增的同相机片段归一化对 (dash_a,1)-(dash_a,17) 会被列为 unreviewed，不属于人工复核的跨相机标签，也未计入 TP/FP/FN。建议评测时只统计跨相机的成员对。",
+    "check.py 命令：python check.py --case case01；python check.py --case case05。",
+    "阈值：similarity=0.6、margin=0.08、max_gap_frames=10（来自 cases.json），固定监控与车载之间额外使用 margin=0.13；同相机断轨重接阈值=0.75、最大间隔=20 帧。",
+    "case05 的重复轨迹 dash_a L4 与 L9 外观相似度 0.867 但时间重叠，按规则不重接。"
+  ]
+}
