@@ -200,10 +200,10 @@
           "recall": 0.4,
           "localization": {
             "visible_event": {
-              "hits_0_5s": 0,
-              "eligible": 1,
-              "hit_rate": 0.0,
-              "median_error_s": null
+              "hits_0_5s": 1,
+              "eligible": 3,
+              "hit_rate": 0.3333333333333333,
+              "median_error_s": 0.09999999999999964
             },
             "clip_end_proxy": {
               "hits_0_5s": 0,
@@ -223,10 +223,10 @@
           "recall": 0.6,
           "localization": {
             "visible_event": {
-              "hits_0_5s": 1,
-              "eligible": 1,
-              "hit_rate": 1.0,
-              "median_error_s": 0.0
+              "hits_0_5s": 2,
+              "eligible": 3,
+              "hit_rate": 0.6666666666666666,
+              "median_error_s": 0.10000000000000009
             },
             "clip_end_proxy": {
               "hits_0_5s": 0,
@@ -248,10 +248,10 @@
           "recall": 0.5,
           "localization": {
             "visible_event": {
-              "hits_0_5s": 0,
-              "eligible": 1,
-              "hit_rate": 0.0,
-              "median_error_s": null
+              "hits_0_5s": 1,
+              "eligible": 3,
+              "hit_rate": 0.3333333333333333,
+              "median_error_s": 0.09999999999999964
             },
             "clip_end_proxy": {
               "hits_0_5s": 0,
@@ -271,10 +271,10 @@
           "recall": 0.6,
           "localization": {
             "visible_event": {
-              "hits_0_5s": 1,
-              "eligible": 1,
-              "hit_rate": 1.0,
-              "median_error_s": 0.0
+              "hits_0_5s": 2,
+              "eligible": 3,
+              "hit_rate": 0.6666666666666666,
+              "median_error_s": 0.10000000000000009
             },
             "clip_end_proxy": {
               "hits_0_5s": 0,
@@ -1102,7 +1102,14 @@
         "source": "DeepAccident official split index: val.txt",
         "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
         "official_split_row": "type1_subtype2_accident Town04_type001_subtype0002_scenario00024",
-        "localization": null
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 4.9,
+          "camera": "roadside",
+          "source_frame_id": 50,
+          "method": "assistant_rgb_review",
+          "note": "49 帧警车接近横穿消防车，50 帧两车相接且消防车前轮偏转，51 帧车身明显偏移。"
+        }
       },
       "frozen": {
         "fixed": {
@@ -1119,7 +1126,7 @@
           },
           "raw_score": 0.928435742855072,
           "corroboration": null,
-          "localization_error_s": null
+          "localization_error_s": 0.09999999999999964
         },
         "multi": {
           "status": "ok",
@@ -1135,7 +1142,7 @@
           },
           "raw_score": 0.9804875254631042,
           "corroboration": 0.932486891746521,
-          "localization_error_s": null
+          "localization_error_s": 0.20000000000000018
         }
       },
       "calibrated": {
@@ -1153,7 +1160,7 @@
           },
           "raw_score": 0.928435742855072,
           "corroboration": null,
-          "localization_error_s": null
+          "localization_error_s": 0.09999999999999964
         },
         "multi": {
           "status": "ok",
@@ -1169,7 +1176,7 @@
           },
           "raw_score": 0.9804875254631042,
           "corroboration": 0.932486891746521,
-          "localization_error_s": null
+          "localization_error_s": 0.20000000000000018
         }
       }
     },
@@ -1422,7 +1429,14 @@
         "source": "DeepAccident official split index: val.txt",
         "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
         "official_split_row": "type1_subtype2_accident Town04_type001_subtype0002_scenario00038",
-        "localization": null
+        "localization": {
+          "kind": "visible_event",
+          "time_s": 8.0,
+          "camera": "dash_b",
+          "source_frame_id": 81,
+          "method": "assistant_rgb_review",
+          "note": "80 帧消防车与深色车尚有间隙，81 帧车头抵至深色车左侧，82 帧车身侧倾。路侧同步可见。"
+        }
       },
       "frozen": {
         "fixed": {

@@ -251,12 +251,19 @@
     "collision": true,
     "source": "DeepAccident official split index: test.txt",
     "localization": {
-      "kind": "clip_end_proxy",
-      "time_s": 5.3
+      "kind": "visible_event",
+      "time_s": 5.2,
+      "camera": "roadside",
+      "source_frame_id": 53,
+      "method": "assistant_rgb_review",
+      "note": "52 帧尚有缝隙，53 帧黑车车头抵达红车右侧，54 帧红车向左倾斜。"
     },
     "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
     "official_split_row": "type1_subtype2_accident Town05_type001_subtype0002_scenario00007",
-    "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+    "previous_localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 5.3
+    }
   },
   "case114": {
     "collision": false,
@@ -286,12 +293,19 @@
     "collision": true,
     "source": "DeepAccident official split index: test.txt",
     "localization": {
-      "kind": "clip_end_proxy",
-      "time_s": 4.0
+      "kind": "visible_event",
+      "time_s": 3.8,
+      "camera": "dash_b",
+      "source_frame_id": 39,
+      "method": "assistant_rgb_review",
+      "note": "38 帧横穿轿车与前车分离，39 帧触及前车左侧，40 帧前车偏转。路侧可交叉核对。"
     },
     "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
     "official_split_row": "type1_subtype2_accident Town07_type001_subtype0002_scenario00004",
-    "review_note": "分类取官方分支，时间取取样区间片尾；接触帧未单独确认。"
+    "previous_localization": {
+      "kind": "clip_end_proxy",
+      "time_s": 4.0
+    }
   },
   "case118": {
     "collision": false,
@@ -400,7 +414,14 @@
     "source": "DeepAccident official split index: val.txt",
     "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
     "official_split_row": "type1_subtype2_accident Town04_type001_subtype0002_scenario00024",
-    "localization": null
+    "localization": {
+      "kind": "visible_event",
+      "time_s": 4.9,
+      "camera": "roadside",
+      "source_frame_id": 50,
+      "method": "assistant_rgb_review",
+      "note": "49 帧警车接近横穿消防车，50 帧两车相接且消防车前轮偏转，51 帧车身明显偏移。"
+    }
   },
   "case210": {
     "collision": false,
@@ -428,7 +449,14 @@
     "source": "DeepAccident official split index: val.txt",
     "source_url": "https://drive.google.com/file/d/1n_EG6mS18s4EfXhBPf3XM1aEr6LRjgi7",
     "official_split_row": "type1_subtype2_accident Town04_type001_subtype0002_scenario00038",
-    "localization": null
+    "localization": {
+      "kind": "visible_event",
+      "time_s": 8.0,
+      "camera": "dash_b",
+      "source_frame_id": 81,
+      "method": "assistant_rgb_review",
+      "note": "80 帧消防车与深色车尚有间隙，81 帧车头抵至深色车左侧，82 帧车身侧倾。路侧同步可见。"
+    }
   },
   "case214": {
     "collision": false,

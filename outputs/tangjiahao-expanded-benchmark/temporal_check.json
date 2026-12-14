@@ -1,0 +1,781 @@
+{
+  "validation": [
+    {
+      "minimum": 0,
+      "metrics": {
+        "TP": 6,
+        "TN": 9,
+        "FP": 1,
+        "FN": 4,
+        "n": 20,
+        "accuracy": 0.75,
+        "recall": 0.6,
+        "localization": {
+          "visible_event": {
+            "hits_0_5s": 2,
+            "eligible": 3,
+            "hit_rate": 0.6666666666666666,
+            "median_error_s": 0.10000000000000009
+          },
+          "clip_end_proxy": {
+            "hits_0_5s": 0,
+            "eligible": 0,
+            "hit_rate": null,
+            "median_error_s": null
+          }
+        }
+      },
+      "suppressed": [],
+      "cases": [
+        {
+          "case_id": "case201",
+          "support": 0.2928188145160675,
+          "detected": false
+        },
+        {
+          "case_id": "case202",
+          "support": 0.618735671043396,
+          "detected": false
+        },
+        {
+          "case_id": "case203",
+          "support": 0.6675830483436584,
+          "detected": true
+        },
+        {
+          "case_id": "case204",
+          "support": 0.5261843800544739,
+          "detected": false
+        },
+        {
+          "case_id": "case205",
+          "support": 0.963119626045227,
+          "detected": true
+        },
+        {
+          "case_id": "case206",
+          "support": 0.9347851872444153,
+          "detected": true
+        },
+        {
+          "case_id": "case207",
+          "support": 0.7413870692253113,
+          "detected": true
+        },
+        {
+          "case_id": "case208",
+          "support": 0.336447536945343,
+          "detected": false
+        },
+        {
+          "case_id": "case209",
+          "support": 0.932486891746521,
+          "detected": true
+        },
+        {
+          "case_id": "case210",
+          "support": 0.9140034914016724,
+          "detected": false
+        },
+        {
+          "case_id": "case211",
+          "support": 0.33366748690605164,
+          "detected": false
+        },
+        {
+          "case_id": "case212",
+          "support": 0.2200389951467514,
+          "detected": false
+        },
+        {
+          "case_id": "case213",
+          "support": 0.4195699989795685,
+          "detected": false
+        },
+        {
+          "case_id": "case214",
+          "support": 0.586939811706543,
+          "detected": false
+        },
+        {
+          "case_id": "case215",
+          "support": 0.7600013613700867,
+          "detected": false
+        },
+        {
+          "case_id": "case216",
+          "support": 0.5818252563476562,
+          "detected": false
+        },
+        {
+          "case_id": "case217",
+          "support": 0.9312461018562317,
+          "detected": true
+        },
+        {
+          "case_id": "case218",
+          "support": 0.7033913135528564,
+          "detected": false
+        },
+        {
+          "case_id": "case219",
+          "support": 0.9506160020828247,
+          "detected": true
+        },
+        {
+          "case_id": "case220",
+          "support": 0.6460935473442078,
+          "detected": false
+        }
+      ]
+    },
+    {
+      "minimum": 0.2,
+      "metrics": {
+        "TP": 6,
+        "TN": 9,
+        "FP": 1,
+        "FN": 4,
+        "n": 20,
+        "accuracy": 0.75,
+        "recall": 0.6,
+        "localization": {
+          "visible_event": {
+            "hits_0_5s": 2,
+            "eligible": 3,
+            "hit_rate": 0.6666666666666666,
+            "median_error_s": 0.10000000000000009
+          },
+          "clip_end_proxy": {
+            "hits_0_5s": 0,
+            "eligible": 0,
+            "hit_rate": null,
+            "median_error_s": null
+          }
+        }
+      },
+      "suppressed": [],
+      "cases": [
+        {
+          "case_id": "case201",
+          "support": 0.2928188145160675,
+          "detected": false
+        },
+        {
+          "case_id": "case202",
+          "support": 0.618735671043396,
+          "detected": false
+        },
+        {
+          "case_id": "case203",
+          "support": 0.6675830483436584,
+          "detected": true
+        },
+        {
+          "case_id": "case204",
+          "support": 0.5261843800544739,
+          "detected": false
+        },
+        {
+          "case_id": "case205",
+          "support": 0.963119626045227,
+          "detected": true
+        },
+        {
+          "case_id": "case206",
+          "support": 0.9347851872444153,
+          "detected": true
+        },
+        {
+          "case_id": "case207",
+          "support": 0.7413870692253113,
+          "detected": true
+        },
+        {
+          "case_id": "case208",
+          "support": 0.336447536945343,
+          "detected": false
+        },
+        {
+          "case_id": "case209",
+          "support": 0.932486891746521,
+          "detected": true
+        },
+        {
+          "case_id": "case210",
+          "support": 0.9140034914016724,
+          "detected": false
+        },
+        {
+          "case_id": "case211",
+          "support": 0.33366748690605164,
+          "detected": false
+        },
+        {
+          "case_id": "case212",
+          "support": 0.2200389951467514,
+          "detected": false
+        },
+        {
+          "case_id": "case213",
+          "support": 0.4195699989795685,
+          "detected": false
+        },
+        {
+          "case_id": "case214",
+          "support": 0.586939811706543,
+          "detected": false
+        },
+        {
+          "case_id": "case215",
+          "support": 0.7600013613700867,
+          "detected": false
+        },
+        {
+          "case_id": "case216",
+          "support": 0.5818252563476562,
+          "detected": false
+        },
+        {
+          "case_id": "case217",
+          "support": 0.9312461018562317,
+          "detected": true
+        },
+        {
+          "case_id": "case218",
+          "support": 0.7033913135528564,
+          "detected": false
+        },
+        {
+          "case_id": "case219",
+          "support": 0.9506160020828247,
+          "detected": true
+        },
+        {
+          "case_id": "case220",
+          "support": 0.6460935473442078,
+          "detected": false
+        }
+      ]
+    },
+    {
+      "minimum": 0.4,
+      "metrics": {
+        "TP": 6,
+        "TN": 9,
+        "FP": 1,
+        "FN": 4,
+        "n": 20,
+        "accuracy": 0.75,
+        "recall": 0.6,
+        "localization": {
+          "visible_event": {
+            "hits_0_5s": 2,
+            "eligible": 3,
+            "hit_rate": 0.6666666666666666,
+            "median_error_s": 0.10000000000000009
+          },
+          "clip_end_proxy": {
+            "hits_0_5s": 0,
+            "eligible": 0,
+            "hit_rate": null,
+            "median_error_s": null
+          }
+        }
+      },
+      "suppressed": [],
+      "cases": [
+        {
+          "case_id": "case201",
+          "support": 0.2928188145160675,
+          "detected": false
+        },
+        {
+          "case_id": "case202",
+          "support": 0.618735671043396,
+          "detected": false
+        },
+        {
+          "case_id": "case203",
+          "support": 0.6675830483436584,
+          "detected": true
+        },
+        {
+          "case_id": "case204",
+          "support": 0.5261843800544739,
+          "detected": false
+        },
+        {
+          "case_id": "case205",
+          "support": 0.963119626045227,
+          "detected": true
+        },
+        {
+          "case_id": "case206",
+          "support": 0.9347851872444153,
+          "detected": true
+        },
+        {
+          "case_id": "case207",
+          "support": 0.7413870692253113,
+          "detected": true
+        },
+        {
+          "case_id": "case208",
+          "support": 0.336447536945343,
+          "detected": false
+        },
+        {
+          "case_id": "case209",
+          "support": 0.932486891746521,
+          "detected": true
+        },
+        {
+          "case_id": "case210",
+          "support": 0.9140034914016724,
+          "detected": false
+        },
+        {
+          "case_id": "case211",
+          "support": 0.33366748690605164,
+          "detected": false
+        },
+        {
+          "case_id": "case212",
+          "support": 0.2200389951467514,
+          "detected": false
+        },
+        {
+          "case_id": "case213",
+          "support": 0.4195699989795685,
+          "detected": false
+        },
+        {
+          "case_id": "case214",
+          "support": 0.586939811706543,
+          "detected": false
+        },
+        {
+          "case_id": "case215",
+          "support": 0.7600013613700867,
+          "detected": false
+        },
+        {
+          "case_id": "case216",
+          "support": 0.5818252563476562,
+          "detected": false
+        },
+        {
+          "case_id": "case217",
+          "support": 0.9312461018562317,
+          "detected": true
+        },
+        {
+          "case_id": "case218",
+          "support": 0.7033913135528564,
+          "detected": false
+        },
+        {
+          "case_id": "case219",
+          "support": 0.9506160020828247,
+          "detected": true
+        },
+        {
+          "case_id": "case220",
+          "support": 0.6460935473442078,
+          "detected": false
+        }
+      ]
+    },
+    {
+      "minimum": 0.6,
+      "metrics": {
+        "TP": 6,
+        "TN": 9,
+        "FP": 1,
+        "FN": 4,
+        "n": 20,
+        "accuracy": 0.75,
+        "recall": 0.6,
+        "localization": {
+          "visible_event": {
+            "hits_0_5s": 2,
+            "eligible": 3,
+            "hit_rate": 0.6666666666666666,
+            "median_error_s": 0.10000000000000009
+          },
+          "clip_end_proxy": {
+            "hits_0_5s": 0,
+            "eligible": 0,
+            "hit_rate": null,
+            "median_error_s": null
+          }
+        }
+      },
+      "suppressed": [],
+      "cases": [
+        {
+          "case_id": "case201",
+          "support": 0.2928188145160675,
+          "detected": false
+        },
+        {
+          "case_id": "case202",
+          "support": 0.618735671043396,
+          "detected": false
+        },
+        {
+          "case_id": "case203",
+          "support": 0.6675830483436584,
+          "detected": true
+        },
+        {
+          "case_id": "case204",
+          "support": 0.5261843800544739,
+          "detected": false
+        },
+        {
+          "case_id": "case205",
+          "support": 0.963119626045227,
+          "detected": true
+        },
+        {
+          "case_id": "case206",
+          "support": 0.9347851872444153,
+          "detected": true
+        },
+        {
+          "case_id": "case207",
+          "support": 0.7413870692253113,
+          "detected": true
+        },
+        {
+          "case_id": "case208",
+          "support": 0.336447536945343,
+          "detected": false
+        },
+        {
+          "case_id": "case209",
+          "support": 0.932486891746521,
+          "detected": true
+        },
+        {
+          "case_id": "case210",
+          "support": 0.9140034914016724,
+          "detected": false
+        },
+        {
+          "case_id": "case211",
+          "support": 0.33366748690605164,
+          "detected": false
+        },
+        {
+          "case_id": "case212",
+          "support": 0.2200389951467514,
+          "detected": false
+        },
+        {
+          "case_id": "case213",
+          "support": 0.4195699989795685,
+          "detected": false
+        },
+        {
+          "case_id": "case214",
+          "support": 0.586939811706543,
+          "detected": false
+        },
+        {
+          "case_id": "case215",
+          "support": 0.7600013613700867,
+          "detected": false
+        },
+        {
+          "case_id": "case216",
+          "support": 0.5818252563476562,
+          "detected": false
+        },
+        {
+          "case_id": "case217",
+          "support": 0.9312461018562317,
+          "detected": true
+        },
+        {
+          "case_id": "case218",
+          "support": 0.7033913135528564,
+          "detected": false
+        },
+        {
+          "case_id": "case219",
+          "support": 0.9506160020828247,
+          "detected": true
+        },
+        {
+          "case_id": "case220",
+          "support": 0.6460935473442078,
+          "detected": false
+        }
+      ]
+    },
+    {
+      "minimum": 0.8,
+      "metrics": {
+        "TP": 4,
+        "TN": 9,
+        "FP": 1,
+        "FN": 6,
+        "n": 20,
+        "accuracy": 0.65,
+        "recall": 0.4,
+        "localization": {
+          "visible_event": {
+            "hits_0_5s": 1,
+            "eligible": 3,
+            "hit_rate": 0.3333333333333333,
+            "median_error_s": 0.20000000000000018
+          },
+          "clip_end_proxy": {
+            "hits_0_5s": 0,
+            "eligible": 0,
+            "hit_rate": null,
+            "median_error_s": null
+          }
+        }
+      },
+      "suppressed": [
+        "case203",
+        "case207"
+      ],
+      "cases": [
+        {
+          "case_id": "case201",
+          "support": 0.2928188145160675,
+          "detected": false
+        },
+        {
+          "case_id": "case202",
+          "support": 0.618735671043396,
+          "detected": false
+        },
+        {
+          "case_id": "case203",
+          "support": 0.6675830483436584,
+          "detected": false
+        },
+        {
+          "case_id": "case204",
+          "support": 0.5261843800544739,
+          "detected": false
+        },
+        {
+          "case_id": "case205",
+          "support": 0.963119626045227,
+          "detected": true
+        },
+        {
+          "case_id": "case206",
+          "support": 0.9347851872444153,
+          "detected": true
+        },
+        {
+          "case_id": "case207",
+          "support": 0.7413870692253113,
+          "detected": false
+        },
+        {
+          "case_id": "case208",
+          "support": 0.336447536945343,
+          "detected": false
+        },
+        {
+          "case_id": "case209",
+          "support": 0.932486891746521,
+          "detected": true
+        },
+        {
+          "case_id": "case210",
+          "support": 0.9140034914016724,
+          "detected": false
+        },
+        {
+          "case_id": "case211",
+          "support": 0.33366748690605164,
+          "detected": false
+        },
+        {
+          "case_id": "case212",
+          "support": 0.2200389951467514,
+          "detected": false
+        },
+        {
+          "case_id": "case213",
+          "support": 0.4195699989795685,
+          "detected": false
+        },
+        {
+          "case_id": "case214",
+          "support": 0.586939811706543,
+          "detected": false
+        },
+        {
+          "case_id": "case215",
+          "support": 0.7600013613700867,
+          "detected": false
+        },
+        {
+          "case_id": "case216",
+          "support": 0.5818252563476562,
+          "detected": false
+        },
+        {
+          "case_id": "case217",
+          "support": 0.9312461018562317,
+          "detected": true
+        },
+        {
+          "case_id": "case218",
+          "support": 0.7033913135528564,
+          "detected": false
+        },
+        {
+          "case_id": "case219",
+          "support": 0.9506160020828247,
+          "detected": true
+        },
+        {
+          "case_id": "case220",
+          "support": 0.6460935473442078,
+          "detected": false
+        }
+      ]
+    }
+  ],
+  "chosen": 0,
+  "test": {
+    "metrics": {
+      "TP": 7,
+      "TN": 7,
+      "FP": 3,
+      "FN": 3,
+      "n": 20,
+      "accuracy": 0.7,
+      "recall": 0.7,
+      "localization": {
+        "visible_event": {
+          "hits_0_5s": 4,
+          "eligible": 7,
+          "hit_rate": 0.5714285714285714,
+          "median_error_s": 0.0
+        },
+        "clip_end_proxy": {
+          "hits_0_5s": 0,
+          "eligible": 0,
+          "hit_rate": null,
+          "median_error_s": null
+        }
+      }
+    },
+    "suppressed": [],
+    "cases": [
+      {
+        "case_id": "case301",
+        "support": 0.5285624265670776,
+        "detected": false
+      },
+      {
+        "case_id": "case302",
+        "support": 0.5836975574493408,
+        "detected": false
+      },
+      {
+        "case_id": "case303",
+        "support": 0.8022967576980591,
+        "detected": false
+      },
+      {
+        "case_id": "case304",
+        "support": 0.7100801467895508,
+        "detected": false
+      },
+      {
+        "case_id": "case305",
+        "support": 0.6790685057640076,
+        "detected": true
+      },
+      {
+        "case_id": "case306",
+        "support": 0.9722967743873596,
+        "detected": true
+      },
+      {
+        "case_id": "case307",
+        "support": 0.945846438407898,
+        "detected": true
+      },
+      {
+        "case_id": "case308",
+        "support": 0.19417494535446167,
+        "detected": false
+      },
+      {
+        "case_id": "case309",
+        "support": 0.9178330898284912,
+        "detected": true
+      },
+      {
+        "case_id": "case310",
+        "support": 0.7549665570259094,
+        "detected": false
+      },
+      {
+        "case_id": "case311",
+        "support": 0.9714102149009705,
+        "detected": true
+      },
+      {
+        "case_id": "case312",
+        "support": 0.7476047277450562,
+        "detected": false
+      },
+      {
+        "case_id": "case313",
+        "support": 0.8476905226707458,
+        "detected": true
+      },
+      {
+        "case_id": "case314",
+        "support": 0.6813783049583435,
+        "detected": true
+      },
+      {
+        "case_id": "case315",
+        "support": 0.9055368304252625,
+        "detected": true
+      },
+      {
+        "case_id": "case316",
+        "support": 0.7308236956596375,
+        "detected": true
+      },
+      {
+        "case_id": "case317",
+        "support": 0.9262204170227051,
+        "detected": true
+      },
+      {
+        "case_id": "case318",
+        "support": 0.7166069149971008,
+        "detected": false
+      },
+      {
+        "case_id": "case319",
+        "support": 0.07309158146381378,
+        "detected": false
+      },
+      {
+        "case_id": "case320",
+        "support": 0.6995295882225037,
+        "detected": false
+      }
+    ]
+  }
+}
