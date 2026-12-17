@@ -1,0 +1,5 @@
+reviewer_id,case_id,method,input_mode,cache_state,human_s,machine_s,total_s,offset_error_s,match_correct,evidence_correct,selected_camera,selected_source_frame_id,notes,phase,outcome,offsets,matches,machine_reference_s,manual_correction,selected_common_time_s,assistance_source,collision_assessment
+AUTO-MANUAL,case07,manual,hidden_offset,warm,3.432,0.0,3.49,,,,dash_a,67,,smoke,complete,"{""roadside"": 0.0, ""dash_a"": 0.5, ""dash_b"": 0.8}",[],,0,7.1,none,
+AUTO-ASSISTED,case07,assisted,hidden_offset,warm,1.264,0.0002,1.314,,,,dash_a,67,,smoke,complete,"{""roadside"": 0.0, ""dash_a"": 0.51, ""dash_b"": 0.8}",[],,1,7.109999999999999,cached_help,
+AUTO-CANCEL,case07,manual,hidden_offset,warm,0.917,0.0,0.961,,,,,,,smoke,cancelled,"{""roadside"": 0.0, ""dash_a"": null, ""dash_b"": null}",[],,0,,none,
+AUTO-TIMEOUT,case07,assisted,hidden_offset,warm,2.051,0.000145,2.089,,,,,,,smoke,timeout,"{""roadside"": 0.0, ""dash_a"": 0.5, ""dash_b"": 0.8}",[],,0,,cached_help,

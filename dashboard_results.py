@@ -1,0 +1,254 @@
+"""Read CrashLens team outputs without importing the ML runtime."""
+from bisect import bisect_left
+from collections import defaultdict
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+BENCH = ROOT / "outputs" / "accident_benchmark"
+COMPARISON = "comparison_pretrained3_q90.json"
+NAMES = {"roadside": "路侧", "dash_a": "车载 A", "dash_b": "车载 B"}
+REPORT_ROUTES = ("offline", "qwen_then_deepseek", "deepseek_vision")
+FILES = ("frame_map", "sync_log", "matches", "detection", "facts", "report")
+
+
+def read(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def inside(root, relative):
+    if not isinstance(relative, str) or not relative:
+        return None
+    p = (root / relative).resolve()
+    return p if p.is_relative_to(root.resolve()) and p.is_file() else None
+
+
+def number(n):
+    return isinstance(n, (float, int)) and not isinstance(n, bool) and math.isfinite(n)
+
+
+def nearest(times, t):
+    i = bisect_left(times, t)
+    return min(range(max(0, i-1), min(len(times), i+1)), key=lambda k: abs(times[k]-t))
+
+
+def sources_of(frame, legacy=False):
+    sources = frame.get("sources") or {}
+    return {cam: {**(sources.get(cam) or {}), "path": path,
+                  "source_frame_id": (sources.get(cam) or {}).get("source_frame_id",
+                       frame["frame_id"] if legacy else None)}
+            for cam, path in (frame.get("paths") or {}).items()}
+
+
+def mvp_detection(row, frames):
+    if not row or not frames:
+        return {}
+    by_id = {f["frame_id"]: f for f in frames}
+    result = {}
+    for mode in ("fixed", "multi"):
+        event = row.get(mode)
+        limit = row.get("threshold", {}).get(mode)
+        if not event or not number(limit) or not number(event.get("score")):
+            continue
+        cam = event["camera"]
+        begin = by_id.get(event.get("window_start"))
+        end = by_id.get(event.get("frame_id"))
+        result[mode] = dict(status="ok", score=event["score"], threshold=limit,
+                            detected=event["score"] >= limit,
+                            candidate=dict(camera=cam, end_s=event["time_s"],
+                               start_s=event.get("start_s", begin["time_s"] if begin else event["time_s"]),
+                               source_start_frame_id=(begin or {}).get("frame_id"),
+                               source_end_frame_id=(end or {}).get("frame_id")))
+    return {"modes": result}
+
+
+def inventory(root=ROOT):
+    bench = root / "outputs" / "accident_benchmark"
+    names = {p.parent.name for p in bench.glob("*/events.json")}
+    names.update(p.parent.name for p in (root / "outputs").glob("*/multi/facts.json"))
+    names.update(p.parent.parent.name for p in (root / "outputs/team").glob("*/*/*.json"))
+    names.update(p.parent.parent.parent.name for p in (root / "outputs/team").glob("*/*/*/report.json"))
+    names.update(p.parent.name for p in (root / "outputs/tangjiahao-benchmark").glob("*/detection.json"))
+    return sorted(names, key=lambda key: (key not in {"case07", "case05"}, key != "case07", key))
+
+
+def artifact(path):
+    data = read(path)
+    return data if data.get("schema_version", 1) == 1 else {}
+
+
+def report_routes(case, mode, root=ROOT):
+    if mode not in ("fixed", "multi") or case not in inventory(root):
+        return []
+    folder = root / "outputs/team" / case / mode
+    return [route for route in REPORT_ROUTES if artifact(folder / route / "report.json")]
+
+
+def case_data(case, root=ROOT, mode="multi", route=None):
+    if case not in inventory(root) or mode not in ("fixed", "multi"):
+        raise ValueError("未知案例或模式")
+    bench = root / "outputs" / "accident_benchmark"
+    team = root / "outputs/team" / case / mode
+    older = root / "outputs" / case / mode
+    team_data = {key: artifact(team / f"{key}.json") for key in FILES}
+    provenance = {k: "团队输出" for k, v in team_data.items() if v}
+    data = dict(team_data)
+    directories = {k: team for k in FILES}
+    routes = report_routes(case, mode, root)
+    chosen = route if route in routes else (routes[0] if routes and not data["report"] else None)
+    if chosen:
+        # Evidence and facts are scoped to the variant directory. Never borrow
+        # a canonical E001 merely because a nested report also references "E001".
+        for key in ("facts", "report"):
+            data[key] = artifact(team / chosen / f"{key}.json")
+            directories[key] = team / chosen
+            provenance.pop(key, None)
+            if data[key]:
+                provenance[key] = "团队报告 · " + chosen
+    for key in ("facts", "report", "matches", "frame_map"):
+        if not data[key]:
+            data[key] = read(older / f"{key}.json")
+            if data[key]:
+                directories[key] = older
+                provenance[key] = "旧版专项输出"
+    legacy_map = bool(data["frame_map"] and not data["frame_map"].get("schema_version"))
+    if not data["frame_map"]:
+        events = read(bench / case / "events.json")
+        if events:
+            data["frame_map"] = {"fps": 10, "frames": events.get("frame_map", [])}
+            provenance["frame_map"] = "MVP"
+            legacy_map = True
+    frames = [dict(frame, tracks=sources_of(frame, legacy_map)) for frame in data["frame_map"].get("frames", [])
+              if number(frame.get("time_s")) and isinstance(frame.get("frame_id"), int)]
+    frames.sort(key=lambda frame: frame["time_s"])
+    if not data["detection"]:
+        benchmark = artifact(root / "outputs/tangjiahao-benchmark" / case / "detection.json")
+        paired = {mode: r for mode, r in (benchmark.get("modes") or {}).items() if isinstance(r, dict)}
+        # A saved benchmark may come from a different subset of views. Only
+        # accept a candidate time map if its exact source-frame join is safe.
+        compatible = bool(paired) and all(
+            not frames or not row.get("candidate") or (
+                (c := row["candidate"]).get("source_end_frame_id") is not None
+                and any(f["tracks"].get(c.get("camera"), {}).get("source_frame_id")
+                        == c["source_end_frame_id"] and number(c.get("end_s"))
+                        and abs(f["time_s"] - c["end_s"]) <= .051 for f in frames)
+            ) for row in paired.values())
+        if benchmark.get("case_id") == case and compatible:
+            data["detection"] = benchmark
+            provenance["detection"] = "团队评测 · SimpleTAD"
+    if not data["detection"] and legacy_map:
+        compare = read(bench / COMPARISON) or read(root / "benchmarks" / COMPARISON)
+        row = next((r for r in compare.get("cases", []) if r.get("case") == case), {})
+        data["detection"] = mvp_detection(row, frames)
+        if data["detection"]:
+            provenance["detection"] = "MVP · SimpleTAD"
+    # A legacy report's references are scoped to its own facts bundle. Never
+    # resolve an E001 or F001 against a different producer's namespace.
+    report_refs = bool(data["report"] and data["facts"] and directories["report"] == directories["facts"])
+    return dict(data, case=case, frames=frames, provenance=provenance, root=root,
+                facts_dir=directories["facts"], report_refs=report_refs, report_route=chosen)
+
+
+def evidence_rows(data):
+    rows = []
+    for mode in ("multi", "fixed"):
+        result = data["detection"].get("modes", {}).get(mode) or {}
+        c = result.get("candidate") or {}
+        if result.get("status") != "ok" or not c or not number(c.get("end_s")):
+            continue
+        rows.append(dict(id=mode.upper(), label="报警" if result.get("detected") else "复核线索",
+                         kind="alarm" if result.get("detected") else "clue",
+                         camera=c.get("camera"), start=c.get("start_s"), time=c["end_s"],
+                         source_id=c.get("source_end_frame_id"), global_frame=None))
+    by_ev = defaultdict(list)
+    block = data["facts"]
+    for fact in block.get("facts", []):
+        for eid in fact.get("evidence") or []:
+            by_ev[eid].append(fact)
+    for eid, e in (block.get("evidence") or {}).items():
+        if not number(e.get("time_s")):
+            continue
+        vehicle_ids = sorted({str(f["vehicle_id"]) for f in by_ev[eid] if f.get("vehicle_id")})
+        rows.append(dict(id=eid, label=" / ".join(dict.fromkeys(
+                         str(f.get("predicate", "")) for f in by_ev[eid])) or "证据",
+                         kind="evidence", camera=e.get("camera"), time=e["time_s"],
+                         source_id=e.get("source_frame_id"), global_frame=e.get("frame_id"),
+                         vehicles=vehicle_ids, facts=[f.get("fact_id") for f in by_ev[eid]],
+                         source=e.get("source"), annotated=e.get("image_path")))
+    return rows
+
+
+def evidence_index(frames, row, lookup=None):
+    """Resolve camera + source number first; never substitute a wrong numbered frame."""
+    if not frames:
+        return None
+    cam = row.get("camera")
+    fid = row.get("source_id")
+    if fid is not None:
+        if lookup is not None:
+            hits = lookup.get((cam, fid), [])
+        else:
+            hits = [i for i, f in enumerate(frames) if f["tracks"].get(cam, {}).get("source_frame_id") == fid]
+        if hits:
+            return min(hits, key=lambda i: abs(frames[i]["time_s"] - row["time"]))
+        return None
+    common = row.get("global_frame")
+    if common is not None:
+        for i, f in enumerate(frames):
+            if f["frame_id"] == common and cam in f["tracks"]:
+                if not row.get("source") or f["tracks"][cam].get("path") == row["source"]:
+                    return i
+    return nearest([f["time_s"] for f in frames], row["time"])
+
+
+def segments(frames, cameras):
+    status = {cam: [] for cam in cameras}
+    for i, f in enumerate(frames):
+        for cam in f["tracks"].keys() & status.keys():
+            items = status[cam]
+            if items and items[-1][1] == i - 1:
+                items[-1][1] = i
+            else:
+                items.append([i, i])
+    return status
+
+
+def realign(data, manual):
+    """Preview changed offsets without mixing stale detection or report timecodes."""
+    frames = data["frames"]
+    if not frames or not manual:
+        return data
+    if any(not number(value) or abs(value) > 3600 for value in manual.values()):
+        raise ValueError("预览偏移须为 ±3600 秒内的有限数值")
+    views = dict(data["sync_log"].get("views", {}))
+    legacy = data["provenance"].get("frame_map") in ("旧版专项输出", "MVP")
+    updated = defaultdict(dict)
+    originals = defaultdict(dict)
+    for frame in frames:
+        for cam, s in frame["tracks"].items():
+            if cam not in manual:
+                updated[round(frame["time_s"], 6)][cam] = s
+                continue
+            t = s.get("local_time_s", frame["time_s"] if legacy else None)
+            if number(t) and isinstance(s.get("path"), str):
+                originals[cam][t] = dict(s, local_time_s=t)
+    for cam, offset in manual.items():
+        if not originals[cam]:
+            raise ValueError(f"{NAMES.get(cam, cam)} 没有可核对的本地时间映射；请从原始录像重新导入。")
+        for t, src in originals[cam].items():
+            updated[round(t+offset,6)][cam] = src
+        views[cam] = dict(offset_s=offset, status="manual", method="manual",
+                          reason="当前工作台临时校正")
+    if legacy:
+        for cam in {cam for f in frames for cam in f["tracks"]} - manual.keys():
+            views.setdefault(cam, dict(offset_s=0., status="reference", method="legacy"))
+    return dict(data, frames=[dict(frame_id=i+1, time_s=t, tracks=cols)
+                              for i, (t, cols) in enumerate(sorted(updated.items()))],
+                sync_log=dict(data["sync_log"], views=views), detection={}, facts={}, report={}, matches={},
+                provenance={"frame_map":"人工校正预览"},
+                note="人工校正预览 · 既有检测与报告仍属于原时间表")
