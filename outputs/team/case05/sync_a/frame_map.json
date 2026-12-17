@@ -1,0 +1,996 @@
+{
+  "schema_version": 1,
+  "fps": 10.0,
+  "frames": [
+    {
+      "frame_id": 1,
+      "time_s": 0.1,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000002.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000001.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 2,
+          "local_time_s": 0.1
+        },
+        "dash_a": {
+          "source_frame_id": 1,
+          "local_time_s": 0.0
+        }
+      }
+    },
+    {
+      "frame_id": 2,
+      "time_s": 0.2,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000003.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000002.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 3,
+          "local_time_s": 0.2
+        },
+        "dash_a": {
+          "source_frame_id": 2,
+          "local_time_s": 0.1
+        }
+      }
+    },
+    {
+      "frame_id": 3,
+      "time_s": 0.3,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000004.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000003.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 4,
+          "local_time_s": 0.3
+        },
+        "dash_a": {
+          "source_frame_id": 3,
+          "local_time_s": 0.2
+        }
+      }
+    },
+    {
+      "frame_id": 4,
+      "time_s": 0.4,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000005.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000004.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 5,
+          "local_time_s": 0.4
+        },
+        "dash_a": {
+          "source_frame_id": 4,
+          "local_time_s": 0.3
+        }
+      }
+    },
+    {
+      "frame_id": 5,
+      "time_s": 0.5,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000006.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000005.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 6,
+          "local_time_s": 0.5
+        },
+        "dash_a": {
+          "source_frame_id": 5,
+          "local_time_s": 0.4
+        }
+      }
+    },
+    {
+      "frame_id": 6,
+      "time_s": 0.6,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000007.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000006.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 7,
+          "local_time_s": 0.6
+        },
+        "dash_a": {
+          "source_frame_id": 6,
+          "local_time_s": 0.5
+        }
+      }
+    },
+    {
+      "frame_id": 7,
+      "time_s": 0.7,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000008.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000007.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 8,
+          "local_time_s": 0.7
+        },
+        "dash_a": {
+          "source_frame_id": 7,
+          "local_time_s": 0.6
+        }
+      }
+    },
+    {
+      "frame_id": 8,
+      "time_s": 0.8,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000009.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000008.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 9,
+          "local_time_s": 0.8
+        },
+        "dash_a": {
+          "source_frame_id": 8,
+          "local_time_s": 0.7
+        }
+      }
+    },
+    {
+      "frame_id": 9,
+      "time_s": 0.9,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000010.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000009.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 10,
+          "local_time_s": 0.9
+        },
+        "dash_a": {
+          "source_frame_id": 9,
+          "local_time_s": 0.8
+        }
+      }
+    },
+    {
+      "frame_id": 10,
+      "time_s": 1.0,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000011.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000010.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 11,
+          "local_time_s": 1.0
+        },
+        "dash_a": {
+          "source_frame_id": 10,
+          "local_time_s": 0.9
+        }
+      }
+    },
+    {
+      "frame_id": 11,
+      "time_s": 1.1,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000012.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000011.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 12,
+          "local_time_s": 1.1
+        },
+        "dash_a": {
+          "source_frame_id": 11,
+          "local_time_s": 1.0
+        }
+      }
+    },
+    {
+      "frame_id": 12,
+      "time_s": 1.2,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000013.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000012.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 13,
+          "local_time_s": 1.2
+        },
+        "dash_a": {
+          "source_frame_id": 12,
+          "local_time_s": 1.1
+        }
+      }
+    },
+    {
+      "frame_id": 13,
+      "time_s": 1.3,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000014.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000013.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 14,
+          "local_time_s": 1.3
+        },
+        "dash_a": {
+          "source_frame_id": 13,
+          "local_time_s": 1.2
+        }
+      }
+    },
+    {
+      "frame_id": 14,
+      "time_s": 1.4,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000015.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000014.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 15,
+          "local_time_s": 1.4
+        },
+        "dash_a": {
+          "source_frame_id": 14,
+          "local_time_s": 1.3
+        }
+      }
+    },
+    {
+      "frame_id": 15,
+      "time_s": 1.5,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000016.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000015.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 16,
+          "local_time_s": 1.5
+        },
+        "dash_a": {
+          "source_frame_id": 15,
+          "local_time_s": 1.4
+        }
+      }
+    },
+    {
+      "frame_id": 16,
+      "time_s": 1.6,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000017.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000016.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 17,
+          "local_time_s": 1.6
+        },
+        "dash_a": {
+          "source_frame_id": 16,
+          "local_time_s": 1.5
+        }
+      }
+    },
+    {
+      "frame_id": 17,
+      "time_s": 1.7,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000018.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000017.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 18,
+          "local_time_s": 1.7
+        },
+        "dash_a": {
+          "source_frame_id": 17,
+          "local_time_s": 1.6
+        }
+      }
+    },
+    {
+      "frame_id": 18,
+      "time_s": 1.8,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000019.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000018.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 19,
+          "local_time_s": 1.8
+        },
+        "dash_a": {
+          "source_frame_id": 18,
+          "local_time_s": 1.7
+        }
+      }
+    },
+    {
+      "frame_id": 19,
+      "time_s": 1.9,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000020.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000019.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 20,
+          "local_time_s": 1.9
+        },
+        "dash_a": {
+          "source_frame_id": 19,
+          "local_time_s": 1.8
+        }
+      }
+    },
+    {
+      "frame_id": 20,
+      "time_s": 2.0,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000021.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000020.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 21,
+          "local_time_s": 2.0
+        },
+        "dash_a": {
+          "source_frame_id": 20,
+          "local_time_s": 1.9
+        }
+      }
+    },
+    {
+      "frame_id": 21,
+      "time_s": 2.1,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000022.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000021.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 22,
+          "local_time_s": 2.1
+        },
+        "dash_a": {
+          "source_frame_id": 21,
+          "local_time_s": 2.0
+        }
+      }
+    },
+    {
+      "frame_id": 22,
+      "time_s": 2.2,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000023.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000022.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 23,
+          "local_time_s": 2.2
+        },
+        "dash_a": {
+          "source_frame_id": 22,
+          "local_time_s": 2.1
+        }
+      }
+    },
+    {
+      "frame_id": 23,
+      "time_s": 2.3,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000024.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000023.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 24,
+          "local_time_s": 2.3
+        },
+        "dash_a": {
+          "source_frame_id": 23,
+          "local_time_s": 2.2
+        }
+      }
+    },
+    {
+      "frame_id": 24,
+      "time_s": 2.4,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000025.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000024.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 25,
+          "local_time_s": 2.4
+        },
+        "dash_a": {
+          "source_frame_id": 24,
+          "local_time_s": 2.3
+        }
+      }
+    },
+    {
+      "frame_id": 25,
+      "time_s": 2.5,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000026.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000025.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 26,
+          "local_time_s": 2.5
+        },
+        "dash_a": {
+          "source_frame_id": 25,
+          "local_time_s": 2.4
+        }
+      }
+    },
+    {
+      "frame_id": 26,
+      "time_s": 2.6,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000027.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000026.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 27,
+          "local_time_s": 2.6
+        },
+        "dash_a": {
+          "source_frame_id": 26,
+          "local_time_s": 2.5
+        }
+      }
+    },
+    {
+      "frame_id": 27,
+      "time_s": 2.7,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000028.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000027.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 28,
+          "local_time_s": 2.7
+        },
+        "dash_a": {
+          "source_frame_id": 27,
+          "local_time_s": 2.6
+        }
+      }
+    },
+    {
+      "frame_id": 28,
+      "time_s": 2.8,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000029.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000028.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 29,
+          "local_time_s": 2.8
+        },
+        "dash_a": {
+          "source_frame_id": 28,
+          "local_time_s": 2.7
+        }
+      }
+    },
+    {
+      "frame_id": 29,
+      "time_s": 2.9,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000030.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000029.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 30,
+          "local_time_s": 2.9
+        },
+        "dash_a": {
+          "source_frame_id": 29,
+          "local_time_s": 2.8
+        }
+      }
+    },
+    {
+      "frame_id": 30,
+      "time_s": 3.0,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000031.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000030.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 31,
+          "local_time_s": 3.0
+        },
+        "dash_a": {
+          "source_frame_id": 30,
+          "local_time_s": 2.9
+        }
+      }
+    },
+    {
+      "frame_id": 31,
+      "time_s": 3.1,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000032.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000031.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 32,
+          "local_time_s": 3.1
+        },
+        "dash_a": {
+          "source_frame_id": 31,
+          "local_time_s": 3.0
+        }
+      }
+    },
+    {
+      "frame_id": 32,
+      "time_s": 3.2,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000033.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000032.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 33,
+          "local_time_s": 3.2
+        },
+        "dash_a": {
+          "source_frame_id": 32,
+          "local_time_s": 3.1
+        }
+      }
+    },
+    {
+      "frame_id": 33,
+      "time_s": 3.3,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000034.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000033.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 34,
+          "local_time_s": 3.3
+        },
+        "dash_a": {
+          "source_frame_id": 33,
+          "local_time_s": 3.2
+        }
+      }
+    },
+    {
+      "frame_id": 34,
+      "time_s": 3.4,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000035.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000034.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 35,
+          "local_time_s": 3.4
+        },
+        "dash_a": {
+          "source_frame_id": 34,
+          "local_time_s": 3.3
+        }
+      }
+    },
+    {
+      "frame_id": 35,
+      "time_s": 3.5,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000036.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000035.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 36,
+          "local_time_s": 3.5
+        },
+        "dash_a": {
+          "source_frame_id": 35,
+          "local_time_s": 3.4
+        }
+      }
+    },
+    {
+      "frame_id": 36,
+      "time_s": 3.6,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000037.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000036.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 37,
+          "local_time_s": 3.6
+        },
+        "dash_a": {
+          "source_frame_id": 36,
+          "local_time_s": 3.5
+        }
+      }
+    },
+    {
+      "frame_id": 37,
+      "time_s": 3.7,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000038.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000037.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 38,
+          "local_time_s": 3.7
+        },
+        "dash_a": {
+          "source_frame_id": 37,
+          "local_time_s": 3.6
+        }
+      }
+    },
+    {
+      "frame_id": 38,
+      "time_s": 3.8,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000039.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000038.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 39,
+          "local_time_s": 3.8
+        },
+        "dash_a": {
+          "source_frame_id": 38,
+          "local_time_s": 3.7
+        }
+      }
+    },
+    {
+      "frame_id": 39,
+      "time_s": 3.9,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000040.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000039.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 40,
+          "local_time_s": 3.9
+        },
+        "dash_a": {
+          "source_frame_id": 39,
+          "local_time_s": 3.8
+        }
+      }
+    },
+    {
+      "frame_id": 40,
+      "time_s": 4.0,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000041.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000040.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 41,
+          "local_time_s": 4.0
+        },
+        "dash_a": {
+          "source_frame_id": 40,
+          "local_time_s": 3.9
+        }
+      }
+    },
+    {
+      "frame_id": 41,
+      "time_s": 4.1,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000042.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000041.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 42,
+          "local_time_s": 4.1
+        },
+        "dash_a": {
+          "source_frame_id": 41,
+          "local_time_s": 4.0
+        }
+      }
+    },
+    {
+      "frame_id": 42,
+      "time_s": 4.2,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000043.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000042.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 43,
+          "local_time_s": 4.2
+        },
+        "dash_a": {
+          "source_frame_id": 42,
+          "local_time_s": 4.1
+        }
+      }
+    },
+    {
+      "frame_id": 43,
+      "time_s": 4.3,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000044.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000043.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 44,
+          "local_time_s": 4.3
+        },
+        "dash_a": {
+          "source_frame_id": 43,
+          "local_time_s": 4.2
+        }
+      }
+    },
+    {
+      "frame_id": 44,
+      "time_s": 4.4,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000045.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000044.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 45,
+          "local_time_s": 4.4
+        },
+        "dash_a": {
+          "source_frame_id": 44,
+          "local_time_s": 4.3
+        }
+      }
+    },
+    {
+      "frame_id": 45,
+      "time_s": 4.5,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000046.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000045.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 46,
+          "local_time_s": 4.5
+        },
+        "dash_a": {
+          "source_frame_id": 45,
+          "local_time_s": 4.4
+        }
+      }
+    },
+    {
+      "frame_id": 46,
+      "time_s": 4.6,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000047.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000046.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 47,
+          "local_time_s": 4.6
+        },
+        "dash_a": {
+          "source_frame_id": 46,
+          "local_time_s": 4.5
+        }
+      }
+    },
+    {
+      "frame_id": 47,
+      "time_s": 4.7,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000048.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000047.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 48,
+          "local_time_s": 4.7
+        },
+        "dash_a": {
+          "source_frame_id": 47,
+          "local_time_s": 4.6
+        }
+      }
+    },
+    {
+      "frame_id": 48,
+      "time_s": 4.8,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000049.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000048.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 49,
+          "local_time_s": 4.8
+        },
+        "dash_a": {
+          "source_frame_id": 48,
+          "local_time_s": 4.7
+        }
+      }
+    },
+    {
+      "frame_id": 49,
+      "time_s": 4.9,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000050.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000049.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 50,
+          "local_time_s": 4.9
+        },
+        "dash_a": {
+          "source_frame_id": 49,
+          "local_time_s": 4.8
+        }
+      }
+    },
+    {
+      "frame_id": 50,
+      "time_s": 5.0,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000051.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000050.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 51,
+          "local_time_s": 5.0
+        },
+        "dash_a": {
+          "source_frame_id": 50,
+          "local_time_s": 4.9
+        }
+      }
+    },
+    {
+      "frame_id": 51,
+      "time_s": 5.1,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000052.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000051.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 52,
+          "local_time_s": 5.1
+        },
+        "dash_a": {
+          "source_frame_id": 51,
+          "local_time_s": 5.0
+        }
+      }
+    },
+    {
+      "frame_id": 52,
+      "time_s": 5.2,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000053.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000052.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 53,
+          "local_time_s": 5.2
+        },
+        "dash_a": {
+          "source_frame_id": 52,
+          "local_time_s": 5.1
+        }
+      }
+    },
+    {
+      "frame_id": 53,
+      "time_s": 5.3,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000054.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000053.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 54,
+          "local_time_s": 5.3
+        },
+        "dash_a": {
+          "source_frame_id": 53,
+          "local_time_s": 5.2
+        }
+      }
+    },
+    {
+      "frame_id": 54,
+      "time_s": 5.4,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000055.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000054.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 55,
+          "local_time_s": 5.4
+        },
+        "dash_a": {
+          "source_frame_id": 54,
+          "local_time_s": 5.3
+        }
+      }
+    },
+    {
+      "frame_id": 55,
+      "time_s": 5.5,
+      "paths": {
+        "roadside": "data/team/sync_samples/case05_sync_a/roadside/rgb/000056.jpg",
+        "dash_a": "data/team/sync_samples/case05_sync_a/dash_a/rgb/000055.jpg"
+      },
+      "sources": {
+        "roadside": {
+          "source_frame_id": 56,
+          "local_time_s": 5.5
+        },
+        "dash_a": {
+          "source_frame_id": 55,
+          "local_time_s": 5.4
+        }
+      }
+    }
+  ]
+}

@@ -46,9 +46,17 @@ def synchronized(case, mode):
         raise ValueError("No shared RGB frames or invalid frame rate")
     start = common[0]
     start_limit, end_limit = case.get("window", [start, common[-1]])
-    frames = [{"frame_id": f, "time_s": (f - start) / case["fps"],
-               "paths": {name: paths[f].relative_to(ROOT).as_posix() for name, paths in maps.items()}}
-              for f in common if start_limit <= f <= end_limit]
+    frames = []
+    for f in common:
+        if not start_limit <= f <= end_limit:
+            continue
+        time_s = (f - start) / case["fps"]
+        sources = {name: {"source_frame_id": f, "local_time_s": time_s}
+                   for name in maps}
+        frames.append({"frame_id": f, "time_s": time_s,
+                       "paths": {name: paths[f].relative_to(ROOT).as_posix()
+                                 for name, paths in maps.items()},
+                       "sources": sources})
     if not frames:
         raise ValueError("No shared RGB frames in requested window")
     return selected, frames

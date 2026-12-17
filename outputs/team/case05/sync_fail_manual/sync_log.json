@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "case_id": "case05",
+  "sample_id": "case05_sync_fail_manual",
+  "baseline_camera": "roadside",
+  "fps": 10.0,
+  "mode": "manual",
+  "time_origin": "baseline camera first local frame",
+  "offset_sign": "time_s = local_time_s + offset_s",
+  "views": {
+    "roadside": {
+      "offset_s": 0.0,
+      "method": "baseline",
+      "status": "reference",
+      "reason": "baseline camera defines time zero"
+    },
+    "dash_a": {
+      "offset_s": -0.2,
+      "method": "manual",
+      "status": "manual",
+      "reason": "manual offset provided in input manifest",
+      "evidence_count": 0
+    },
+    "dash_b": {
+      "offset_s": -0.1,
+      "method": "manual",
+      "status": "manual",
+      "reason": "manual offset provided in input manifest",
+      "evidence_count": 0
+    }
+  },
+  "resolved_views": [
+    "roadside",
+    "dash_a",
+    "dash_b"
+  ],
+  "unresolved_views": [],
+  "common_time_range_s": [
+    0.0,
+    2.9
+  ],
+  "common_frames": 30,
+  "thresholds": {
+    "anchor_similarity": 0.6,
+    "min_event_score": 0.06,
+    "cluster_tolerance_s": 0.15,
+    "min_events": 1,
+    "max_residual_s": 0.12,
+    "min_peak_gap_s": 0.2,
+    "min_common_s": 0.5
+  }
+}

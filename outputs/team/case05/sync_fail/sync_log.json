@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "case_id": "case05",
+  "sample_id": "case05_sync_fail",
+  "baseline_camera": "roadside",
+  "fps": 10.0,
+  "mode": "auto",
+  "time_origin": "baseline camera first local frame",
+  "offset_sign": "time_s = local_time_s + offset_s",
+  "views": {
+    "roadside": {
+      "offset_s": 0.0,
+      "method": "baseline",
+      "status": "reference",
+      "reason": "baseline camera defines time zero"
+    },
+    "dash_a": {
+      "offset_s": null,
+      "method": "reid_anchored_contact_event",
+      "status": "unresolved",
+      "reason": "no_anchored_contact_event",
+      "evidence_count": 0,
+      "baseline_event_count": 0,
+      "target_event_count": 2,
+      "anchor_pairs": 0,
+      "candidates": [],
+      "clusters": [],
+      "thresholds": {
+        "anchor_similarity": 0.6,
+        "min_event_score": 0.06,
+        "cluster_tolerance_s": 0.15,
+        "min_events": 1,
+        "max_residual_s": 0.12,
+        "min_peak_gap_s": 0.2,
+        "min_common_s": 0.5
+      },
+      "elapsed_s": 0.002,
+      "residual_s": null,
+      "peak_gap_s": null,
+      "overlap_s": null,
+      "confidence": null
+    },
+    "dash_b": {
+      "offset_s": null,
+      "method": "reid_anchored_contact_event",
+      "status": "unresolved",
+      "reason": "no_anchored_contact_event",
+      "evidence_count": 0,
+      "baseline_event_count": 0,
+      "target_event_count": 0,
+      "anchor_pairs": 1,
+      "candidates": [],
+      "clusters": [],
+      "thresholds": {
+        "anchor_similarity": 0.6,
+        "min_event_score": 0.06,
+        "cluster_tolerance_s": 0.15,
+        "min_events": 1,
+        "max_residual_s": 0.12,
+        "min_peak_gap_s": 0.2,
+        "min_common_s": 0.5
+      },
+      "elapsed_s": 0.002,
+      "residual_s": null,
+      "peak_gap_s": null,
+      "overlap_s": null,
+      "confidence": null
+    }
+  },
+  "resolved_views": [
+    "roadside"
+  ],
+  "unresolved_views": [
+    "dash_a",
+    "dash_b"
+  ],
+  "common_time_range_s": [
+    0.0,
+    3.1
+  ],
+  "common_frames": 32,
+  "thresholds": {
+    "anchor_similarity": 0.6,
+    "min_event_score": 0.06,
+    "cluster_tolerance_s": 0.15,
+    "min_events": 1,
+    "max_residual_s": 0.12,
+    "min_peak_gap_s": 0.2,
+    "min_common_s": 0.5
+  }
+}

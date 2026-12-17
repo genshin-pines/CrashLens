@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "case_id": "case05",
+  "sample_id": "case05_sync_b",
+  "baseline_camera": "roadside",
+  "fps": 10,
+  "mode": "auto",
+  "views": {
+    "roadside": {
+      "kind": "fixed",
+      "path": "data/team/sync_samples/case05_sync_b/roadside/rgb"
+    },
+    "dash_a": {
+      "kind": "dashcam",
+      "path": "data/team/sync_samples/case05_sync_b/dash_a/rgb"
+    },
+    "dash_b": {
+      "kind": "dashcam",
+      "path": "data/team/sync_samples/case05_sync_b/dash_b/rgb"
+    }
+  },
+  "track": {
+    "imgsz": 960,
+    "conf": 0.18,
+    "cpu_threads": 4
+  },
+  "sync": {
+    "anchor_similarity": 0.6,
+    "min_event_score": 0.06,
+    "cluster_tolerance_s": 0.15,
+    "min_events": 1,
+    "max_residual_s": 0.12,
+    "min_peak_gap_s": 0.2,
+    "min_common_s": 0.5
+  },
+  "match": {
+    "similarity": 0.6,
+    "margin": 0.08,
+    "max_gap_frames": 10,
+    "reconnect": true,
+    "reconnect_threshold": 0.75,
+    "reconnect_max_gap_frames": 20,
+    "margin_fixed_dash": 0.13
+  }
+}

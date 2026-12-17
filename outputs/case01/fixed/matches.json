@@ -1,5 +1,17 @@
 {
+  "schema_version": 1,
   "matches": [],
   "candidates": [],
-  "unmatched": []
+  "unmatched": [],
+  "fragment_groups": [],
+  "fragment_pairs": [],
+  "params": {
+    "similarity": 0.6,
+    "margin": 0.08,
+    "max_gap_frames": 10,
+    "reconnect": true,
+    "reconnect_threshold": 0.75,
+    "reconnect_max_gap_frames": 20,
+    "margin_fixed_dash": 0.13
+  }
 }

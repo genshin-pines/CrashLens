@@ -1,0 +1,1206 @@
+{
+  "schema_version": 1,
+  "matches": [
+    {
+      "global_id": "V01",
+      "method": "appearance_reid",
+      "status": "matched",
+      "members": [
+        {
+          "camera": "dash_a",
+          "local_id": 16,
+          "frames": [
+            46,
+            55
+          ],
+          "time_range_s": [
+            4.6,
+            5.5
+          ],
+          "crops": [
+            "crops/dash_a/16_47.jpg",
+            "crops/dash_a/16_49.jpg",
+            "crops/dash_a/16_51.jpg",
+            "crops/dash_a/16_52.jpg",
+            "crops/dash_a/16_55.jpg"
+          ]
+        },
+        {
+          "camera": "roadside",
+          "local_id": 14,
+          "frames": [
+            35,
+            55
+          ],
+          "time_range_s": [
+            3.5,
+            5.5
+          ],
+          "crops": [
+            "crops/roadside/14_39.jpg",
+            "crops/roadside/14_40.jpg",
+            "crops/roadside/14_44.jpg",
+            "crops/roadside/14_48.jpg",
+            "crops/roadside/14_52.jpg"
+          ]
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "left": [
+        "dash_a",
+        1
+      ],
+      "right": [
+        "roadside",
+        1
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          1
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          1
+        ]
+      ],
+      "similarity": 0.22562,
+      "margin": -0.2387,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        0,
+        7
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        1
+      ],
+      "right": [
+        "roadside",
+        2
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          1
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          2
+        ]
+      ],
+      "similarity": 0.35446,
+      "margin": -0.01454,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        0,
+        8
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        1
+      ],
+      "right": [
+        "roadside",
+        3
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          1
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          3
+        ]
+      ],
+      "similarity": 0.2432,
+      "margin": -0.11126,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        0,
+        9
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        1
+      ],
+      "right": [
+        "roadside",
+        14
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          1
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          14
+        ]
+      ],
+      "similarity": 0.22573,
+      "margin": null,
+      "required_margin": null,
+      "status": "not_eligible",
+      "reason": "time_gap",
+      "cluster_pair": [
+        0,
+        10
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        1
+      ],
+      "right": [
+        "roadside",
+        16
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          1
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          16
+        ]
+      ],
+      "similarity": 0.40485,
+      "margin": null,
+      "required_margin": null,
+      "status": "not_eligible",
+      "reason": "time_gap",
+      "cluster_pair": [
+        0,
+        11
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        2
+      ],
+      "right": [
+        "roadside",
+        1
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          2
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          1
+        ]
+      ],
+      "similarity": 0.01473,
+      "margin": -0.44959,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        1,
+        7
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        2
+      ],
+      "right": [
+        "roadside",
+        2
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          2
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          2
+        ]
+      ],
+      "similarity": 0.26091,
+      "margin": -0.1081,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        1,
+        8
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        2
+      ],
+      "right": [
+        "roadside",
+        3
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          2
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          3
+        ]
+      ],
+      "similarity": 0.17794,
+      "margin": -0.08298,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        1,
+        9
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        2
+      ],
+      "right": [
+        "roadside",
+        14
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          2
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          14
+        ]
+      ],
+      "similarity": 0.01928,
+      "margin": null,
+      "required_margin": null,
+      "status": "not_eligible",
+      "reason": "time_gap",
+      "cluster_pair": [
+        1,
+        10
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        2
+      ],
+      "right": [
+        "roadside",
+        16
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          2
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          16
+        ]
+      ],
+      "similarity": -0.00647,
+      "margin": null,
+      "required_margin": null,
+      "status": "not_eligible",
+      "reason": "time_gap",
+      "cluster_pair": [
+        1,
+        11
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        4
+      ],
+      "right": [
+        "roadside",
+        1
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          4
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          1
+        ]
+      ],
+      "similarity": 0.15597,
+      "margin": -0.40955,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        2,
+        7
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        4
+      ],
+      "right": [
+        "roadside",
+        2
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          4
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          2
+        ]
+      ],
+      "similarity": 0.14245,
+      "margin": -0.42307,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        2,
+        8
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        4
+      ],
+      "right": [
+        "roadside",
+        3
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          4
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          3
+        ]
+      ],
+      "similarity": 0.10278,
+      "margin": -0.46274,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        2,
+        9
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        4
+      ],
+      "right": [
+        "roadside",
+        14
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          4
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          14
+        ]
+      ],
+      "similarity": 0.12262,
+      "margin": -0.6306,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        2,
+        10
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        4
+      ],
+      "right": [
+        "roadside",
+        16
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          4
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          16
+        ]
+      ],
+      "similarity": 0.56552,
+      "margin": 0.28967,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        2,
+        11
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        9
+      ],
+      "right": [
+        "roadside",
+        1
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          9
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          1
+        ]
+      ],
+      "similarity": 0.22732,
+      "margin": -0.23699,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        3,
+        7
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        9
+      ],
+      "right": [
+        "roadside",
+        2
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          9
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          2
+        ]
+      ],
+      "similarity": 0.23387,
+      "margin": -0.13514,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        3,
+        8
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        9
+      ],
+      "right": [
+        "roadside",
+        3
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          9
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          3
+        ]
+      ],
+      "similarity": 0.16426,
+      "margin": -0.07894,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        3,
+        9
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        9
+      ],
+      "right": [
+        "roadside",
+        14
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          9
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          14
+        ]
+      ],
+      "similarity": -0.01314,
+      "margin": -0.76636,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        3,
+        10
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        9
+      ],
+      "right": [
+        "roadside",
+        16
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          9
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          16
+        ]
+      ],
+      "similarity": 0.43465,
+      "margin": null,
+      "required_margin": null,
+      "status": "not_eligible",
+      "reason": "time_gap",
+      "cluster_pair": [
+        3,
+        11
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        16
+      ],
+      "right": [
+        "roadside",
+        1
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          16
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          1
+        ]
+      ],
+      "similarity": 0.09764,
+      "margin": -0.65558,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        4,
+        7
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        16
+      ],
+      "right": [
+        "roadside",
+        2
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          16
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          2
+        ]
+      ],
+      "similarity": 0.09388,
+      "margin": -0.65934,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        4,
+        8
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        16
+      ],
+      "right": [
+        "roadside",
+        3
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          16
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          3
+        ]
+      ],
+      "similarity": 0.15842,
+      "margin": -0.5948,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        4,
+        9
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        16
+      ],
+      "right": [
+        "roadside",
+        14
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          16
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          14
+        ]
+      ],
+      "similarity": 0.75322,
+      "margin": 0.50418,
+      "required_margin": 0.13,
+      "status": "matched",
+      "reason": null,
+      "cluster_pair": [
+        4,
+        10
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        16
+      ],
+      "right": [
+        "roadside",
+        16
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          16
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          16
+        ]
+      ],
+      "similarity": 0.24904,
+      "margin": -0.50418,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        4,
+        11
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        17
+      ],
+      "right": [
+        "roadside",
+        1
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          17
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          1
+        ]
+      ],
+      "similarity": 0.46432,
+      "margin": 0.04041,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        5,
+        7
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        17
+      ],
+      "right": [
+        "roadside",
+        2
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          17
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          2
+        ]
+      ],
+      "similarity": 0.142,
+      "margin": -0.32232,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        5,
+        8
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        17
+      ],
+      "right": [
+        "roadside",
+        3
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          17
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          3
+        ]
+      ],
+      "similarity": 0.1047,
+      "margin": null,
+      "required_margin": null,
+      "status": "not_eligible",
+      "reason": "time_gap",
+      "cluster_pair": [
+        5,
+        9
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        17
+      ],
+      "right": [
+        "roadside",
+        14
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          17
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          14
+        ]
+      ],
+      "similarity": 0.02301,
+      "margin": -0.73021,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        5,
+        10
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        17
+      ],
+      "right": [
+        "roadside",
+        16
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          17
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          16
+        ]
+      ],
+      "similarity": 0.17213,
+      "margin": -0.39339,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        5,
+        11
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        19
+      ],
+      "right": [
+        "roadside",
+        1
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          19
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          1
+        ]
+      ],
+      "similarity": 0.42391,
+      "margin": -0.04041,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        6,
+        7
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        19
+      ],
+      "right": [
+        "roadside",
+        2
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          19
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          2
+        ]
+      ],
+      "similarity": 0.36901,
+      "margin": -0.0549,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        6,
+        8
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        19
+      ],
+      "right": [
+        "roadside",
+        3
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          19
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          3
+        ]
+      ],
+      "similarity": 0.33814,
+      "margin": null,
+      "required_margin": null,
+      "status": "not_eligible",
+      "reason": "time_gap",
+      "cluster_pair": [
+        6,
+        9
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        19
+      ],
+      "right": [
+        "roadside",
+        14
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          19
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          14
+        ]
+      ],
+      "similarity": 0.11037,
+      "margin": -0.64285,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        6,
+        10
+      ]
+    },
+    {
+      "left": [
+        "dash_a",
+        19
+      ],
+      "right": [
+        "roadside",
+        16
+      ],
+      "left_members": [
+        [
+          "dash_a",
+          19
+        ]
+      ],
+      "right_members": [
+        [
+          "roadside",
+          16
+        ]
+      ],
+      "similarity": 0.27585,
+      "margin": -0.28967,
+      "required_margin": 0.13,
+      "status": "below_threshold",
+      "reason": "similarity_below_threshold",
+      "cluster_pair": [
+        6,
+        11
+      ]
+    }
+  ],
+  "unmatched": [
+    [
+      "dash_a",
+      1
+    ],
+    [
+      "dash_a",
+      2
+    ],
+    [
+      "dash_a",
+      4
+    ],
+    [
+      "dash_a",
+      9
+    ],
+    [
+      "dash_a",
+      17
+    ],
+    [
+      "dash_a",
+      19
+    ],
+    [
+      "roadside",
+      1
+    ],
+    [
+      "roadside",
+      2
+    ],
+    [
+      "roadside",
+      3
+    ],
+    [
+      "roadside",
+      16
+    ]
+  ],
+  "fragment_groups": [],
+  "fragment_pairs": [
+    {
+      "camera": "dash_a",
+      "left": [
+        "dash_a",
+        4
+      ],
+      "right": [
+        "dash_a",
+        9
+      ],
+      "similarity": 0.86672,
+      "gap_frames": -2,
+      "status": "rejected_overlap",
+      "reason": "same_camera_overlap"
+    }
+  ],
+  "params": {
+    "similarity": 0.6,
+    "margin": 0.08,
+    "max_gap_frames": 10,
+    "reconnect": true,
+    "reconnect_threshold": 0.75,
+    "reconnect_max_gap_frames": 20,
+    "margin_fixed_dash": 0.13
+  }
+}

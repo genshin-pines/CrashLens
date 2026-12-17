@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "case_id": "case05",
+  "sample_id": "case05_sync_c",
+  "baseline_camera": "roadside",
+  "fps": 10.0,
+  "mode": "auto",
+  "time_origin": "baseline camera first local frame",
+  "offset_sign": "time_s = local_time_s + offset_s",
+  "views": {
+    "roadside": {
+      "offset_s": 0.0,
+      "method": "baseline",
+      "status": "reference",
+      "reason": "baseline camera defines time zero"
+    },
+    "dash_a": {
+      "offset_s": -0.4,
+      "method": "reid_anchored_contact_event",
+      "status": "estimated",
+      "reason": "anchored_contact_event_cluster",
+      "evidence_count": 1,
+      "baseline_event_count": 1,
+      "target_event_count": 4,
+      "anchor_pairs": 1,
+      "candidates": [
+        {
+          "offset_s": -0.4,
+          "support": 0.085663,
+          "anchor_similarity": 0.72744,
+          "anchor_matches": [
+            {
+              "target_local_id": 16,
+              "baseline_local_id": 13,
+              "similarity": 0.72744
+            }
+          ],
+          "target_event": {
+            "frame_id": 53,
+            "time_s": 5.2,
+            "pair": [
+              4,
+              16
+            ],
+            "score": 0.091829,
+            "contact": 0.19259,
+            "shock": 0.227348
+          },
+          "baseline_event": {
+            "frame_id": 49,
+            "time_s": 4.8,
+            "pair": [
+              13,
+              15
+            ],
+            "score": 0.085663,
+            "contact": 0.148326,
+            "shock": 0.333545
+          }
+        }
+      ],
+      "clusters": [
+        {
+          "offset_s": -0.4,
+          "count": 1,
+          "residual_s": 0.0,
+          "support": 0.085663
+        }
+      ],
+      "thresholds": {
+        "anchor_similarity": 0.6,
+        "min_event_score": 0.06,
+        "cluster_tolerance_s": 0.15,
+        "min_events": 1,
+        "max_residual_s": 0.12,
+        "min_peak_gap_s": 0.2,
+        "min_common_s": 0.5
+      },
+      "elapsed_s": 0.004,
+      "top_cluster_count": 1,
+      "second_cluster_count": 0,
+      "residual_s": 0.0,
+      "peak_gap_s": null,
+      "overlap_s": 5.0,
+      "confidence": "single_event"
+    },
+    "dash_b": {
+      "offset_s": null,
+      "method": "reid_anchored_contact_event",
+      "status": "unresolved",
+      "reason": "no_anchored_contact_event",
+      "evidence_count": 0,
+      "baseline_event_count": 1,
+      "target_event_count": 0,
+      "anchor_pairs": 2,
+      "candidates": [],
+      "clusters": [],
+      "thresholds": {
+        "anchor_similarity": 0.6,
+        "min_event_score": 0.06,
+        "cluster_tolerance_s": 0.15,
+        "min_events": 1,
+        "max_residual_s": 0.12,
+        "min_peak_gap_s": 0.2,
+        "min_common_s": 0.5
+      },
+      "elapsed_s": 0.003,
+      "residual_s": null,
+      "peak_gap_s": null,
+      "overlap_s": null,
+      "confidence": null
+    }
+  },
+  "resolved_views": [
+    "roadside",
+    "dash_a"
+  ],
+  "unresolved_views": [
+    "dash_b"
+  ],
+  "common_time_range_s": [
+    0.0,
+    5.0
+  ],
+  "common_frames": 51,
+  "thresholds": {
+    "anchor_similarity": 0.6,
+    "min_event_score": 0.06,
+    "cluster_tolerance_s": 0.15,
+    "min_events": 1,
+    "max_residual_s": 0.12,
+    "min_peak_gap_s": 0.2,
+    "min_common_s": 0.5
+  }
+}
