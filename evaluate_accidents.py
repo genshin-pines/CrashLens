@@ -3,6 +3,7 @@ import argparse
 import csv
 from collections import Counter
 from itertools import product
+from pathlib import Path
 from statistics import mean, median
 
 import numpy as np
@@ -248,12 +249,19 @@ def run(output, subset=None, scoring="fused", negative_quantile=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cases", nargs="*")
+    parser.add_argument("--manifest", type=Path)
     parser.add_argument("--output", default="outputs/accident_benchmark")
     parser.add_argument("--scoring", choices=("initial","fused","learned","pretrained3","pretrained5",
                                              "pretrained3temporal","pretrained5temporal"),
                         default="learned")
     parser.add_argument("--negative-quantile", type=float, choices=[.75,.8,.85,.9,.95])
     args = parser.parse_args()
+    if args.manifest:
+        if args.cases:
+            parser.error("select cases in the manifest")
+        from accident_benchmark import run_manifest
+        print(run_manifest(args.manifest, ROOT/args.output, args.negative_quantile))
+        raise SystemExit
     if args.negative_quantile is not None and args.scoring == "learned":
         parser.error("negative-quantile requires a fixed scoring method")
     run(ROOT/args.output, args.cases or None, args.scoring, args.negative_quantile)

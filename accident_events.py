@@ -1,5 +1,6 @@
 """Extract candidate accident events from RGB sequences, without reading reference labels."""
 import argparse
+from pathlib import Path
 from collections import defaultdict
 from itertools import combinations
 from time import perf_counter
@@ -153,7 +154,7 @@ def fused_event(series):
     return max(candidates, key=lambda event: event["score"])
 
 
-def extract(case_id, frame_count):
+def extract(case_id, frame_count, output=ROOT/"outputs/accident_benchmark"):
     begin = perf_counter()
     case = {"fps": 10, "window": [1, frame_count],
             "imgsz": 640, "cpu_threads": 3, "conf": .18,
@@ -163,7 +164,7 @@ def extract(case_id, frame_count):
     views, frames = synchronized(case, "multi")
     if [f["frame_id"] for f in frames] != list(range(1, frame_count+1)):
         raise ValueError(f"{case_id}: expected a complete 1–{frame_count} paired RGB sequence")
-    out = ROOT / "outputs" / "accident_benchmark" / case_id
+    out = output / case_id
     events = {}
     durations = {}
     for camera in views:
@@ -197,8 +198,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("case_ids", nargs="+")
     p.add_argument("--manifest", default="accident_inputs.json")
+    p.add_argument("--output", type=Path, default=ROOT/"outputs/accident_benchmark")
     opts = p.parse_args()
     manifest = read_json(ROOT / opts.manifest)
     cv2.setNumThreads(2)
     for case_id in opts.case_ids:
-        extract(case_id, manifest[case_id])
+        extract(case_id, manifest[case_id], opts.output)

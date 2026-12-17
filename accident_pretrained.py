@@ -48,26 +48,41 @@ def preprocess(pictures):
 
 
 def infer(compiled, case, length, stride, views, output, filename="pretrained.json"):
-    path = output/case/filename
-    data = read_json(path) if path.exists() else {"views": {}, "seconds": {}}
-    endpoints = sorted(set(range(16,length+1,stride)) | {length})
-    for camera, owner in views.items():
-        if camera in data["views"] and data.get("endpoints")==endpoints:
+    infer_frames(compiled, case, (1, length), 10, stride,
+                 {camera:f"{owner}/Camera_Front" for camera, owner in views.items()},
+                 output/case/filename)
+
+
+def infer_frames(compiled, case, frame_range, fps, stride, views, path):
+    first, last = frame_range
+    if stride < 1 or fps <= 0 or last-first+1 < 16:
+        raise ValueError(f"{case}: invalid stride, FPS or fewer than 16 frames")
+    settings = dict(case_id=case, fps=fps, stride_frames=stride, window_frames=16,
+                    common_frames=list(frame_range), cameras=views,
+                    model="simpletad-dota-vit-s", schema_version=1)
+    data = read_json(path) if path.exists() else {}
+    if any(data.get(key) != value for key, value in settings.items()):
+        data = dict(settings, views={}, seconds={})
+    endpoints = sorted(set(range(first+15, last+1, stride)) | {last})
+    data["endpoints"] = endpoints
+    for camera, folder in views.items():
+        if camera in data["views"]:
             continue
         begin = perf_counter()
-        video = frames(case, owner, length)
+        base = ROOT/"data"/"input"/case/folder/"rgb"
+        video = preprocess(image(base/f"{n:06}.jpg") for n in range(first, last+1))
         rows = []
         for end in endpoints:
-            rows.append({"camera":camera,"frame_id":end,"time_s":(end-1)/10,
-                         "window_start":end-15,"score":risk_score(compiled,video[:,end-16:end])})
-        if data.get("endpoints") != endpoints:
-            data = {"views": {}, "seconds": {}}
+            start = end-15
+            rows.append(dict(camera=camera, frame_id=end, time_s=(end-first)/fps,
+                             window_start=start, start_s=(start-first)/fps,
+                             source_start_frame_id=start, source_end_frame_id=end,
+                             score=risk_score(compiled, video[:,start-first:end-first+1])))
         data["views"][camera] = rows
         data["seconds"][camera] = round(perf_counter()-begin,3)
-        data["endpoints"] = endpoints
-        save(path,data)
-        top = max(rows,key=lambda r:r["score"])
-        print(case,camera,round(top["score"],4),top["frame_id"],data["seconds"][camera],flush=True)
+        save(path, data)
+        top = max(rows, key=lambda r:r["score"])
+        print(case, camera, round(top["score"],4), top["frame_id"], data["seconds"][camera], flush=True)
 
 
 def risk_score(compiled, normalized_window):
@@ -78,16 +93,34 @@ def risk_score(compiled, normalized_window):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cases", nargs="+", help="Neutral case IDs")
-    parser.add_argument("--stride", type=int, default=8)
+    parser.add_argument("cases", nargs="*", help="Neutral case IDs")
+    parser.add_argument("--stride", type=int, help="Defaults to the manifest value or 8 for legacy cases")
     parser.add_argument("--views", choices=("three","five","first-party"), default="three")
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    views = {"three":OWNERS,"five":ALL_VIEWS,
-             "first-party":{k: ALL_VIEWS[k] for k in ("dash_ego","dash_other")}}[args.views]
+    if not args.manifest and not args.cases:
+        parser.error("provide case IDs or --manifest")
     torch.set_num_threads(6)
     cv2.setNumThreads(2)
-    manifest = read_json(ROOT/"accident_inputs.json")
-    compiled = model()
-    for case in args.cases:
-        infer(compiled, case, manifest[case], args.stride, views, ROOT/"outputs/accident_benchmark",
-              "pretrained_extra.json" if args.views == "first-party" else "pretrained.json")
+    if args.manifest:
+        rows = read_json(args.manifest)["cases"]
+        selected = [row for row in rows if not args.cases or row["case_id"] in args.cases]
+        if args.cases and set(args.cases) != {row["case_id"] for row in selected}:
+            parser.error("unknown case ID in manifest")
+        compiled = model()
+        for row in selected:
+            path = (args.output/row["case_id"]/"pretrained.json"
+                    if args.output else ROOT/row["score_file"])
+            infer_frames(compiled, row["case_id"], row["common_frames"], row["fps"],
+                         row["stride_frames"] if args.stride is None else args.stride,
+                         row["cameras"], path)
+    else:
+        views = {"three":OWNERS,"five":ALL_VIEWS,
+                 "first-party":{k: ALL_VIEWS[k] for k in ("dash_ego","dash_other")}}[args.views]
+        manifest = read_json(ROOT/"accident_inputs.json")
+        compiled = model()
+        for case in args.cases:
+            infer(compiled, case, manifest[case], 8 if args.stride is None else args.stride, views,
+                  args.output or ROOT/"outputs/accident_benchmark",
+                  "pretrained_extra.json" if args.views == "first-party" else "pretrained.json")
