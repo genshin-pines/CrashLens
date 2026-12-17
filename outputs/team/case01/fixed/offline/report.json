@@ -1,0 +1,89 @@
+{
+  "collision": "unknown",
+  "participants": [
+    "roadside:L2"
+  ],
+  "timeline": [
+    {
+      "text": "roadside:L2 进入 approach_1 路口（进入时间约 2.2 秒，区间 2.2–2.3 秒）",
+      "vehicle_id": "roadside:L2",
+      "fact_ids": [
+        "F001"
+      ],
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "rule_ids": []
+    },
+    {
+      "text": "roadside:L2 进入时 approach_1 信号灯状态为绿灯（HSV 识别，方向未知，未排除例外）",
+      "vehicle_id": "roadside:L2",
+      "fact_ids": [
+        "F002"
+      ],
+      "evidence_ids": [
+        "E003",
+        "E004"
+      ],
+      "rule_ids": []
+    }
+  ],
+  "findings": [],
+  "apparent_fault": "unknown",
+  "missing_information": [
+    "碰撞接触事实未知（无候选窗口，F003 状态为 unknown）",
+    "无碰撞参与者信息，participants 仅含已观察到的 roadside:L2",
+    "信号灯识别方向未知且未排除例外，无法确认信号适用性",
+    "缺少碰撞时间、位置及涉事车辆轨迹证据"
+  ],
+  "human_review_required": true,
+  "status": "offline_replay",
+  "route": "offline",
+  "rule_candidates": [],
+  "errors": [],
+  "schema_version": 1,
+  "party_assessments": [
+    {
+      "party": "A",
+      "vehicle_id": "roadside:L2",
+      "assessment": "undetermined",
+      "observable_behavior": [
+        "intersection_entry=entered",
+        "signal_state_at_entry=green"
+      ],
+      "causal_assessment": "因果关系待定",
+      "fact_ids": [
+        "F001",
+        "F002"
+      ],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004"
+      ],
+      "rule_ids": [],
+      "missing_information": [
+        "缺少能识别双方的接触帧",
+        "缺少一致的行为与碰撞因果证据"
+      ]
+    },
+    {
+      "party": "B",
+      "vehicle_id": null,
+      "assessment": "undetermined",
+      "observable_behavior": [],
+      "causal_assessment": "因果关系待定",
+      "fact_ids": [],
+      "evidence_ids": [],
+      "rule_ids": [],
+      "missing_information": [
+        "该方车辆身份未确认",
+        "缺少能识别双方的接触帧",
+        "缺少一致的行为与碰撞因果证据"
+      ]
+    }
+  ],
+  "model": "deepseek-flash"
+}

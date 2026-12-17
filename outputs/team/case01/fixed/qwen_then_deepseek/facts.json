@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "F001",
+      "predicate": "intersection_entry",
+      "value": "entered",
+      "vehicle_id": "roadside:L2",
+      "time_s": 2.2,
+      "status": "supported",
+      "method": "visual_review",
+      "evidence": [
+        "E01",
+        "E04"
+      ],
+      "question": "entry",
+      "observed_value": "proxy",
+      "lane": "approach_1",
+      "signal_id": "approach_1",
+      "time_interval_s": [
+        2.2,
+        2.3
+      ],
+      "direction": "unknown",
+      "exceptions_excluded": false
+    },
+    {
+      "fact_id": "F002",
+      "predicate": "signal_state_at_entry",
+      "value": "green",
+      "vehicle_id": "roadside:L2",
+      "time_s": 2.2,
+      "status": "supported",
+      "method": "visual_review",
+      "evidence": [
+        "E03",
+        "E06"
+      ],
+      "question": "signal",
+      "observed_value": "green",
+      "lane": "approach_1",
+      "signal_id": "approach_1",
+      "time_interval_s": [
+        2.2,
+        2.3
+      ],
+      "direction": "unknown",
+      "exceptions_excluded": false
+    },
+    {
+      "fact_id": "F003",
+      "predicate": "cross_view_identity",
+      "value": "unknown",
+      "vehicle_id": "roadside:L2",
+      "time_s": null,
+      "status": "unknown",
+      "method": "visual_review",
+      "evidence": [],
+      "question": "identity",
+      "observed_value": "unknown"
+    },
+    {
+      "fact_id": "F004",
+      "predicate": "collision_contact",
+      "value": "unknown",
+      "vehicle_id": null,
+      "time_s": null,
+      "status": "unknown",
+      "method": "visual_review",
+      "evidence": [],
+      "question": "contact",
+      "observed_value": "unknown"
+    },
+    {
+      "fact_id": "F005",
+      "predicate": "travel_direction",
+      "value": "unknown",
+      "vehicle_id": "roadside:L2",
+      "time_s": null,
+      "status": "unknown",
+      "method": "visual_review",
+      "evidence": [],
+      "question": "direction",
+      "observed_value": "unknown"
+    },
+    {
+      "fact_id": "F006",
+      "predicate": "occlusion",
+      "value": "unknown",
+      "vehicle_id": null,
+      "time_s": null,
+      "status": "unknown",
+      "method": "visual_review",
+      "evidence": [],
+      "question": "occlusion",
+      "observed_value": "unknown"
+    }
+  ],
+  "evidence": {
+    "E01": {
+      "camera": "roadside",
+      "frame_id": 23,
+      "source_frame_id": 23,
+      "time_s": 2.2,
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000023.jpg",
+      "image_path": "../media/E01.jpg",
+      "kind": "entry",
+      "roi": null
+    },
+    "E02": {
+      "camera": "roadside",
+      "frame_id": 23,
+      "source_frame_id": 23,
+      "time_s": 2.2,
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000023.jpg",
+      "image_path": "../media/E02.jpg",
+      "kind": "vehicle",
+      "roi": [
+        815.4273071289062,
+        517.0786743164062,
+        879.4119262695312,
+        572.0176391601562
+      ]
+    },
+    "E03": {
+      "camera": "roadside",
+      "frame_id": 23,
+      "source_frame_id": 23,
+      "time_s": 2.2,
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000023.jpg",
+      "image_path": "../media/E03.jpg",
+      "kind": "lamp",
+      "roi": [
+        940,
+        468,
+        957,
+        508
+      ]
+    },
+    "E04": {
+      "camera": "roadside",
+      "frame_id": 24,
+      "source_frame_id": 24,
+      "time_s": 2.3,
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000024.jpg",
+      "image_path": "../media/E04.jpg",
+      "kind": "entry",
+      "roi": null
+    },
+    "E05": {
+      "camera": "roadside",
+      "frame_id": 24,
+      "source_frame_id": 24,
+      "time_s": 2.3,
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000024.jpg",
+      "image_path": "../media/E05.jpg",
+      "kind": "vehicle",
+      "roi": [
+        813.985595703125,
+        516.0248413085938,
+        878.2916870117188,
+        567.15478515625
+      ]
+    },
+    "E06": {
+      "camera": "roadside",
+      "frame_id": 24,
+      "source_frame_id": 24,
+      "time_s": 2.3,
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000024.jpg",
+      "image_path": "../media/E06.jpg",
+      "kind": "lamp",
+      "roi": [
+        940,
+        468,
+        957,
+        508
+      ]
+    },
+    "E07": {
+      "camera": "roadside",
+      "frame_id": 33,
+      "source_frame_id": 33,
+      "time_s": 3.2,
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000033.jpg",
+      "image_path": "../media/E07.jpg",
+      "kind": "review",
+      "roi": null
+    },
+    "E08": {
+      "camera": "roadside",
+      "frame_id": 36,
+      "source_frame_id": 36,
+      "time_s": 3.5,
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000036.jpg",
+      "image_path": "../media/E08.jpg",
+      "kind": "review",
+      "roi": null
+    },
+    "E09": {
+      "camera": "roadside",
+      "frame_id": 40,
+      "source_frame_id": 40,
+      "time_s": 3.9,
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000040.jpg",
+      "image_path": "../media/E09.jpg",
+      "kind": "review",
+      "roi": null
+    }
+  }
+}

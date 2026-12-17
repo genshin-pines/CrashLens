@@ -1,0 +1,39 @@
+{
+  "model": "deepseek-flash",
+  "responses": [
+    {
+      "collision": "unknown",
+      "participants": [
+        "V01"
+      ],
+      "timeline": [
+        {
+          "text": "V01 在 approach_1 于约 2.2–2.3 秒处信号灯为绿灯时进入路口（观察事实）。",
+          "vehicle_id": "V01",
+          "fact_ids": [
+            "F002"
+          ],
+          "evidence_ids": [
+            "E03",
+            "E06"
+          ],
+          "rule_ids": []
+        }
+      ],
+      "findings": [],
+      "apparent_fault": "unknown",
+      "missing_information": [
+        "碰撞接触事实未确认（F004 unknown）",
+        "V01 行驶方向未确认（F005 unknown）",
+        "跨视角车辆身份未确认（F003 unknown）",
+        "遮挡情况未确认（F006 unknown）",
+        "无已核查的违规候选，无法认定过错"
+      ],
+      "human_review_required": true,
+      "proposed_assessments": {
+        "A": "undetermined",
+        "B": "undetermined"
+      }
+    }
+  ]
+}

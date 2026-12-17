@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "reference": "data/ground_truth/report_routes.json",
+  "cases": [
+    {"case_id": "case01", "lane": "approach_1", "roadside_local_id": 2, "entry_frames": [23, 24], "review_frames": [33, 36, 40]},
+    {"case_id": "case05", "lane": "west_approach", "roadside_local_id": 14, "entry_frames": [37, 38], "review_frames": [51, 53, 54]}
+  ]
+}

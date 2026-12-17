@@ -1,0 +1,115 @@
+{
+  "facts": [
+    {
+      "fact_id": "F001",
+      "predicate": "intersection_entry",
+      "value": "entered",
+      "vehicle_id": "roadside:L2",
+      "time_s": 2.200362732669788,
+      "status": "supported",
+      "method": "directed_segment",
+      "evidence": [
+        "E001",
+        "E002"
+      ],
+      "lane": "approach_1",
+      "signal_id": "approach_1",
+      "time_interval_s": [
+        2.2,
+        2.3
+      ]
+    },
+    {
+      "fact_id": "F002",
+      "predicate": "signal_state_at_entry",
+      "value": "green",
+      "vehicle_id": "roadside:L2",
+      "time_s": 2.200362732669788,
+      "status": "supported",
+      "method": "hsv",
+      "evidence": [
+        "E003",
+        "E004"
+      ],
+      "lane": "approach_1",
+      "signal_id": "approach_1",
+      "time_interval_s": [
+        2.2,
+        2.3
+      ],
+      "direction": "unknown",
+      "exceptions_excluded": false
+    },
+    {
+      "fact_id": "F003",
+      "predicate": "collision_contact",
+      "value": "unknown",
+      "vehicle_id": null,
+      "time_s": null,
+      "status": "unknown",
+      "method": "no_candidate_window",
+      "evidence": []
+    }
+  ],
+  "evidence": {
+    "E001": {
+      "camera": "roadside",
+      "frame_id": 23,
+      "time_s": 2.2,
+      "image_path": "evidence/E001.jpg",
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000023.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 23,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E002": {
+      "camera": "roadside",
+      "frame_id": 24,
+      "time_s": 2.3,
+      "image_path": "evidence/E002.jpg",
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000024.jpg",
+      "roi": null,
+      "annotated": false,
+      "source_frame_id": 24,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E003": {
+      "camera": "roadside",
+      "frame_id": 23,
+      "time_s": 2.2,
+      "image_path": "evidence/E003.jpg",
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000023.jpg",
+      "roi": [
+        940,
+        468,
+        957,
+        508
+      ],
+      "annotated": false,
+      "source_frame_id": 23,
+      "reconstructed_from_source": true,
+      "media_available": true
+    },
+    "E004": {
+      "camera": "roadside",
+      "frame_id": 24,
+      "time_s": 2.3,
+      "image_path": "evidence/E004.jpg",
+      "source": "data/input/case01/infrastructure/Camera_Front/rgb/000024.jpg",
+      "roi": [
+        940,
+        468,
+        957,
+        508
+      ],
+      "annotated": false,
+      "source_frame_id": 24,
+      "reconstructed_from_source": true,
+      "media_available": true
+    }
+  },
+  "schema_version": 1
+}

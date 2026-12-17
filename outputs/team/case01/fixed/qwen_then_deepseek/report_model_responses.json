@@ -1,0 +1,51 @@
+{
+  "model": "deepseek-flash",
+  "responses": [
+    {
+      "collision": "unknown",
+      "participants": [
+        "roadside:L2"
+      ],
+      "timeline": [
+        {
+          "text": "roadside:L2 于约2.2秒进入 approach_1 路口范围（观察事实）。",
+          "vehicle_id": "roadside:L2",
+          "fact_ids": [
+            "F001"
+          ],
+          "evidence_ids": [
+            "E01",
+            "E04"
+          ],
+          "rule_ids": []
+        },
+        {
+          "text": "roadside:L2 进入时 approach_1 信号灯显示为绿灯（观察事实）。",
+          "vehicle_id": "roadside:L2",
+          "fact_ids": [
+            "F002"
+          ],
+          "evidence_ids": [
+            "E03",
+            "E06"
+          ],
+          "rule_ids": []
+        }
+      ],
+      "findings": [],
+      "apparent_fault": "unknown",
+      "missing_information": [
+        "碰撞接触事实未确认（F004 unknown）",
+        "跨视角车辆身份未确认（F003 unknown）",
+        "行驶方向未确认（F005 unknown）",
+        "遮挡情况未确认（F006 unknown）",
+        "无通过规则核查的候选违规事实，eligible_fault 为空"
+      ],
+      "human_review_required": true,
+      "proposed_assessments": {
+        "A": "undetermined",
+        "B": "undetermined"
+      }
+    }
+  ]
+}

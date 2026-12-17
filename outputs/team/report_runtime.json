@@ -1,0 +1,7 @@
+{
+  "model": "qwen3-vl-local",
+  "startup_s": 3.063,
+  "context": 8192,
+  "runtime": "llama.cpp b12858 CPU",
+  "threads": 6
+}

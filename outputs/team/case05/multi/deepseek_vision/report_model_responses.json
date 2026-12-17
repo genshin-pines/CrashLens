@@ -1,0 +1,24 @@
+{
+  "model": "deepseek-flash",
+  "responses": [
+    {
+      "collision": "unknown",
+      "participants": [],
+      "timeline": [],
+      "findings": [],
+      "apparent_fault": "unknown",
+      "missing_information": [
+        "所有事实均为 unknown 状态，无 status=supported 的事实可用于构建时间线",
+        "碰撞接触（F004）不可见，无法确认碰撞发生及参与方",
+        "V02 的路口进入、信号灯状态、行驶方向、跨视角身份均未确认",
+        "遮挡情况（F006）未知，无法评估观察范围完整性",
+        "无已通过规则核查的候选，eligible_fault 为空"
+      ],
+      "human_review_required": true,
+      "proposed_assessments": {
+        "A": "undetermined",
+        "B": "undetermined"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "model": "deepseek-flash",
+  "responses": [
+    {
+      "collision": "unknown",
+      "participants": [],
+      "timeline": [],
+      "findings": [],
+      "apparent_fault": "unknown",
+      "missing_information": [
+        "所有事实状态均为 unknown，无 status=supported 的事实可用于构建时间线",
+        "无证据支持碰撞接触（F004 unknown）",
+        "无证据支持 V02 的路口进入、信号状态、行驶方向及跨视角身份",
+        "无证据支持遮挡情况",
+        "无已核查候选违规，eligible_fault 为空"
+      ],
+      "human_review_required": true,
+      "proposed_assessments": {
+        "A": "undetermined",
+        "B": "undetermined"
+      }
+    }
+  ]
+}
