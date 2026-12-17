@@ -3,6 +3,7 @@ from bisect import bisect_left
 from collections import defaultdict
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -67,14 +68,44 @@ def mvp_detection(row, frames):
     return {"modes": result}
 
 
+def expanded_cases(root):
+    manifest = read(root / "benchmarks/tangjiahao_expanded_manifest.json")
+    return {case["case_id"]: case for case in manifest.get("cases", [])}
+
+
+def expanded_detection(root, case):
+    folder = root / "outputs/tangjiahao-expanded-benchmark"
+    saved = artifact(folder / case / "detection.json")
+    if saved:
+        return saved
+    benchmark = artifact(folder / "benchmark.json")
+    row = next((r for r in benchmark.get("cases", []) if r["case_id"] == case), None)
+    if not row:
+        return {}
+    modes = {mode: {k: v for k, v in result.items() if k != "localization_error_s"}
+             for mode, result in row["consensus"].items()}
+    return dict(schema_version=1, case_id=case, algorithm="simpletad_consensus_v1",
+                baseline_camera="roadside", modes=modes)
+
+
+def benchmark_frames(case, spec):
+    first, last = spec["common_frames"]
+    return [{"frame_id": n, "time_s": (n-first)/spec["fps"],
+             "paths": {cam: f"data/input/{case}/{folder}/rgb/{n:06}.jpg"
+                       for cam, folder in spec["cameras"].items()}}
+            for n in range(first, last+1)]
+
+
 def inventory(root=ROOT):
     bench = root / "outputs" / "accident_benchmark"
     names = {p.parent.name for p in bench.glob("*/events.json")}
     names.update(p.parent.name for p in (root / "outputs").glob("*/multi/facts.json"))
-    names.update(p.parent.parent.name for p in (root / "outputs/team").glob("*/*/*.json"))
+    names.update(p.parent.parent.name for p in (root / "outputs/team").glob("*/*/*.json")
+                 if p.parent.name in ("multi", "fixed"))
     names.update(p.parent.parent.parent.name for p in (root / "outputs/team").glob("*/*/*/report.json"))
     names.update(p.parent.name for p in (root / "outputs/tangjiahao-benchmark").glob("*/detection.json"))
-    return sorted(names, key=lambda key: (key not in {"case07", "case05"}, key != "case07", key))
+    names.update(expanded_cases(root))
+    return sorted((name for name in names if re.fullmatch(r"case[0-9]+", name)), key=lambda key: (key not in {"case07", "case05"}, key != "case07", key))
 
 
 def artifact(path):
@@ -116,6 +147,10 @@ def case_data(case, root=ROOT, mode="multi", route=None):
             if data[key]:
                 directories[key] = older
                 provenance[key] = "旧版专项输出"
+    spec = expanded_cases(root).get(case)
+    if not data["frame_map"] and spec:
+        data["frame_map"] = {"fps": spec["fps"], "frames": benchmark_frames(case, spec)}
+        provenance["frame_map"] = "MVP"
     legacy_map = bool(data["frame_map"] and not data["frame_map"].get("schema_version"))
     if not data["frame_map"]:
         events = read(bench / case / "events.json")
@@ -127,7 +162,8 @@ def case_data(case, root=ROOT, mode="multi", route=None):
               if number(frame.get("time_s")) and isinstance(frame.get("frame_id"), int)]
     frames.sort(key=lambda frame: frame["time_s"])
     if not data["detection"]:
-        benchmark = artifact(root / "outputs/tangjiahao-benchmark" / case / "detection.json")
+        benchmark = expanded_detection(root, case) or artifact(
+            root / "outputs/tangjiahao-benchmark" / case / "detection.json")
         paired = {mode: r for mode, r in (benchmark.get("modes") or {}).items() if isinstance(r, dict)}
         # A saved benchmark may come from a different subset of views. Only
         # accept a candidate time map if its exact source-frame join is safe.
@@ -150,7 +186,11 @@ def case_data(case, root=ROOT, mode="multi", route=None):
     # A legacy report's references are scoped to its own facts bundle. Never
     # resolve an E001 or F001 against a different producer's namespace.
     report_refs = bool(data["report"] and data["facts"] and directories["report"] == directories["facts"])
-    return dict(data, case=case, frames=frames, provenance=provenance, root=root,
+    note = None
+    if spec and frames and not any(inside(root, path) for path in frames[0].get("paths", {}).values()):
+        note = (f"已加载评测数据。下载 {case} 原始画面请运行 python dataset.py "
+                f"--manifest benchmarks/tangjiahao_expanded_manifest.json --select {case}")
+    return dict(data, case=case, frames=frames, provenance=provenance, root=root, note=note,
                 facts_dir=directories["facts"], report_refs=report_refs, report_route=chosen)
 
 

@@ -109,16 +109,63 @@ def prepare(case, directory):
     print(f"{case} 已生成；参考答案和辅助文件仅由试验主持人保管。")
 
 
+def measure(directory):
+    """Run on the clips alone. Keep the fixture and human reference separate."""
+    import tempfile
+    from time import perf_counter
+    from dataclasses import replace
+    from accident_pretrained import model
+    from accident_fusion import DEFAULT_THRESHOLDS
+    from dashboard_video import align_uploads, detect_upload, open_video, shared_range, snapshot
+
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf8"))
+    start = perf_counter()
+    videos = {k: open_video(directory / name, k) for k, name in manifest["views"].items()}
+    if any(abs(v.fps - 10) > .001 for v in videos.values()):
+        raise ValueError("Pilot observations require 10 Hz clips")
+    observations = defaultdict(lambda: defaultdict(list))
+
+    def record(tracks):
+        for cam, groups in tracks.items():
+            h, w = snapshot(videos[cam], 0).shape[:2]
+            for local, rows in groups.items():
+                if local is None:
+                    continue
+                for row in rows:
+                    box = [v / (w if i % 2 == 0 else h) for i, v in enumerate(row["bbox_xyxy"])]
+                    observations[cam][str(row["frame_id"])].append(dict(id=str(local), box=box))
+
+    cache = ROOT / "data/upload_cache"
+    cache.mkdir(exist_ok=True, parents=True)
+    with tempfile.TemporaryDirectory(dir=cache) as tmp:
+        log, matches = align_uploads(videos, Path(tmp), True, on_tracks=record)
+    log["case_id"] = manifest["case_id"]
+    resolved = {cam: replace(videos[cam], offset_s=plan["offset_s"])
+                for cam, plan in log["views"].items() if plan["status"] != "unresolved"}
+    detection = detect_upload(model(), resolved, *shared_range(resolved), DEFAULT_THRESHOLDS)
+    manifest.update(assistance="machine.json", observations="machine_tracks.json")
+    save(directory / "machine.json", dict(case_id=manifest["case_id"], origin="team_pipeline",
+         sync_log=log, matches=matches, detection=detection, machine_reference_s=perf_counter()-start))
+    save(directory / "machine_tracks.json", observations)
+    save(directory / "machine_manifest.json", manifest)
+    print(manifest["case_id"], "resolved", list(resolved), "groups", len(matches["matches"]), flush=True)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("directory",type=Path)
     p.add_argument("--case",choices=(*CASES,"all"),default="case07")
+    p.add_argument("--measure", action="store_true", help="Also compute actual assistance on the cut clips")
     args=p.parse_args()
     if args.case=="all":
         for case in CASES:
             prepare(case,args.directory.resolve()/case)
+            if args.measure:
+                measure(args.directory.resolve()/case)
     else:
         prepare(args.case,args.directory.resolve())
+        if args.measure:
+            measure(args.directory.resolve())
 
 
 if __name__=="__main__":

@@ -49,7 +49,7 @@ def evaluate_matches(case_id, case, reference, output):
     predicted = set()
     for group in result["matches"]:
         keys = [(m["camera"], m["local_id"]) for m in group["members"]]
-        predicted |= {pair(a, b) for a, b in combinations(keys, 2)}
+        predicted |= {pair(a, b) for a, b in combinations(keys, 2) if a[0] != b[0]}
     for kinds in (("dashcam", "fixed"), ("dashcam", "dashcam")):
         def relevant(item):
             return tuple(sorted(case["views"][k[0]]["kind"] for k in item)) == kinds

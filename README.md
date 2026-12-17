@@ -6,7 +6,7 @@ CrashLens 将固定路侧录像与车载录像放在同一时间轴上，用 Sim
 
 ## 团队协作
 
-各实现分支以 MVP 提交 `3935c3c` 为共同起点，独立开发和验收。收齐四条分支后，由组长统一合并并适配入口。开工与提交步骤、输出字段和验收约定见 [团队接口与分支规范](docs/team/00-团队接口与分支规范.md)。
+各实现分支以 MVP 提交 `3935c3c` 为共同起点，独立开发和验收。四条分支现已合并，统一入口、测试结果和已知限制见[集成验收](docs/集成验收.md)。开工与提交步骤、输出字段和验收约定见 [团队接口与分支规范](docs/team/00-团队接口与分支规范.md)。
 
 | 组员 | Git 分支 | 任务与验收 |
 |---|---|---|
@@ -15,7 +15,7 @@ CrashLens 将固定路侧录像与车载录像放在同一时间轴上，用 Sim
 | 覃竟峰 | `feat/qinjingfeng-evidence-report` | [双方初步责任分析与 Qwen／DeepSeek 对比](docs/team/03-覃竟峰-双方初步责任分析与模型对比.md) |
 | 曲懿涵 | `feat/quyihan-dashboard-review` | [看板 UI 与人工复核效率实验](docs/team/04-曲懿涵-看板与复核效率实验.md) |
 
-各分支交付时附运行命令、实际案例输出、验收记录和已知问题。个人文档中的新增功能和命令是实施目标，当前 MVP 的启动与复现方式见下文。
+各分支交付时附运行命令、实际案例输出、验收记录和已知问题。个人文档中的新增功能和命令是实施目标，当前集成版的启动与复现方式见下文。
 
 ## 安装环境
 
@@ -39,7 +39,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run dashboard.py --server.address 127.0.0.1
 ```
 
-打开 [http://127.0.0.1:8501](http://127.0.0.1:8501)，选「导入本地视频」，先上传作为基线的一路，再上传同一事件的其他视角。同步录制可保留零偏移。某路晚 1.2 秒开始录制时，该路填写 `+1.2`。程序只分析各路共同覆盖的时间，长录像可以指定分析起止时间。新录像如存在时钟漂移或可变帧率，需先校准时间轴。
+打开 [http://127.0.0.1:8501](http://127.0.0.1:8501)，选「导入录像」，先上传作为基线的一路，再上传同一事件的其他视角。同步录制可保留零偏移。某路晚 1.2 秒开始录制时，该路填写 `+1.2`。程序只分析各路共同覆盖的时间，长录像可以指定分析起止时间。新录像如存在时钟漂移或可变帧率，需先校准时间轴。
+
+点「载入录像」后展开「复核 / 重新计算本地录像」。若起点未知，勾选「自动估计时间偏移」，点「对齐并匹配车辆」后再点「计算」。未对齐的镜头会排除。要人工校正，在导入面板填写各路偏移后重新载入，取消自动估计再匹配。直接点「计算」会采用载入时填写的偏移。普通上传支持检测与车辆匹配，灯组及停止线分析还需要配置路口几何信息。
 
 ### 手动配置 API（可选）
 
@@ -57,7 +59,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 | `DASHSCOPE_API_KEY` | 使用云端 Qwen 做视觉复核时填写 |
 | `VLM_BASE_URL`、`VLM_MODEL` | 模板默认连接本机 `127.0.0.1:8189/v1` 的 `qwen3-vl-local`。使用 DashScope 时，手动填写同地区的兼容接口和模型名 |
 
-只用 DeepSeek 根据结构化事实生成文字报告时，配置 `DEEPSEEK_API_KEY`，运行 `.\.venv\Scripts\python.exe run.py --case case01 --mode multi --text-only`。Qwen 用于可选的图像复核，本地版可以按下文启动。DeepSeek 直接看图的路线将按团队任务进行对照实测。
+只用 DeepSeek 根据结构化事实生成文字报告时，配置 `DEEPSEEK_API_KEY`，运行 `.\.venv\Scripts\python.exe run.py --case case01 --mode multi --text-only`。Qwen 用于可选的图像复核，本地版可以按下文启动。DeepSeek 直接看图与本地 Qwen 路线的实测结果见[模型对照记录](docs/report_routes_validation.md)。
 
 只做本地跟踪、匹配与规则核查时，运行 `.\.venv\Scripts\python.exe run.py --case case01 --mode multi --no-vlm`。
 
@@ -75,6 +77,19 @@ Expand-Archive -Path $zip -DestinationPath weights/llama -Force
 ```
 
 ## 复现仿真案例
+
+当前评测覆盖 80 段、每段三路，原始媒体保存在本地 data/input。以下命令在上文安装的虚拟环境中运行。前两段足以演示报警与证据定位，全量下载用于检查 80 段。
+
+```powershell
+.\.venv\Scripts\python.exe dataset.py --manifest benchmarks/tangjiahao_expanded_manifest.json --select case07 --select case05
+.\.venv\Scripts\python.exe run.py --team-manifest samples/sync/case05_synchronized.json --no-vlm
+.\.venv\Scripts\python.exe dataset.py --manifest benchmarks/tangjiahao_expanded_manifest.json
+.\.venv\Scripts\python.exe verify_detection_delivery.py
+```
+
+统一入口默认写入 `outputs/team/case05/multi`，刷新看板查看。用 `--output data/runs/case05` 可隔离复跑。原始检测评测和重跑结果的区别见[集成验收](docs/集成验收.md)。
+
+### 早期 MVP 复现
 
 仓库共享 [20 段逐案例对照 CSV](benchmarks/comparison_pretrained3_q90.csv)、[结构化实验输出](outputs/)、[完整验证记录](validation.md)和 [项目文档](docs/)。DeepAccident 原始帧从官方 Mini 获取，[案例清单](benchmarks/deepaccident_cases.json)列出了 20 段片段的原目录和分支。刚克隆时看板进入导入模式，完成以下下载后可直接选择 case07，查看由单监控漏报变为多视角检出的对照，并在看板导出同步回放。
 

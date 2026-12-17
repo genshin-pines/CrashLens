@@ -293,7 +293,7 @@ def _nearest_frame(frames, target_time, tolerance):
     return frames[best[1]]
 
 
-def align(manifest, output):
+def align(manifest, output, *, on_tracks=None):
     start_all = perf_counter()
     fps = float(manifest["fps"])
     if fps <= 0:
@@ -358,6 +358,8 @@ def align(manifest, output):
         local_tracks[camera] = track(camera, view_info[camera]["frames"],
                                      dict(fps=fps, **track_config))
 
+    if on_tracks is not None:
+        on_tracks(local_tracks)
     pending = [camera for camera in views if plans[camera]["status"] == "pending"]
     if pending:
         estimation_cameras = [baseline] + pending

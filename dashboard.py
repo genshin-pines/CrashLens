@@ -1,6 +1,7 @@
 """CrashLens local multi-view review workstation (Streamlit entry point)."""
 import base64
 from collections import defaultdict
+from dataclasses import replace
 import json
 import math
 from pathlib import Path
@@ -13,7 +14,8 @@ import streamlit.components.v1 as components
 
 from dashboard_results import (ROOT, NAMES, case_data, evidence_index, evidence_rows,
                                inside, inventory, realign, report_routes, segments)
-from dashboard_video import analyze, open_video, shared_range, snapshot
+from accident_fusion import DEFAULT_THRESHOLDS
+from dashboard_video import align_uploads, detect_upload, open_video, shared_range, snapshot
 
 component = components.declare_component("crashlens_workstation", path=str(ROOT / "dashboard_ui"))
 CAMERAS = tuple(NAMES)
@@ -95,7 +97,7 @@ def upload_panel():
                     path = Path(temp.name) / f"camera-{i}{Path(f.name).suffix.lower()}"
                     path.write_bytes(f.getbuffer())
                     vids[CAMERAS[i]] = open_video(path, f.name, offset)
-                st.session_state.upload = dict(temp=temp, videos=vids, source=source, detection={})
+                st.session_state.upload = dict(temp=temp, videos=vids, original_videos=vids, source=source, detection={})
                 st.session_state.workspace = "upload"
                 st.rerun()
             except (OSError, ValueError, cv2.error) as exc:
@@ -126,6 +128,17 @@ def from_upload(run):
             result["frames"].append(dict(frame_id=i+1, time_s=now, tracks=tracks))
     result["sync_log"] = {"views": {cam: dict(offset_s=v.offset_s, status="reference" if i==0 else "manual")
                                     for i, (cam, v) in enumerate(videos.items())}}
+    if run.get("sync_log"):
+        result["sync_log"] = run["sync_log"]
+        result["matches"] = run["matches"]
+        missing = [cam for cam, plan in run["sync_log"]["views"].items()
+                   if plan["status"] == "unresolved"]
+        if missing:
+            result["note"] = "未对齐，已排除：" + "、".join(missing)
+        for frame in result["frames"]:
+            for camera, plan in run["sync_log"]["views"].items():
+                if plan["status"] == "unresolved":
+                    frame["tracks"].pop(camera, None)
     result["detection"] = run["detection"]
     result["provenance"] = {"detection": "本地分析"} if run["detection"] else {}
     return result
@@ -138,6 +151,28 @@ def analyze_panel(run):
         if run["detection"]:
             st.caption(f"检测完成 · {run['detection']['elapsed_s']:.2f} 秒 · 结果见证据标签")
         vids = run["videos"]
+        if len(vids) > 1:
+            automatic = st.checkbox("自动估计时间偏移", value=True)
+            if st.button("对齐并匹配车辆"):
+                try:
+                    with st.spinner("逐路跟踪并核对车辆身份"):
+                        cache = ROOT / "data" / "upload_cache"
+                        cache.mkdir(parents=True, exist_ok=True)
+                        with tempfile.TemporaryDirectory(dir=cache) as tmp:
+                            log, matches = align_uploads(run["original_videos"], Path(tmp), automatic)
+                    updated = {cam: replace(video, offset_s=log["views"][cam]["offset_s"] or 0.)
+                               for cam, video in run["original_videos"].items()}
+                    run.update(sync_log=log, matches=matches, videos=updated, detection={},
+                               revision=run.get("revision", 0)+1)
+                    st.rerun()
+                except (ValueError, RuntimeError, OSError, cv2.error) as exc:
+                    st.error(f"对齐失败：{exc}")
+            unresolved = [cam for cam, plan in run.get("sync_log", {}).get("views", {}).items()
+                          if plan["status"] == "unresolved"]
+            if unresolved:
+                st.warning("以下视角未对齐，已排除：" + "、".join(unresolved) +
+                           "。可在导入时填写偏移，重新载入后取消自动估计再匹配。")
+                vids = {k: v for k, v in vids.items() if k not in unresolved}
         lo, hi = shared_range(vids)
         if hi-lo < 1.5:
             st.caption("共同区间不足 1.5 秒；可以逐路浏览，不能运行共同窗口检测。")
@@ -145,34 +180,16 @@ def analyze_panel(run):
         c = st.columns(4)
         start = c[0].number_input("起点（共同秒）", value=lo, min_value=lo, max_value=hi)
         stop = c[1].number_input("终点（共同秒）", value=hi, min_value=lo, max_value=hi)
-        limits = {"fixed":c[2].number_input("单视角阈值",0.,1.,.82,.01),
-                  "multi":c[3].number_input("多视角阈值",0.,1.,.92,.01)}
+        limits = {"fixed":c[2].number_input("单视角阈值",0.,1.,DEFAULT_THRESHOLDS["fixed"],.01),
+                  "multi":c[3].number_input("多视角阈值",0.,1.,DEFAULT_THRESHOLDS["multi"],.01)}
         if st.button("计算", key="analyze"):
             try:
                 with st.spinner("本地计算中"):
                     compiled, lock = engine()
                     with lock:
-                        series, elapsed = analyze(compiled, vids, start, stop)
-                prepared = {cam: [dict(x, end_s=x["time_s"], source_end_frame_id=x["frame_id"],
-                                source_start_frame_id=vids[cam].frame_at(x["start_s"])+1) for x in rows]
-                            for cam, rows in series.items()}
-                try:
-                    from accident_fusion import fuse_risks
-                except ModuleNotFoundError as exc:
-                    if exc.name != "accident_fusion":
-                        raise
-                    modes = {}
-                    for mode, subset in (("fixed", {"roadside":prepared["roadside"]}), ("multi", prepared)):
-                        if mode == "multi" and len(vids) < 2:
-                            continue
-                        best = highest(subset)
-                        modes[mode] = dict(status="ok", score=best["score"], threshold=limits[mode],
-                                           detected=best["score"] >= limits[mode], candidate=best)
-                    result = {"modes":modes, "algorithm":"mvp_max_window"}
-                else:
-                    result = fuse_risks(prepared, "roadside", limits)
-                run["detection"] = dict(result, interval_s=[start, stop], elapsed_s=elapsed,
-                                        risk_windows=series)
+                        detection = detect_upload(compiled, vids, start, stop, limits)
+                run["revision"] = run.get("revision", 0) + 1
+                run["detection"] = detection
                 # The component is emitted before this expander on a Streamlit run.
                 st.rerun()
             except (ImportError, ValueError, OSError, RuntimeError, cv2.error) as exc:
@@ -311,7 +328,8 @@ def app():
     [data-testid="stVerticalBlock"] {gap:8px}
     </style>""", unsafe_allow_html=True)
     all_cases = inventory()
-    case_default = ("case", all_cases[0]) if all_cases else ("upload", None)
+    ready = next((case for case in all_cases if (ROOT / "data/input" / case).is_dir()), None)
+    case_default = ("case", ready) if ready else ("upload", None)
     st.session_state.setdefault("workspace", case_default[0])
     st.session_state.setdefault("selected_case", case_default[1])
     run = st.session_state.get("upload")
@@ -338,6 +356,8 @@ def app():
                     label_visibility="collapsed", key=f"route-{label}-{mode}")
         data = case_data(label, mode=mode, route=route)
     key = f"{label}/{mode}/{route or 'default'}" + (run["temp"].name if label == "本地导入" and run else "")
+    if label == "本地导入" and run:
+        key += f"/{run.get('revision', 0)}"
     manual = st.session_state.setdefault("case_offsets", {})
     if label != "本地导入" and camera_list(data):
         with top[3].popover("校正偏移"):
@@ -364,6 +384,13 @@ def app():
         if data.get("note") and manual.get(key):
             key += "/adjusted/" + repr(sorted(manual[key].items()))
     state = st.session_state.setdefault("review_states", {}).setdefault(key, {})
+    if "index" not in state:
+        alarm = next((row for row in evidence_rows(data)
+                      if row["kind"] == "alarm" and row["id"] == mode.upper()), None)
+        if alarm:
+            index = evidence_index(data["frames"], alarm)
+            if index is not None:
+                state.update(index=index, camera=alarm["camera"], evidence=alarm["id"])
     preview = workspace_payload(data, state)
     result = component(payload=preview, key="review-"+key, default=None)
     if isinstance(result, dict) and isinstance(result.get("seq"), (float,int)) and result["seq"] > state.get("seq",0):

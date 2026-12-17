@@ -2,6 +2,7 @@
 from math import isfinite
 
 ALGORITHM = "simpletad_consensus_v1"
+DEFAULT_THRESHOLDS = {"fixed": .82, "multi": .83}
 MATCH_TOLERANCE_S = 0.4
 ISOLATED_DISCOUNT = 0.15
 EPSILON = 1e-8

@@ -128,3 +128,62 @@ def render_preview(videos, start, stop, path):
             writer.send(cv2.cvtColor(np.hstack(panels),cv2.COLOR_BGR2RGB))
     finally:
         writer.close()
+
+
+def align_uploads(videos, output, automatic, *, on_tracks=None):
+    """Sample each video independently before estimating offsets and identities."""
+    from ingest import ROOT, read_json, write_image
+    from sync_views import align
+
+    views = {}
+    for camera, video in videos.items():
+        folder = output / camera
+        folder.mkdir(parents=True, exist_ok=True)
+        view = {"kind": "fixed" if camera == "roadside" else "dashcam",
+                "path": folder.relative_to(ROOT).as_posix()}
+        if not automatic:
+            view["offset_s"] = video.offset_s
+        views[camera] = view
+        capture = cv2.VideoCapture(str(video.path))
+        try:
+            tick = 0
+            for index in range(video.count):
+                if not capture.grab():
+                    raise ValueError(f"{camera} 第 {index+1} 帧读取失败")
+                while round(tick * video.fps / FPS) == index:
+                    ok, picture = capture.retrieve()
+                    if not ok:
+                        raise ValueError(f"{camera} 第 {index+1} 帧解码失败")
+                    tick += 1
+                    write_image(folder / f"{tick:06}.jpg", picture)
+        finally:
+            capture.release()
+    align({"case_id": "upload", "fps": FPS, "baseline_camera": "roadside",
+           "mode": "auto" if automatic else "manual", "views": views,
+           "sync": {"min_events": 2}}, output, on_tracks=on_tracks)
+    log = read_json(output / "sync_log.json")
+    matches = read_json(output / "matches.json")
+    # The alignment workspace is temporary. Export native source indices
+    # alongside the common 10 Hz indices, without dead thumbnail links.
+    for group in matches["matches"]:
+        for member in group["members"]:
+            member.pop("crops", None)
+            cam = member["camera"]
+            offset = log["views"][cam]["offset_s"]
+            if offset is not None:
+                video = videos[cam]
+                member["source_frames"] = [
+                    video.frame_at(t - offset + video.offset_s) + 1
+                    for t in member["time_range_s"]]
+    return log, matches
+
+
+def detect_upload(compiled, videos, start, stop, limits):
+    from accident_fusion import fuse_risks
+
+    series, elapsed = analyze(compiled, videos, start, stop)
+    prepared = {cam: [dict(x, end_s=x["time_s"], source_end_frame_id=x["frame_id"],
+                          source_start_frame_id=videos[cam].frame_at(x["start_s"])+1)
+                      for x in rows] for cam, rows in series.items()}
+    result = fuse_risks(prepared, "roadside", limits)
+    return dict(result, interval_s=[start, stop], elapsed_s=elapsed, risk_windows=series)

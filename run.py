@@ -22,11 +22,11 @@ def run(case_id, mode, use_models, reuse_tracks=False, text_only=False):
     views, frames = synchronized(case, mode)
     output = ROOT / "outputs" / case_id / mode
     output.mkdir(parents=True, exist_ok=True)
-    frame_map = dict(fps=case["fps"], frames=frames)
+    frame_map = dict(schema_version=1, fps=case["fps"], frames=frames)
     tracks = {camera: defaultdict(list) for camera in views}
     track_path = output / "tracks.jsonl"
     if reuse_tracks:
-        if not (output / "run_metrics.json").is_file() or read_json(output / "frame_map.json") != frame_map:
+        if not (output / "run_metrics.json").is_file() or dict({"schema_version": 1}, **read_json(output / "frame_map.json")) != frame_map:
             raise ValueError("Track reuse requires a completed run with the same input frame map")
         with track_path.open(encoding="utf-8") as stream:
             for line in stream:
@@ -47,14 +47,33 @@ def run(case_id, mode, use_models, reuse_tracks=False, text_only=False):
     profiles = describe(tracks, frames, output) if mode == "multi" else {}
     params = case.get("match", {})
     ids, matches = associate(profiles, views, params.get("similarity", .75),
-                             params.get("margin", .05), params.get("max_gap_frames", 10))
+                             params.get("margin", .05), params.get("max_gap_frames", 10),
+                             reconnect=params.get("reconnect", True),
+                             reconnect_threshold=params.get("reconnect_threshold", .75),
+                             reconnect_max_gap=params.get("reconnect_max_gap_frames"),
+                             margin_fixed_dash=params.get("margin_fixed_dash", .13))
     save(output / "matches.json", matches)
 
+    report, bundle = finish_analysis(case, views, frames, tracks, ids, output, use_models, text_only)
+    counts = {camera: dict(rows=sum(map(len, items.values())), tracks=len(items)-(None in items),
+                          missing_id=len(items.get(None, []))) for camera, items in tracks.items()}
+    metrics = dict(case=case_id, mode=mode, shared_frames=len(frames), cameras=counts,
+                   matched_groups=len(matches["matches"]), facts=len(bundle["facts"]),
+                   report_status=report["status"], track_cache=reuse_tracks,
+                   elapsed_s=round(perf_counter()-start, 2))
+    save(output / "run_metrics.json", metrics)
+    print(json.dumps(metrics, ensure_ascii=True))
+
+
+
+def finish_analysis(case, views, frames, tracks, ids, output, use_models, text_only):
     indexed = defaultdict(list)
     for cam, items in tracks.items():
         for local, rows in items.items():
             for row in rows:
                 indexed[cam, row["frame_id"]].append((local, row))
+
+    source_ids = {f["frame_id"]: f.get("sources", {}) for f in frames}
 
     def annotate(camera, index, frame):
         for local, row in indexed[camera, index]:
@@ -68,7 +87,8 @@ def run(case_id, mode, use_models, reuse_tracks=False, text_only=False):
         if views[camera]["kind"] == "fixed":
             for line in case.get("stop_lines", []):
                 cv2.arrowedLine(frame, *map(tuple, line["points"]), (255,220,50), 2)
-        cv2.putText(frame, f"{camera} | source frame {index}", (16,28),
+        source_id = source_ids[index].get(camera, {}).get("source_frame_id", index)
+        cv2.putText(frame, f"{camera} | source frame {source_id}", (16,28),
                     cv2.FONT_HERSHEY_SIMPLEX, .75, (50,240,255), 2)
         return frame
 
@@ -111,24 +131,96 @@ def run(case_id, mode, use_models, reuse_tracks=False, text_only=False):
     report_model, model_name = make_report_model(vlm, errors) if use_models else (None, None)
     report = decide(bundle, read_json(ROOT / "rules.json"), output, report_model, errors, model_name)
     save(output / "report.json", report)
-    counts = {camera: dict(rows=sum(map(len, items.values())), tracks=len(items)-(None in items),
-                          missing_id=len(items.get(None, []))) for camera, items in tracks.items()}
-    metrics = dict(case=case_id, mode=mode, shared_frames=len(frames), cameras=counts,
-                   matched_groups=len(matches["matches"]), facts=len(bundle["facts"]),
-                   report_status=report["status"], track_cache=reuse_tracks,
-                   elapsed_s=round(perf_counter()-start, 2))
-    save(output / "run_metrics.json", metrics)
-    print(json.dumps(metrics, ensure_ascii=True))
+    return report, bundle
+
+
+def run_team(manifest, output, use_models, text_only):
+    # Publish only after all stages succeed. Keep sibling report routes intact.
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent, prefix=".analysis-") as tmp:
+        staging = Path(tmp)
+        _build_team(manifest, staging, use_models, text_only)
+        output.mkdir(exist_ok=True)
+        for path in staging.iterdir():
+            if path.is_dir():
+                shutil.copytree(path, output / path.name, dirs_exist_ok=True)
+            else:
+                path.replace(output / path.name)
+
+
+def _build_team(manifest, output, use_models, text_only):
+    from sync_views import align
+    from accident_fusion import DEFAULT_THRESHOLDS, fuse_risks
+    from accident_pretrained import model, preprocess, risk_score
+
+    if manifest["fps"] != 10:
+        raise ValueError("Integrated Simple-TAD requires 10 Hz input")
+    started = perf_counter()
+    summary = align(manifest, output)
+    frames = read_json(output / "frame_map.json")["frames"]
+    cameras = summary["resolved_views"]
+    if len(frames) < 16 or any(set(frame["paths"]) != set(cameras) for frame in frames):
+        raise ValueError("Need at least 16 complete aligned frames")
+    compiled = model()
+    series = {}
+    for camera in cameras:
+        video = preprocess(image(ROOT / f["paths"][camera]) for f in frames)
+        rows = []
+        for end in sorted(set(range(16, len(frames)+1, 8)) | {len(frames)}):
+            first, last = frames[end-16], frames[end-1]
+            rows.append(dict(camera=camera, start_s=first["time_s"], end_s=last["time_s"],
+                             source_start_frame_id=first["sources"][camera]["source_frame_id"],
+                             source_end_frame_id=last["sources"][camera]["source_frame_id"],
+                             score=risk_score(compiled, video[:, end-16:end])))
+        series[camera] = rows
+    limits = manifest.get("thresholds", DEFAULT_THRESHOLDS)
+    detection = fuse_risks(series, manifest["baseline_camera"], limits)
+    detection["case_id"] = manifest["case_id"]
+    save(output / "detection.json", detection)
+    tracks = {camera: defaultdict(list) for camera in cameras}
+    with (output / "tracks.jsonl").open(encoding="utf-8") as stream:
+        for line in stream:
+            row = json.loads(line)
+            tracks[row["camera_id"]][row["local_id"]].append(row)
+    matches = read_json(output / "matches.json")["matches"]
+    ids = {(m["camera"], m["local_id"]): group["global_id"]
+           for group in matches for m in group["members"]}
+    views = {cam: manifest["views"][cam] for cam in cameras}
+    # Absolute frame annotations only apply to the original synchronized clip.
+    case = {"fps": 10}
+    if manifest.get("mode") == "synchronized":
+        case.update(read_json(ROOT / "cases.json").get(manifest["case_id"], {}))
+    case.update(manifest.get("geometry", {}))
+    report, bundle = finish_analysis(case, views, frames, tracks, ids, output, use_models, text_only)
+    summary["sync_elapsed_s"] = summary["elapsed_s"]
+    summary["elapsed_s"] = round(perf_counter() - started, 3)
+    summary["facts"] = len(bundle["facts"])
+    summary["report_status"] = report["status"]
+    save(output / "run_metrics.json", summary)
+    print(json.dumps(summary))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--case", required=True)
-    parser.add_argument("--mode", required=True, choices=("fixed", "multi"))
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--case")
+    inputs.add_argument("--team-manifest", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--mode", default="multi", choices=("fixed", "multi"))
     parser.add_argument("--no-vlm", action="store_true")
     parser.add_argument("--text-only", action="store_true", help="Use DeepSeek reports without sending any frames")
     parser.add_argument("--reuse-tracks", action="store_true")
     args = parser.parse_args()
+    if args.team_manifest:
+        manifest = read_json(args.team_manifest)
+        if not re.fullmatch(r"case[0-9]+", manifest["case_id"]) or args.mode != "multi" or args.reuse_tracks:
+            parser.error("Team analysis requires a neutral case ID, multi mode and fresh tracks")
+        target = args.output or ROOT / "outputs/team" / manifest["case_id"] / "multi"
+        run_team(manifest, target, not args.no_vlm, args.text_only)
+        raise SystemExit
+    if args.output:
+        parser.error("--output requires --team-manifest")
     if not re.fullmatch(r"case\d+", args.case):
         parser.error("Expected a neutral case ID, such as case01")
     run(args.case, args.mode, not args.no_vlm, args.reuse_tracks, args.text_only)
