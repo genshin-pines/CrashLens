@@ -250,7 +250,10 @@ def _timeline_item(item, fact_index):
 def _finding_item(item):
     laws = list(item.get("rule_ids", []))
     vehicle = item.get("vehicle_id") or "未绑定车辆"
-    return dict(text=f"规则候选 {','.join(laws)}（{vehicle}）。",
+    text = (f"{vehicle} 疑似红灯直行越过停止线（{','.join(laws)}）。"
+            if {"R38", "R38I", "R51I"} <= set(laws)
+            else f"规则候选 {','.join(laws)}（{vehicle}）。")
+    return dict(text=text,
                 vehicle_id=item.get("vehicle_id"), fact_ids=list(item.get("fact_ids", [])),
                 evidence_ids=list(item.get("evidence_ids", [])), rule_ids=laws)
 
@@ -333,6 +336,31 @@ def valid(report, facts, evidence, rules, possible, permitted):
     return supported <= timeline_refs and all(isinstance(item, str) for item in report["missing_information"])
 
 
+def evidence_report(facts, evidence, rules):
+    """Build the substantive report even when a model response is unavailable."""
+    supported = [f for f in facts if f["status"] == "supported" and f.get("evidence")
+                 and all(ref in evidence for ref in f["evidence"])]
+    index = {f["fact_id"]: f for f in supported}
+    parties = assess_parties(supported, evidence, rules)
+    findings = []
+    for check in candidates(supported):
+        if not set(check["rule_ids"]) <= rules.keys():
+            continue
+        refs = list(dict.fromkeys(ref for fid in check["fact_ids"]
+                                 for ref in index[fid]["evidence"]))
+        findings.append(dict(check, evidence_ids=refs))
+    timeline = [dict(vehicle_id=f["vehicle_id"], fact_ids=[f["fact_id"]],
+                     evidence_ids=f["evidence"], rule_ids=[]) for f in sorted(
+                         supported, key=lambda f: f["time_s"] if f.get("time_s") is not None else math.inf)]
+    primary = [p["vehicle_id"] for p in parties if p["assessment"] == "primary_candidate"]
+    visible = any(f["predicate"] == "collision_contact" and f["value"] == "visible" for f in supported)
+    return publish_fields(dict(collision="visible" if visible else "unknown",
+                               participants=[p["vehicle_id"] for p in parties if p["vehicle_id"]],
+                               timeline=timeline, findings=findings,
+                               apparent_fault=primary[0] if len(primary) == 1 else "unknown"),
+                          supported, evidence, rules)
+
+
 def decide(bundle, rules, output, vlm, errors, model_name=None, *, route=None):
     facts, evidence = bundle["facts"], bundle["evidence"]
     checks = candidates(facts)
@@ -363,7 +391,15 @@ def decide(bundle, rules, output, vlm, errors, model_name=None, *, route=None):
                        'secondary_candidate、no_supported_contributing_fault 或 undetermined。'
                        '未确认因果关系及完整观察范围时填 undetermined。')
             payload["review_targets"] = {p["party"]: p["vehicle_id"] for p in parties}
-        images = [output / e["image_path"] for e in list(evidence.values())[:6]]
+        # Prioritize frames demonstrating contribution, then impact and applicable signal.
+        priority = {"collision_contribution": 0, "collision_contact": 1,
+                    "stop_line_crossing": 2, "signal_state_at_entry": 3}
+        ranked = sorted((f for f in facts if f["status"] == "supported"),
+                        key=lambda f: priority.get(f["predicate"], 4))
+        refs = list(dict.fromkeys(ref for f in ranked for ref in f.get("evidence", []) if ref in evidence))
+        refs.extend(ref for ref in evidence if ref not in refs)
+        payload["image_evidence_ids"] = refs[:12]
+        images = [output / evidence[ref]["image_path"] for ref in payload["image_evidence_ids"]]
         responses = []
         for _ in range(2):
             report = vlm(prompt, payload, images, attempts=1)
@@ -381,7 +417,6 @@ def decide(bundle, rules, output, vlm, errors, model_name=None, *, route=None):
                         "errors": errors, "route": route or "qwen_then_deepseek"}
             errors.append("Report failed schema or evidence validation")
             prompt += " 上次输出未通过校验。仅使用给出的车辆和证据 ID，严格按示例字段类型输出。"
-    return dict(collision="unknown", participants=[], timeline=[], findings=[], apparent_fault="unknown",
-                missing_information=["大模型分析待完成；人工核查原始帧及规则候选。"],
-                human_review_required=True, status="api_unavailable" if not vlm else "model_failed",
-                route="offline", rule_candidates=checks, errors=errors, **extra)
+    return {**evidence_report(facts, evidence, rules), **extra,
+            "status": "api_unavailable" if not vlm else "model_failed",
+            "route": "offline", "rule_candidates": checks, "errors": errors}

@@ -1,0 +1,29 @@
+{
+  "case113": {
+    "anchor": {"camera": "roadside", "source_frame_id": 53},
+    "evidence": [
+      {"id": "HIT-A", "camera": "dash_a", "source_frame_id": 53, "label": "车载视角的碰撞瞬间"},
+      {"id": "HIT-POST", "camera": "roadside", "source_frame_id": 54, "label": "碰撞后红车向左倾斜"}
+    ],
+    "participants": [
+      {
+        "key": "red",
+        "track": {"camera": "dash_a", "local_id": 28, "source_frame_id": 53},
+        "description": "红车沿车道直行，右侧与黑车车头发生接触，随后车身向左倾斜。",
+        "evidence_ids": ["HIT", "HIT-A", "HIT-POST"]
+      },
+      {
+        "key": "black",
+        "track": {"camera": "dash_a", "local_id": 33, "source_frame_id": 53},
+        "description": "黑车从画面右侧横穿路口，车头与红车右侧相撞。",
+        "evidence_ids": ["HIT", "HIT-A"]
+      },
+      {
+        "kind": "pedestrian",
+        "description": "行人位于黑车旁的斑马线附近，碰撞前后几帧未见清楚的人车接触。",
+        "evidence_ids": ["HIT-A"]
+      }
+    ],
+    "summary": "5.2 秒，两车发生碰撞。第 52 帧两车之间仍有间隙，第 53 帧黑车车头接触红车右侧，第 54 帧红车向左倾斜。"
+  }
+}

@@ -131,6 +131,7 @@ def from_upload(run):
     if run.get("sync_log"):
         result["sync_log"] = run["sync_log"]
         result["matches"] = run["matches"]
+        result["upload_tracks"] = run.get("upload_tracks", [])
         missing = [cam for cam, plan in run["sync_log"]["views"].items()
                    if plan["status"] == "unresolved"]
         if missing:
@@ -159,10 +160,19 @@ def analyze_panel(run):
                         cache = ROOT / "data" / "upload_cache"
                         cache.mkdir(parents=True, exist_ok=True)
                         with tempfile.TemporaryDirectory(dir=cache) as tmp:
-                            log, matches = align_uploads(run["original_videos"], Path(tmp), automatic)
+                            upload_tracks = []
+                            def capture_tracks(groups):
+                                for cam, tracks in groups.items():
+                                    video = run["original_videos"][cam]
+                                    for rows in tracks.values():
+                                        for row in rows:
+                                            source = video.frame_at(video.offset_s + (row["frame_id"]-1)/10) + 1
+                                            upload_tracks.append(dict(row, source_frame_id=source))
+                            log, matches = align_uploads(run["original_videos"], Path(tmp), automatic,
+                                                         on_tracks=capture_tracks)
                     updated = {cam: replace(video, offset_s=log["views"][cam]["offset_s"] or 0.)
                                for cam, video in run["original_videos"].items()}
-                    run.update(sync_log=log, matches=matches, videos=updated, detection={},
+                    run.update(sync_log=log, matches=matches, upload_tracks=upload_tracks, videos=updated, detection={},
                                revision=run.get("revision", 0)+1)
                     st.rerun()
                 except (ValueError, RuntimeError, OSError, cv2.error) as exc:
@@ -200,6 +210,49 @@ def camera_list(data):
     cams = {cam for f in data["frames"] for cam in f["tracks"]}
     cams.update(data["sync_log"].get("views", {}))
     return sorted(cams, key=lambda c: (CAMERAS.index(c) if c in CAMERAS else 9, c))
+
+
+@st.cache_data(max_entries=12)
+def read_track_rows(path, mtime):
+    return [json.loads(line) for line in Path(path).read_text(encoding="utf-8-sig").splitlines()]
+
+
+def vehicle_overlays(data):
+    groups = {(m["camera"], m["local_id"]): g["global_id"]
+              for g in data["matches"].get("matches", []) for m in g["members"]}
+    path = data.get("tracks_file")
+    rows = data.get("upload_tracks", [])
+    if path and path.is_file():
+        rows = read_track_rows(str(path), path.stat().st_mtime_ns)
+    dimensions = {}
+    boxes = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        cam = row["camera_id"]
+        local_id = row["local_id"]
+        if local_id is None:
+            continue
+        global_id = groups.get((cam, local_id))
+        identity = global_id or f"L{local_id}"
+        if cam not in dimensions:
+            video = data.get("videos", {}).get(cam)
+            path = next((p for f in data["frames"]
+                        if (p := inside(data["root"], f["tracks"].get(cam, {}).get("path")))), None) if not video else None
+            if video:
+                frame = snapshot(video, video.offset_s)
+            elif path:
+                from ingest import image
+                frame = image(path)
+            else:
+                continue
+            height, width = frame.shape[:2]
+            dimensions[cam] = width, height
+        width, height = dimensions[cam]
+        x1, y1, x2, y2 = [max(0., min(1., v / size)) for v, size in
+                          zip(row["bbox_xyxy"], (width, height, width, height))]
+        boxes[cam][row.get("source_frame_id", row["frame_id"])].append(
+            [identity, x1, y1, x2-x1, y2-y1, bool(global_id)])
+    return {cam: dict(aspect=w/h, frames=dict(boxes[cam]))
+            for cam, (w, h) in dimensions.items()}
 
 
 def workspace_payload(data, state):
@@ -281,6 +334,8 @@ def frames_for_cameras(frames):
 def apply_action(data, state, act):
     frames = data["frames"]
     action = act.get("action")
+    if action != "prepare":
+        state.pop("initial_alert", None)
     cameras = camera_list(data)
     if action == "camera" and act.get("camera") in cameras:
         state["camera"] = act["camera"]
@@ -390,10 +445,68 @@ def app():
         if alarm:
             index = evidence_index(data["frames"], alarm)
             if index is not None:
-                state.update(index=index, camera=alarm["camera"], evidence=alarm["id"])
+                state.update(index=index, camera=alarm["camera"], evidence=alarm["id"], initial_alert=True)
+    if (label != "本地导入" and mode == "multi" and data.get("reference")
+            and not data.get("note") and not data["tracks_file"].is_file()):
+        from dashboard_analysis import analyze_case
+        retry = state.get("tracking_failed") and top[4].button("重试车辆跟踪", key="track-"+label)
+        if not state.get("tracking_failed") or retry:
+            try:
+                with st.spinner(f"正在为 {label} 跟踪车辆并匹配镜头，首次分析通常需要几十秒…"):
+                    analyze_case(label)
+                data = case_data(label, mode=mode, route=route)
+                state.pop("tracking_failed", None)
+            except (ValueError, OSError, RuntimeError, cv2.error) as exc:
+                state["tracking_failed"] = str(exc)
+        if state.get("tracking_failed"):
+            st.warning(f"车辆跟踪失败：{state['tracking_failed']}")
+    if (route is None and data["report"].get("route") == "offline"
+            and data["report_refs"] and data["facts"]):
+        from decide import evidence_report
+        from dashboard_results import read
+        bundle = data["facts"]
+        report = evidence_report(bundle["facts"], bundle["evidence"], read(ROOT / "rules.json"))
+        data = dict(data, report={**data["report"], **report})
+    from dashboard_results import incident_review, participant_annotation, report_participants
+    review = incident_review(data, mode)
+    participants = report_participants(data, review, evidence_rows(data))
+    if review or participants:
+        if participant_annotation(data) and participants:
+            vehicles = [actor["name"] for actor in participants if actor["kind"] == "vehicle"]
+            report = dict(collision="visible", participants=vehicles,
+                          participant_behaviors=participants, source="frame_review",
+                          model_report=data["report"])
+            if review and review["kind"] == "reviewed_collision":
+                review["vehicles"] = vehicles
+        else:
+            report = {**data["report"], "participant_behaviors": participants}
+        if review:
+            report["incident_review"] = review
+        data = dict(data, report=report)
     preview = workspace_payload(data, state)
+    preview["overlays"] = vehicle_overlays(data)
+    preview["mode"] = mode
+    preview["reference"] = data.get("reference") or {}
+    preview["initialAlert"] = state.get("initial_alert", False)
+    if state.pop("prepare", False):
+        from dashboard_playback import prepare_playback
+        try:
+            st.session_state.playback = (key, prepare_playback(data, preview["cameras"]))
+        except (OSError, ValueError, RuntimeError) as exc:
+            preview["note"] = f"播放准备失败，请检查素材。{exc}"
+    clip_key, clips = st.session_state.get("playback", (None, {}))
+    if clip_key == key and st.runtime.exists():
+        preview["frameNumbers"] = [f["frame_id"] for f in data["frames"]]
+        media = st.runtime.get_instance().media_file_mgr
+        preview["streams"] = {
+            cam: dict(meta, url=media.add(blob, "video/mp4", f"review-{cam}"))
+            for cam, (blob, meta) in clips.items()}
+    elif clip_key != key:
+        st.session_state.pop("playback", None)
     result = component(payload=preview, key="review-"+key, default=None)
     if isinstance(result, dict) and isinstance(result.get("seq"), (float,int)) and result["seq"] > state.get("seq",0):
+        if result.get("action") == "prepare":
+            state["prepare"] = True
         apply_action(data, state, result)
         st.rerun()
     export = {k: data[k] for k in ("case","provenance","detection","facts","report","matches","sync_log")}

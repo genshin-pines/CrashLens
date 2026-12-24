@@ -183,6 +183,22 @@ def case_data(case, root=ROOT, mode="multi", route=None):
         data["detection"] = mvp_detection(row, frames)
         if data["detection"]:
             provenance["detection"] = "MVP · SimpleTAD"
+    cache = root / "data/review_cache" / case
+    if ((cache / "run_metrics.json").is_file() and
+            (cache / "tracks.jsonl").is_file()):
+        if mode == "multi" and not (directories["matches"] / "tracks.jsonl").is_file():
+            data["matches"] = artifact(cache / "matches.json")
+            directories["matches"] = cache
+            provenance["matches"] = "本地离线分析"
+        if mode == "multi" and not data["report"] and not data["facts"]:
+            for key in ("facts", "report"):
+                data[key] = artifact(cache / f"{key}.json")
+                directories[key] = cache
+                provenance[key] = "本地离线分析"
+    # Read ground truth only for display after detection, never for inference.
+    reference = {}
+    if spec and not team_data["frame_map"]:
+        reference = read(root / "benchmarks/tangjiahao_expanded_references.json").get(case, {})
     # A legacy report's references are scoped to its own facts bundle. Never
     # resolve an E001 or F001 against a different producer's namespace.
     report_refs = bool(data["report"] and data["facts"] and directories["report"] == directories["facts"])
@@ -190,8 +206,20 @@ def case_data(case, root=ROOT, mode="multi", route=None):
     if spec and frames and not any(inside(root, path) for path in frames[0].get("paths", {}).values()):
         note = (f"已加载评测数据。下载 {case} 原始画面请运行 python dataset.py "
                 f"--manifest benchmarks/tangjiahao_expanded_manifest.json --select {case}")
-    return dict(data, case=case, frames=frames, provenance=provenance, root=root, note=note,
-                facts_dir=directories["facts"], report_refs=report_refs, report_route=chosen)
+    return dict(data, case=case, reference=reference, frames=frames, provenance=provenance, root=root, note=note,
+                tracks_file=directories["matches"] / "tracks.jsonl", facts_dir=directories["facts"], report_refs=report_refs, report_route=chosen)
+
+
+def participant_annotation(data):
+    """Bind reviewed actions to the original reference frame and camera."""
+    impact = (data.get("reference") or {}).get("localization") or {}
+    if impact.get("kind") != "visible_event":
+        return {}
+    review = read(data["root"] / "data/ground_truth/participant_reviews.json").get(data["case"], {})
+    anchor = review.get("anchor") or {}
+    if not anchor or any(impact.get(k) != v for k, v in anchor.items()):
+        return {}
+    return review
 
 
 def evidence_rows(data):
@@ -205,6 +233,18 @@ def evidence_rows(data):
                          kind="alarm" if result.get("detected") else "clue",
                          camera=c.get("camera"), start=c.get("start_s"), time=c["end_s"],
                          source_id=c.get("source_end_frame_id"), global_frame=None))
+    impact = (data.get("reference") or {}).get("localization") or {}
+    if impact.get("kind") == "visible_event":
+        rows.append(dict(id="HIT", label="人工标注碰撞", kind="impact",
+                         camera=impact["camera"], time=impact["time_s"],
+                         source_id=impact["source_frame_id"], global_frame=None))
+    for item in participant_annotation(data).get("evidence", []):
+        cam, source = item["camera"], item["source_frame_id"]
+        frame = next((f for f in data["frames"] if
+                      f["tracks"].get(cam, {}).get("source_frame_id") == source), None)
+        if frame:
+            rows.append(dict(id=item["id"], label=item["label"], kind="evidence", camera=cam,
+                             time=frame["time_s"], source_id=source, global_frame=frame["frame_id"]))
     by_ev = defaultdict(list)
     block = data["facts"]
     for fact in block.get("facts", []):
@@ -287,8 +327,130 @@ def realign(data, manual):
     if legacy:
         for cam in {cam for f in frames for cam in f["tracks"]} - manual.keys():
             views.setdefault(cam, dict(offset_s=0., status="reference", method="legacy"))
-    return dict(data, frames=[dict(frame_id=i+1, time_s=t, tracks=cols)
+    return dict(data, reference={}, frames=[dict(frame_id=i+1, time_s=t, tracks=cols)
                               for i, (t, cols) in enumerate(sorted(updated.items()))],
                 sync_log=dict(data["sync_log"], views=views), detection={}, facts={}, report={}, matches={},
                 provenance={"frame_map":"人工校正预览"},
                 note="人工校正预览 · 既有检测与报告仍属于原时间表")
+
+
+
+def participant_name(identifier):
+    if identifier in ("pedestrian", "person", "行人"):
+        return "行人"
+    if not identifier:
+        return None
+    _, sep, local = identifier.partition(":")
+    return local if sep else identifier
+
+
+def report_participants(data, review, rows):
+    available = {row["id"] for row in rows}
+    annotated = participant_annotation(data)
+    tracks = data["matches"].get("matches", [])
+    if annotated and "HIT" in available:
+        participants = []
+        for item in annotated["participants"]:
+            track = item.get("track")
+            if track:
+                cam, local, source = track["camera"], track["local_id"], track["source_frame_id"]
+                identity = next((group["global_id"] for group in tracks
+                                 if any(m["camera"] == cam and m["local_id"] == local
+                                        and m["frames"][0] <= source <= m["frames"][1]
+                                        for m in group["members"])), None)
+                name = identity or participant_name(f"{cam}:L{local}")
+            else:
+                name = "行人"
+            participants.append(dict(name=name, kind="vehicle" if track else "pedestrian",
+                                     description=item["description"],
+                                     evidence_ids=[e for e in item["evidence_ids"] if e in available]))
+        return participants
+
+    observations = defaultdict(list)
+    refs = defaultdict(list)
+    facts = [fact for fact in data["facts"].get("facts", []) if fact.get("status") == "supported"]
+    for fact in facts:
+        identity = fact.get("vehicle_id")
+        predicate, value = fact["predicate"], fact["value"]
+        if not identity:
+            continue
+        text = {
+            ("intersection_entry", "entered"): "驶入路口",
+            ("stop_line_crossing", "entered"): "越过停止线",
+            ("signal_state_at_entry", "green"): "绿灯时驶入路口",
+            ("signal_state_at_entry", "red"): "入路口时适用信号为红灯",
+        }.get((predicate, value))
+        if text:
+            observations[identity].append(text)
+            refs[identity].extend(fact.get("evidence", []))
+    for candidate in data.get("report", {}).get("rule_candidates", []):
+        identity = candidate.get("vehicle_id")
+        if identity and candidate.get("kind") == "suspected_red_light_entry":
+            observations[identity].append("疑似闯红灯")
+    if review and review["kind"] in ("suspected_contact", "visible_contact"):
+        pair = review["vehicles"]
+        contact = "与{}疑似接触" if review["kind"] == "suspected_contact" else "与{}发生可见接触"
+        for identity, other in (pair, pair[::-1]):
+            observations[identity].append(contact.format(participant_name(other)))
+            refs[identity].extend(review["evidence_ids"])
+    for party in data.get("report", {}).get("party_assessments", []):
+        identity = party.get("vehicle_id")
+        assessment = {"primary_candidate": "主要责任候选", "secondary_candidate": "次要责任候选"}.get(
+            party.get("assessment"))
+        if identity and assessment:
+            observations[identity].append(assessment)
+            refs[identity].extend(party.get("evidence_ids", []))
+    for items in observations.values():
+        if "驶入路口" in items and "绿灯时驶入路口" in items:
+            items.remove("驶入路口")
+    return [dict(name=participant_name(identity), description="，".join(dict.fromkeys(items)) + "。",
+                 evidence_ids=[e for e in dict.fromkeys(refs[identity]) if e in available])
+            for identity, items in observations.items()]
+
+
+def incident_review(data, mode):
+    """Turn every active alarm into a source-linked incident hypothesis."""
+    modes = data["detection"].get("modes", {})
+    if mode == "multi" and modes.get("multi", {}).get("status") != "ok":
+        mode = "fixed"
+    alarm = modes.get(mode, {})
+    if alarm.get("status") != "ok" or not alarm.get("detected"):
+        return None
+    window = alarm.get("candidate") or {}
+    start, stop = window.get("start_s"), window.get("end_s")
+    rows = evidence_rows(data)
+    hit = next((row for row in rows if row["id"] == "HIT"), None)
+    bundle = data["facts"]
+    evidence = bundle.get("evidence", {})
+    contacts = []
+    for fact in bundle.get("facts", []):
+        time = fact.get("time_s")
+        if (fact.get("predicate") == "collision_contact" and number(time)
+                and number(start) and number(stop) and start <= time <= stop
+                and len(fact.get("candidate_vehicle_ids", [])) == 2):
+            refs = [ref for ref in fact.get("evidence", []) if ref in evidence]
+            if refs:
+                contacts.append((fact, refs))
+    finding = dict(kind="suspected_traffic_incident", mode=mode,
+                   conclusion="疑似道路交通事故，优先复核报警窗口内的车辆接触或异常运动。",
+                   evidence_ids=[mode.upper()] if window else [], window=window, vehicles=[])
+    if contacts:
+        fact, refs = max(contacts, key=lambda item: (
+            item[0].get("status") == "supported" and item[0].get("value") == "visible",
+            any(evidence[ref].get("camera") == window.get("camera") for ref in item[1]),
+            -abs(item[0]["time_s"] - stop)))
+        vehicles = fact["candidate_vehicle_ids"]
+        confirmed = fact.get("status") == "supported" and fact.get("value") == "visible"
+        event = "可见接触" if confirmed else "疑似接触"
+        finding.update(kind="visible_contact" if confirmed else "suspected_contact",
+                       conclusion=f"{fact['time_s']:.1f} 秒，{participant_name(vehicles[0])} 与 {participant_name(vehicles[1])} {event}。",
+                       evidence_ids=refs, vehicles=vehicles, time_s=fact["time_s"])
+    if hit:
+        loc = data["reference"]["localization"]
+        reviewed = participant_annotation(data)
+        finding.update(kind="reviewed_collision", conclusion=reviewed.get("summary") or loc.get("note") or "画面复核记录到碰撞。",
+                       evidence_ids=["HIT"], vehicles=[], time_s=hit["time"])
+    if all(number(alarm.get(key)) for key in ("score", "threshold")):
+        finding["alarm_basis"] = (f"{'多视角融合' if mode == 'multi' else '单视角'}得分 "
+                                  f"{alarm['score']:.3f}，达到报警阈值 {alarm['threshold']:.3f}。")
+    return finding
